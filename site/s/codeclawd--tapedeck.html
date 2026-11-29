@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>codeclawd/tapedeck — MCP Server | MCP Radar</title>
+<meta name="description" content="Self-hosted music backend: search YouTube Music and Spotify, stream ad-free, download into Navidrome. Web UI, HTTP API and MCP server. No Google or Sp — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/codeclawd--tapedeck.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="codeclawd/tapedeck — MCP Server | MCP Radar">
+<meta property="og:description" content="Self-hosted music backend: search YouTube Music and Spotify, stream ad-free, download into Navidrome. Web UI, HTTP API and MCP server. No Google or Sp — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "codeclawd/tapedeck", "description": "Self-hosted music backend: search YouTube Music and Spotify, stream ad-free, download into Navidrome. Web UI, HTTP API and MCP server. No Google or Spotify account.", "codeRepository": "https://github.com/codeclawd/tapedeck", "programmingLanguage": "Python", "url": "https://mcp.liqiwa.com/s/codeclawd--tapedeck.html", "dateCreated": "2026-11-25"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">codeclawd/</span>tapedeck</h1>
+<p class="sub">Self-hosted music backend: search YouTube Music and Spotify, stream ad-free, download into Navidrome. Web UI, HTTP API and MCP server. No Google or Spotify account.</p>
+<div class="chips">
+  <div class="chip">⭐ <b>3</b> stars</div>
+  <div class="chip">⑂ <b>1</b> forks</div>
+  <a class="chip" href="/lang/python.html"><span class="lang-dot" style="--lang:#3572A5"></span><b>Python</b></a>
+  <div class="chip">momentum <b>▲ 9.5</b></div>
+  <div class="chip">created <b>2026-11-25</b></div>
+  <div class="chip">on radar since <b>2026-11-29</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/homelab.html">homelab</a><span class="topic">lyrics</span><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/music.html">music</a><span class="topic">music-downloader</span><span class="topic">music-player</span><span class="topic">music-recommendation</span><span class="topic">music-streaming</span><span class="topic">navidrome</span><a class="topic" href="/topic/python.html">python</a><a class="topic" href="/topic/self-hosted.html">self-hosted</a><a class="topic" href="/topic/selfhosted.html">selfhosted</a><span class="topic">spotify</span><a class="topic" href="/topic/sqlite.html">sqlite</a><a class="topic" href="/topic/starlette.html">starlette</a><span class="topic">subsonic</span><span class="topic">youtube-music</span><a class="topic" href="/topic/yt-dlp.html">yt-dlp</a><span class="topic">ytmusicapi</span></div>
+<a class="btn" href="https://github.com/codeclawd/tapedeck" rel="noopener">View on GitHub ↗</a>
+<h2>About tapedeck</h2><p class="sub">A self-hosted music backend for YouTube Music and Spotify. Search, stream and download into Navidrome. No Google or Spotify account needed.</p><p class="sub">tapedeck works like Sonarr or Lidarr, but for single songs and albums you pick yourself. You search the YouTube Music catalog or paste a Spotify link. You play the song right away. If you want to keep it, tapedeck saves a tagged .m4a with cover art into the folder your Navidrome server reads. Then it shows up in every Subsonic app you already use.</p><p class="sub">It needs no Google account, no Spotify account and no API keys. It reads only public pages and endpoints.</p><p class="sub">- Search YouTube Music for songs, albums and artists, from the terminal or the web UI. - Import from Spotify. Paste a public playlist, album or track link. tapedeck matches each track to YouTube Music and skips any track it can&#x27;t match with confidence. - Stream through your own server. The server proxies the audio, so your phone never talks to Google. Range requests work, so you can seek. - Download into Navidrome. You get AAC .m4a files in Artist/Album/NN Title.m4a, with tags and cover art and no re-encode. If you set the NAVIDROME variables, tapedeck asks Navidrome to rescan after each download and undo. That helps when Navidrome&#x27;s file watcher can&#x27;t see the folder. - Undo any download. tapedeck logs each job and the files it wrote. tapedeck undo JOB deletes those files, then removes any album or artist folders left empty. - Genius, a personal home feed with no account. It learns from what you finish, like and skip in tapedeck. The ranker follows the published YouTube recommender pape</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/codeclawd--tapedeck.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/stanislav-petryashov--monido.html">
+  <span class="name"><span class="owner">stanislav-petryashov/</span>monido</span>
+  <p>Track your net worth and cash flow, on your own or as a family. Self-hosted, entered by hand, no bank connections. Optional AI advisor via Claude.</p>
+  <span class="meta"><span>⭐ 16</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/getcoinio--coinio.html">
+  <span class="name"><span class="owner">getcoinio/</span>coinio</span>
+  <p>Self-hosted subscription and bill tracker: family plans, passkeys, Firefly III sync, 8 languages, MCP server and iPhone widget.</p>
+  <span class="meta"><span>⭐ 4</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/mkly--thelastsaas.html">
+  <span class="name"><span class="owner">mkly/</span>thelastsaas</span>
+  <p>An open-source MCP server, API, and CLI for records, files, permissions, and reminders. Single binary, self-hosted.</p>
+  <span class="meta"><span>⭐ 3</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/krmisystems--fantasy-football-manager.html">
+  <span class="name"><span class="owner">krmisystems/</span>fantasy-football-manager</span>
+  <p>ESPN draft and lineup tools for Codex and other MCP clients, with browser sign-in, approval modes, per-team limits, and server monitoring.</p>
+  <span class="meta"><span>⭐ 84</span><span>Python</span></span>
+</a><a class="card" href="/s/bybit-exchange--kaas.html">
+  <span class="name"><span class="owner">bybit-exchange/</span>kaas</span>
+  <p>Turn scattered notes, docs and transcripts into a queryable Markdown wiki — an LLM knowledge-base compiler with MCP access, no embeddings, self-hosted.</p>
+  <span class="meta"><span>⭐ 82</span><span>Python</span></span>
+</a><a class="card" href="/s/cmoraes10--loci.html">
+  <span class="name"><span class="owner">cmoraes10/</span>loci</span>
+  <p>Typed long-term memory for AI agents. One core, an MCP server, and a Hermes plugin.</p>
+  <span class="meta"><span>⭐ 27</span><span>Python</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

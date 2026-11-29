@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CrankAddict/peakfade — MCP Server | MCP Radar</title>
+<meta name="description" content="Free, open-source tracker for GLP-1s like semaglutide, tirzepatide and retatrutide, or any medication or supplement. Log doses and side effects, see y — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/CrankAddict--peakfade.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="CrankAddict/peakfade — MCP Server | MCP Radar">
+<meta property="og:description" content="Free, open-source tracker for GLP-1s like semaglutide, tirzepatide and retatrutide, or any medication or supplement. Log doses and side effects, see y — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "CrankAddict/peakfade", "description": "Free, open-source tracker for GLP-1s like semaglutide, tirzepatide and retatrutide, or any medication or supplement. Log doses and side effects, see your estimated level, and share your logs with AI c", "codeRepository": "https://github.com/CrankAddict/peakfade", "programmingLanguage": "JavaScript", "url": "https://mcp.liqiwa.com/s/CrankAddict--peakfade.html", "dateCreated": "2026-11-27"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">CrankAddict/</span>peakfade</h1>
+<p class="sub">Free, open-source tracker for GLP-1s like semaglutide, tirzepatide and retatrutide, or any medication or supplement. Log doses and side effects, see your estimated level, and share your logs with AI c</p>
+<div class="chips">
+  <div class="chip">⭐ <b>3</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/javascript.html"><span class="lang-dot" style="--lang:#f1e05a"></span><b>JavaScript</b></a>
+  <div class="chip">momentum <b>▲ 15.0</b></div>
+  <div class="chip">created <b>2026-11-27</b></div>
+  <div class="chip">on radar since <b>2026-11-29</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/cloudflare-workers.html">cloudflare-workers</a><a class="topic" href="/topic/garmin.html">garmin</a><span class="topic">glp-1</span><span class="topic">health-tracker</span><span class="topic">intervals-icu</span><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><span class="topic">medication-tracker</span><a class="topic" href="/topic/pwa.html">pwa</a><span class="topic">retatrutide</span><span class="topic">semaglutide</span><span class="topic">tirzepatide</span><span class="topic">trt</span></div>
+<a class="btn" href="https://github.com/CrankAddict/peakfade" rel="noopener">View on GitHub ↗</a><a class="btn ghost" href="https://peakfade.com" rel="noopener nofollow">Homepage ↗</a>
+<h2>About peakfade</h2><p class="sub">Peakfade is a free web app for people on GLP-1 medicines such as semaglutide and tirzepatide, and for any other medication or supplement. Log your doses, plan ahead and see an estimated level over time, next to your weight, side effects, how you feel and body data such as resting heart rate, HRV and sleep.</p><p class="sub">It runs at peakfade.com. This repository holds the source code of the app at app.peakfade.com.</p><p class="sub">Peakfade has a hosted MCP server. In Claude, ChatGPT or another compatible assistant, add a custom connector with this address:</p><p class="sub">Sign in at app.peakfade.com when prompted (OAuth), then choose the permissions: Read lets the assistant answer questions about your records, Write lets it log entries or change plans, and Delete lets it remove individual items. Peakfade never calls the AI on its own. You can review or disconnect the connection in Settings at any time. Full guide: peakfade.com/connect.</p><p class="sub">- app/server/: the Cloudflare Worker (accounts and sign-in, logs, plans, reminders, coach sharing, the REST API and the MCP server for Claude, ChatGPT and other AI assistants, Garmin and Intervals.icu connections). - app/migrations/: the D1 (SQLite) database schema, applied in numeric order. - app/public/: the web app. Plain JavaScript modules, no framework and no build step. - app/mcp-ui/: the level chart shown inside AI assistants. - app/test/ and app/scripts/: the test suite and the static preview generator. - app/README.md: the technical reference (data model, scheduling rules, level model, API and MCP). - app/DEPLOY.md: deployment notes, including release history from Peakfade&#x27;s o</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/CrankAddict--peakfade.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/KareemmSayed--Threshold.html">
+  <span class="name"><span class="owner">KareemmSayed/</span>Threshold</span>
+  <p>Garmin MCP server: connect Garmin Connect to Claude, ChatGPT and any AI. Readiness, HRV, training load, FIT analysis. Free on Cloudflare Workers.</p>
+  <span class="meta"><span>⭐ 7</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/futureweb--intervals-mcp-server.html">
+  <span class="name"><span class="owner">futureweb/</span>intervals-mcp-server</span>
+  <p>Advanced Intervals.icu MCP server for ChatGPT &amp; Claude: Garmin-enriched metrics, all custom fields &amp; streams, recovery insights, endurance performance analysis, OAuth. Community-maintained continuatio</p>
+  <span class="meta"><span>⭐ 5</span><span>Python</span></span>
+</a><a class="card" href="/s/charleswei118--aliasflare.html">
+  <span class="name"><span class="owner">charleswei118/</span>aliasflare</span>
+  <p>Self-hosted email aliases on Cloudflare Workers + D1 + Email Routing: Deploy button plus two Email Routing settings, reply from alias, OTP extraction, MCP for AI agents. 自建永久别名邮箱</p>
+  <span class="meta"><span>⭐ 27</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/ryanshatz--genesys-mcp.html">
+  <span class="name"><span class="owner">ryanshatz/</span>genesys-mcp</span>
+  <p>Your Genesys Cloud org, in your AI&#x27;s hands. Open-source MCP server on Cloudflare Workers. It builds, not just reads.</p>
+  <span class="meta"><span>⭐ 5</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/Hackeatutiempo--mapache.html">
+  <span class="name"><span class="owner">Hackeatutiempo/</span>mapache</span>
+  <p>Open-source mind maps and whiteboard on your computer or your team&#x27;s server: live collaboration, comments, and a built-in MCP server so your AI agent can build boards with you.</p>
+  <span class="meta"><span>⭐ 5</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/charleswei118--web2mcp.html">
+  <span class="name"><span class="owner">charleswei118/</span>web2mcp</span>
+  <p>Turn any website or REST API into MCP tools on Cloudflare Workers — config-driven, zero-dependency gateway so any AI agent can call them. 把任意网站/API 变成 AI 可调用的 MCP 工具</p>
+  <span class="meta"><span>⭐ 5</span><span>JavaScript</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JMINN0/ai-background-screen — MCP Server | MCP Radar</title>
+<meta name="description" content="Android virtual display for AI agents: run any app on a hidden second screen while you keep using your phone. No root, ADB only. MCP server + CLI. — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/JMINN0--ai-background-screen.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="JMINN0/ai-background-screen — MCP Server | MCP Radar">
+<meta property="og:description" content="Android virtual display for AI agents: run any app on a hidden second screen while you keep using your phone. No root, ADB only. MCP server + CLI. — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "JMINN0/ai-background-screen", "description": "Android virtual display for AI agents: run any app on a hidden second screen while you keep using your phone. No root, ADB only. MCP server + CLI.", "codeRepository": "https://github.com/JMINN0/ai-background-screen", "programmingLanguage": "JavaScript", "url": "https://mcp.liqiwa.com/s/JMINN0--ai-background-screen.html", "dateCreated": "2026-11-23"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">JMINN0/</span>ai-background-screen</h1>
+<p class="sub">Android virtual display for AI agents: run any app on a hidden second screen while you keep using your phone. No root, ADB only. MCP server + CLI.</p>
+<div class="chips">
+  <div class="chip">⭐ <b>3</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/javascript.html"><span class="lang-dot" style="--lang:#f1e05a"></span><b>JavaScript</b></a>
+  <div class="chip">momentum <b>▲ 6.0</b></div>
+  <div class="chip">created <b>2026-11-23</b></div>
+  <div class="chip">on radar since <b>2026-11-29</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/adb.html">adb</a><a class="topic" href="/topic/agent-tools.html">agent-tools</a><a class="topic" href="/topic/ai-agent.html">ai-agent</a><a class="topic" href="/topic/android.html">android</a><a class="topic" href="/topic/android-automation.html">android-automation</a><a class="topic" href="/topic/automation.html">automation</a><a class="topic" href="/topic/cli.html">cli</a><a class="topic" href="/topic/computer-use.html">computer-use</a><a class="topic" href="/topic/gui-agent.html">gui-agent</a><a class="topic" href="/topic/headless.html">headless</a><a class="topic" href="/topic/llm.html">llm</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/mobile-automation.html">mobile-automation</a><a class="topic" href="/topic/no-root.html">no-root</a><span class="topic">phone-agent</span><a class="topic" href="/topic/rpa.html">rpa</a><a class="topic" href="/topic/scrcpy.html">scrcpy</a><a class="topic" href="/topic/screen-capture.html">screen-capture</a><a class="topic" href="/topic/virtual-display.html">virtual-display</a></div>
+<a class="btn" href="https://github.com/JMINN0/ai-background-screen" rel="noopener">View on GitHub ↗</a>
+<h2>About ai-background-screen</h2><p class="sub">你刷视频、剪片子、聊天，AI 在另一块看不见的屏上跑 App、点按钮、打字。 你想看的时候瞄一眼浮窗，不想看就缩到最小。两边互不打扰。</p><p class="sub">- 这是什么 - 为什么会有这个项目 - 它能做什么 / 不能做什么 - 三分钟上手 - 5 分钟跑通 - 它是怎么做到的 - 浮窗：让你看见 AI 在干什么 - 开发历程 - ⚠️ 风险（必读） - 已知限制 - 给接手开发的人 / AI - 参与 - 授权</p><p class="sub">安卓有一套很少被用到的能力：创建一块和物理屏幕完全独立的虚拟显示器 （VirtualDisplay），在上面跑 App，用户看不见，主屏完全不受影响。</p><p class="sub">和 scrcpy 的区别：scrcpy 镜像的是你的主屏，AI 的操作直接显示在你脸上； 这里操作的是一块新建的显示设备，你在主屏做什么都不受影响。</p><p class="sub">和「模拟器」的区别：它跑在真实设备、真实系统上，App 就是正常安装的那个， 登录态共用，不是另一套环境。</p><p class="sub">「我的想法是我刷我的视频、我在主屏幕做视频，而你在后台自己建一个屏幕 做我要求你的事情，然后我还能随时看得到，不想看到的时候也可以缩到最小 就这么简单。</p><p class="sub">然后延伸出风控操作方式、工作时完成时出问题时会显示不同的边缘灯效， 然后还要我不能打扰到你虚拟屏，然后又延伸出一堆问题。」</p><p class="sub">要求 实现 ------ ① 双向不打扰 用户的操作不影响虚拟屏；AI 的操作不影响主屏 ② 随时看得到 浮窗实时显示虚拟屏画面（MJPEG，变化即出帧） ③ 随时能缩 36dp 缩略图，收起后画面仍刷新 ④ 状态能看出 边缘光效六档，working/done 全自动，只有异常要 AI 主动报</p><p class="sub">更详细的需求拆解见 docs/产品意图.md —— 那份文件是唯一需求依据， 改功能前先对一遍，跟它冲突的功能就是跑偏了。</p><p class="sub">能力 说明 ------ 在同一台手机上跑第二个 App 实例 用户主屏继续用，AI 在后台操作 点击 / 滑动 / 长按 / 双指 支持 60Hz 连续按住（游戏摇杆）、多指手势 中文输入 走「写剪贴板 + KEYCODEPASTE」，不弹输入法 截图 / OCR / 模板匹配 / 颜色检测 40 个工具，见工具清单 3D 游戏渲染 依赖设备 vendor.display.vdsallowhwc=1 多块屏 最多受设备内存限制（每块约 75-185MB） 实时看画面 MJPEG 推流到浮窗，变化即出帧</p><p class="sub">做不到 原因 ------ 操作银行 / 支付类 App FLAGSECURE 截不到图，等于瞎子 把微信/QQ 开两个独立实例 同进程，不是真分身 在 iPhone 上 平台不同 让虚拟屏上的 App 看到一个「正常的单屏环境」 虚拟屏对 App 可见，这是设计限制，见 风险 完全拟人化操作 adb input 没有 MOVE 轨迹、压力恒定，可被识别</p><p class="sub">完整清单（25 条）见 LIMITS.md —— 每条都写了「为什么做不到」和「怎么验证的」， 不是凭感觉写的。</p><p class="sub">为什么是 127.0.0.1：无线调试默认绑在 WiFi 网卡上，WiFi 一断就没了。 跑一次 adb tcpip 5555 之后固定走回环，关 WiFi、开飞行模式都不断。</p><p class="sub">运行时不需要构建。 screen/assets/ 里的 scrcpy-server.jar、framesrv.dex、 ai-overlay.apk 都已经提交在仓库里，装完就能用。 只有要改悬浮窗 / 取帧服务时才需要构建，见 构建。</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/JMINN0--ai-background-screen.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/kilolonion--agent-vscreen.html">
+  <span class="name"><span class="owner">kilolonion/</span>agent-vscreen</span>
+  <p>A background virtual screen for any Android AI agent: it operates apps on an invisible display while you keep using your phone. CLI / MCP / HTTP, Shizuku, no root. 给任何手机 agent 用的后台副屏。</p>
+  <span class="meta"><span>⭐ 63</span><span>Kotlin</span></span>
+</a><a class="card" href="/s/KnifeLemon--Droidline.html">
+  <span class="name"><span class="owner">KnifeLemon/</span>Droidline</span>
+  <p>Android automation from code. Test your apps on real phones, script the tasks you repeat, run a shelf of phones, or let an AI agent use one, from Python, Node.js, the CLI, HTTP or Appium clients. No A</p>
+  <span class="meta"><span>⭐ 18</span><span>Go</span></span>
+</a><a class="card" href="/s/nikships--droid-codex-computer-use.html">
+  <span class="name"><span class="owner">nikships/</span>droid-codex-computer-use</span>
+  <p>🖱️ Let Factory Droid control your Mac with the Codex app&#x27;s Computer Use tool. One-command install, no approval forms, works with any Codex install path.</p>
+  <span class="meta"><span>⭐ 3</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/hridaya423--phonedriver.html">
+  <span class="name"><span class="owner">hridaya423/</span>phonedriver</span>
+  <p>Open-source MCP server and CLI that lets AI agents like Claude Code see and control Android and iOS phones.</p>
+  <span class="meta"><span>⭐ 48</span><span>Rust</span></span>
+</a><a class="card" href="/s/chongyangzhang92-hub--Sol-Next.html">
+  <span class="name"><span class="owner">chongyangzhang92-hub/</span>Sol-Next</span>
+  <p>Sol Next 9.0.4 — Free Open-Source AI &#x27;Hands&#x27; on Android &amp; HarmonyOS: Operates Apps in a 1:1 Background Screen, 4.5s Screen Translate, AI Anti-Scam Calls &amp; Gaming · Free Built-In DeepSeek · Wi-Fi-Off P</p>
+  <span class="meta"><span>⭐ 48</span><span>Python</span></span>
+</a><a class="card" href="/s/Stiviemain--paneless.html">
+  <span class="name"><span class="owner">Stiviemain/</span>paneless</span>
+  <p>Native Windows GUI for scrcpy &amp; adb — wireless/USB mirroring, Remote Android apps with shortcuts, live clipboard/files/quick controls, fleet automation, and local MCP for AI. No phone app required.</p>
+  <span class="meta"><span>⭐ 10</span><span>C#</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>
