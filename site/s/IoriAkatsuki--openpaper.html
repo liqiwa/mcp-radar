@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IoriAkatsuki/openpaper — MCP Server | MCP Radar</title>
+<meta name="description" content="MCP server &amp; CLI: AI agents fetch full-text papers via your university subscription — headless auto-login, EnLink tunnel, auto Cloudflare Turnstile, E — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/IoriAkatsuki--openpaper.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="IoriAkatsuki/openpaper — MCP Server | MCP Radar">
+<meta property="og:description" content="MCP server &amp; CLI: AI agents fetch full-text papers via your university subscription — headless auto-login, EnLink tunnel, auto Cloudflare Turnstile, E — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "IoriAkatsuki/openpaper", "description": "MCP server & CLI: AI agents fetch full-text papers via your university subscription — headless auto-login, EnLink tunnel, auto Cloudflare Turnstile, Elsevier without API key", "codeRepository": "https://github.com/IoriAkatsuki/openpaper", "programmingLanguage": "Python", "url": "https://mcp.liqiwa.com/s/IoriAkatsuki--openpaper.html", "dateCreated": "2026-11-30"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">IoriAkatsuki/</span>openpaper</h1>
+<p class="sub">MCP server &amp; CLI: AI agents fetch full-text papers via your university subscription — headless auto-login, EnLink tunnel, auto Cloudflare Turnstile, Elsevier without API key</p>
+<div class="chips">
+  <div class="chip">⭐ <b>4</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/python.html"><span class="lang-dot" style="--lang:#3572A5"></span><b>Python</b></a>
+  <div class="chip">momentum <b>▲ 40.0</b></div>
+  <div class="chip">created <b>2026-11-30</b></div>
+  <div class="chip">on radar since <b>2026-11-30</b></div>
+  
+</div>
+<div class="topics"><span class="topic">academic-papers</span><span class="topic">carsi</span><a class="topic" href="/topic/claude-code.html">claude-code</a><span class="topic">cloudflare-bypass</span><span class="topic">elsevier</span><span class="topic">ieee</span><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/model-context-protocol.html">model-context-protocol</a><span class="topic">paper-downloader</span><a class="topic" href="/topic/python.html">python</a><a class="topic" href="/topic/research-tools.html">research-tools</a><span class="topic">webvpn</span></div>
+<a class="btn" href="https://github.com/IoriAkatsuki/openpaper" rel="noopener">View on GitHub ↗</a>
+<h2>About openpaper</h2><p class="sub">让 AI Agent 在后台用你学校的订阅下载论文全文：无头、自动登录、自动过 Cloudflare。</p><p class="sub">对 Claude Code、Codex、Antigravity、Cursor 等 Agent 说一句「帮我下这篇论文 DOI: 10.1016/...」，OpenPaper 会先找开放获取版本；找不到时，用学校的订阅在后台下载 PDF 并抽出正文，返回给 Agent。整个过程不弹窗，也不需要你点验证码。</p><p class="sub">OpenPaper 一般的论文下载工具 --------- 登录 账号存在系统钥匙环，会话过期时无头自动续期 弹出浏览器让你手动登录 Cloudflare / Turnstile 学校出口 IP + 真浏览器指纹，自动点击 Turnstile 卡在「请验证您是真人」 Elsevier / ScienceDirect 走学校订阅直接下 PDF，不需要 API key 要申请 Elsevier API key，或者放弃 易安联（EnLink）学校 内置全隧道（学校出口 IP） WebVPN 反代，经常被 CF 拦 运行方式 MCP 在后台跑，适合 Agent 批量调用 需要人一直守着</p><p class="sub">出版商 结果 ------ IEEE Xplore ✅ PDF Wiley ✅ PDF（隧道或 CARSI） Elsevier / ScienceDirect ✅ PDF（冷启动 15–60 秒） Nature / Springer ✅ PDF ACS ⚠️ 时好时坏，开放获取的可以 Taylor &amp; Francis ❌ 只有摘要（学校未订阅） RSC ❌ id.rsc.org 无法访问</p><p class="sub">其他学校走 WebVPN、EZproxy、EasyConnect、aTrust，内置 100+ 高校配置；没实测过的，欢迎提 issue 反馈结果。</p><p class="sub">易安联学校建议再开隧道（见下文易安联隧道），Elsevier 和 Wiley 都靠它。</p><p class="sub">工具 作用 ------ fetchpaper 按 DOI 或 URL 获取全文（Markdown/文本），同时保存 PDF searchpapers 按关键词搜索论文，可限年份 getpapermetadata 获取标题、作者、摘要、引用数 configureschool 设置学校（首次使用时 Agent 会问你）</p><p class="sub">帮我找 2023 年以后钙钛矿太阳能电池的高引论文，把前 5 篇的 PDF 都下下来</p><p class="sub">1. 开放获取：Unpaywall、arXiv 2. 易安联隧道（健康时）：无头浏览器经学校 IP 直连出版商 3. 回退：WebVPN → CARSI 机构登录 → FlareSolverr 4. 都不行时返回元数据，并说明原因（未订阅、需要登录等）</p><p class="sub">- Python = 3.10，Linux（钥匙环用 libsecret 的 secret-tool） - CloakBrowser（随依赖安装，首次运行时自动下载浏览器） - 易安联隧道需要 Node.js 和 openenlink（njupt 分支） - FlareSolverr 可选</p><p class="sub">- 自动续期：运行一次 openpaper save-credentials，账号密码存入系统钥匙环（libsecret / secret-tool），不写入明文文件。WebVPN 会话或统一认证票据过期时，会用无头浏览器自动重新登录。自动登录每次只尝试一次，失败（例如出现验证码）时返回 needslogin，并附上处理建议。 - MCP 全程无头：MCP 后台不会弹出浏览器窗口，需要人工介入时会在结果里返回状态和处理建议。 - CARSI：在 ~/.openpaper/config.json 中设置 carsiidpentityid（南邮为 https://idp.njupt.edu.cn/</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/IoriAkatsuki--openpaper.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/Stupidoodle--swissdevjobs-cli.html">
+  <span class="name"><span class="owner">Stupidoodle/</span>swissdevjobs-cli</span>
+  <p>Search &amp; apply to ~4,700 salary-transparent tech jobs across 7 countries (🇨🇭🇩🇪🇬🇧🇺🇸🇨🇦🇳🇱🇫🇷) from your terminal or AI agent — zero-dependency Python CLI + MCP server + Claude Code plugin</p>
+  <span class="meta"><span>⭐ 92</span><span>Python</span></span>
+</a><a class="card" href="/s/SecFathy--otpkit.html">
+  <span class="name"><span class="owner">SecFathy/</span>otpkit</span>
+  <p>MCP server for temporary email &amp; SMS — receive OTPs, verification links, and confirmation codes. Zero API keys required.</p>
+  <span class="meta"><span>⭐ 78</span><span>Python</span></span>
+</a><a class="card" href="/s/mazulo--leis-mcp.html">
+  <span class="name"><span class="owner">mazulo/</span>leis-mcp</span>
+  <p>Servidor MCP para buscar e citar a legislação brasileira no Claude e em qualquer assistente de IA: texto exato de 1,2 milhão de normas (CF, CLT, CDC, Código Civil, LGPD…), com fonte oficial e avisos d</p>
+  <span class="meta"><span>⭐ 58</span><span>Python</span></span>
+</a><a class="card" href="/s/Mason-Levyy--garmin-personal-mcp.html">
+  <span class="name"><span class="owner">Mason-Levyy/</span>garmin-personal-mcp</span>
+  <p>MCP server for Garmin Connect on Garmin&#x27;s official Personal API: sleep, HRV, body battery, activities, and more from Claude or any MCP client</p>
+  <span class="meta"><span>⭐ 39</span><span>Python</span></span>
+</a><a class="card" href="/s/aka-kika--hig-mcp.html">
+  <span class="name"><span class="owner">aka-kika/</span>hig-mcp</span>
+  <p>MCP server serving Apple Human Interface Guidelines as structured design tokens for AI coding agents — post-WWDC25 system colors, Liquid Glass constraints, SwiftUI mappings.</p>
+  <span class="meta"><span>⭐ 31</span><span>Python</span></span>
+</a><a class="card" href="/s/PyModel--jev-judge-mcp.html">
+  <span class="name"><span class="owner">PyModel/</span>jev-judge-mcp</span>
+  <p>Typed judgment tools for MCP agents. TypeSafe&#x27;s Jev model as verify, screen, find, classify, rerank, decide, compare, extract, review, gate, and score: the model judges, policy decides auto, review, o</p>
+  <span class="meta"><span>⭐ 29</span><span>Python</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

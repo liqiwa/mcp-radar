@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>johunsang/stock-replay — MCP Server | MCP Radar</title>
+<meta name="description" content="코스피·코스닥 실데이터로 매매 공식을 검증하고 비교하는 웹 백테스터와 MCP 서버 — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/johunsang--stock-replay.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="johunsang/stock-replay — MCP Server | MCP Radar">
+<meta property="og:description" content="코스피·코스닥 실데이터로 매매 공식을 검증하고 비교하는 웹 백테스터와 MCP 서버 — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "johunsang/stock-replay", "description": "코스피·코스닥 실데이터로 매매 공식을 검증하고 비교하는 웹 백테스터와 MCP 서버", "codeRepository": "https://github.com/johunsang/stock-replay", "programmingLanguage": "JavaScript", "url": "https://mcp.liqiwa.com/s/johunsang--stock-replay.html", "dateCreated": "2026-11-30"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">johunsang/</span>stock-replay</h1>
+<p class="sub">코스피·코스닥 실데이터로 매매 공식을 검증하고 비교하는 웹 백테스터와 MCP 서버</p>
+<div class="chips">
+  <div class="chip">⭐ <b>5</b> stars</div>
+  <div class="chip">⑂ <b>5</b> forks</div>
+  <a class="chip" href="/lang/javascript.html"><span class="lang-dot" style="--lang:#f1e05a"></span><b>JavaScript</b></a>
+  <div class="chip">momentum <b>▲ 60.0</b></div>
+  <div class="chip">created <b>2026-11-30</b></div>
+  <div class="chip">on radar since <b>2026-11-30</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/backtesting.html">backtesting</a><a class="topic" href="/topic/cloudflare-workers.html">cloudflare-workers</a><span class="topic">kosdaq</span><span class="topic">kospi</span><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/quantitative-finance.html">quantitative-finance</a></div>
+<a class="btn" href="https://github.com/johunsang/stock-replay" rel="noopener">View on GitHub ↗</a><a class="btn ghost" href="https://stock-replay-lab.johunsang.workers.dev/" rel="noopener nofollow">Homepage ↗</a>
+<h2>About stock-replay</h2><p class="sub">“어제 종가가 1만 원 이상인 종목 중 거래대금 상위 5개를 사고, 10% 오르면 팔았다면?” 코스피·코스닥 5년 일봉으로 이 질문을 실험할 수 있습니다. 투자금과 매매 조건을 바꾸면 계좌를 다시 계산하고, 날짜를 선택하면 그날 어떤 종목을 왜 사고팔았는지 보여줍니다.</p><p class="sub">웹에서 바로 실험하기 · 화면으로 배우기 · MCP·API 연결하기 · 내 서버에서 실행하기</p><p class="sub">1. 웹의 공식 편집에서 거래대금 상위 매수를 고릅니다. 시장은 코스닥, 시작 자금은 1,000만 원, 기간은 2024-01-02 ~ 2024-12-30으로 설정합니다. 관심 종목을 비우면 코스닥 전체가 대상입니다. 2. 전일 종가 10,000원 이상, 거래대금 높은 순, 상위·보유 한도 5종목을 확인합니다. 목표 수익률에 5를 입력하고 공식 비교 → 현재 공식 담기에서 이름을 ‘익절 5%’로 정합니다. 3. 목표 수익률을 10으로 바꾸고 ‘익절 10%’도 담습니다. 같은 조건으로 비교를 누르면 같은 244거래일의 두 계좌가 한 차트에 나타납니다.</p><p class="sub">1,000만 원으로 시작한 계좌 최종 평가액 누적 수익률 최대 낙폭 매수 / 매도 --- ---: ---: ---: ---: 익절 5% 4,775,694원 −52.24% −53.84% 18회 / 13회 익절 10% 5,138,405원 −48.62% −50.14% 13회 / 8회</p><p class="sub">두 공식 모두 손실을 냈습니다. 익절률은 한 종목을 파는 기준입니다. 목표가에 닿지 않은 종목은 계속 보유하므로, 마지막 날의 계좌 평가액에는 그 주식의 손익도 들어갑니다. 위 결과는 2026-11-26 종료 자료와 기본 거래비용으로 재현했습니다. 시장 구분은 자료에 기록된 종목별 마지막 시장을 사용합니다.</p><p class="sub">익절률 비교 따라 하기 · 37초 · 주식 기능 전체 둘러보기 · 46초</p><p class="sub">하고 싶은 일 시작할 곳 --- --- 여러 종목을 고르거나 특정 종목만 제외하기 시장과 관심 종목 설정 골든크로스·상한가·코스피 200을 매매 조건으로 쓰기 조건과 지표 고르기 수익률이 꺾인 날의 보유 종목과 체결 이유 찾기 거래일 재생과 결과 읽기 공식의 보유 한도·익절률을 탐색하고 다른 기간에서 검증하기 공식 비교와 최적화 Codex에 한국어로 실험 요청하기 MCP 설치와 첫 질문 내 공식의 결과를 다른 서비스에서 읽기 공식 저장과 읽기 전용 API</p><p class="sub">국내 자료에는 2026-11-26 기준 3,088개 종목 코드, 유효 일봉 3,133,466건이 있습니다. 지표 찾기에서 KRX 지수 492개의 종가·등락률·이동평균 대비 괴리율을 조건에 추가할 수 있습니다. 소스는 MIT로 공개하며, 시세 자료와 글꼴의 출처는 별도로 표시했습니다. 데이터와 실행 환경 · MIT 라이선스</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/johunsang--stock-replay.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/jackson-cmd--risk-aware-trading-agents.html">
+  <span class="name"><span class="owner">jackson-cmd/</span>risk-aware-trading-agents</span>
+  <p>AI trading agents for US stocks with news backtesting that can&#x27;t see the future: a public LLM trading agent leaderboard (rta-bench-1), frozen point-in-time 2020/2022/2026 markets (prices, VIX, news), </p>
+  <span class="meta"><span>⭐ 236</span><span>Python</span></span>
+</a><a class="card" href="/s/cplj--axiocairn-mcp.html">
+  <span class="name"><span class="owner">cplj/</span>axiocairn-mcp</span>
+  <p>Axiocairn hosted MCP server: market briefs and stock model assessments with data dates and invalidation conditions.</p>
+  <span class="meta"><span>⭐ 34</span><span>Python</span></span>
+</a><a class="card" href="/s/charleswei118--aliasflare.html">
+  <span class="name"><span class="owner">charleswei118/</span>aliasflare</span>
+  <p>Self-hosted email aliases on Cloudflare Workers + D1 + Email Routing: Deploy button plus two Email Routing settings, reply from alias, OTP extraction, MCP for AI agents. 自建永久别名邮箱</p>
+  <span class="meta"><span>⭐ 27</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/ryanshatz--genesys-mcp.html">
+  <span class="name"><span class="owner">ryanshatz/</span>genesys-mcp</span>
+  <p>Your Genesys Cloud org, in your AI&#x27;s hands. Open-source MCP server on Cloudflare Workers. It builds, not just reads.</p>
+  <span class="meta"><span>⭐ 5</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/charleswei118--web2mcp.html">
+  <span class="name"><span class="owner">charleswei118/</span>web2mcp</span>
+  <p>Turn any website or REST API into MCP tools on Cloudflare Workers — config-driven, zero-dependency gateway so any AI agent can call them. 把任意网站/API 变成 AI 可调用的 MCP 工具</p>
+  <span class="meta"><span>⭐ 5</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/signal-forge-ai--x402-agent-tools.html">
+  <span class="name"><span class="owner">signal-forge-ai/</span>x402-agent-tools</span>
+  <p>Pay-per-call tools for AI agents: web-to-markdown, Base onchain data, crypto alerts. USDC on Base via x402. Remote MCP server.</p>
+  <span class="meta"><span>⭐ 4</span><span>JavaScript</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>
