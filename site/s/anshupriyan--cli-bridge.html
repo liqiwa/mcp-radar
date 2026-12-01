@@ -97,14 +97,18 @@ padding:9px 18px;font-size:14px;cursor:pointer}
   <div class="chip">on radar since <b>2026-07-23</b></div>
   
 </div>
-<div class="topics"><a class="topic" href="/topic/ai-agent.html">ai-agent</a><a class="topic" href="/topic/ai-tools.html">ai-tools</a><a class="topic" href="/topic/audit-log.html">audit-log</a><a class="topic" href="/topic/claude.html">claude</a><a class="topic" href="/topic/claude-desktop.html">claude-desktop</a><a class="topic" href="/topic/cli.html">cli</a><a class="topic" href="/topic/developer-tools.html">developer-tools</a><a class="topic" href="/topic/devtools.html">devtools</a><span class="topic">filesystem</span><a class="topic" href="/topic/local-first.html">local-first</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/model-context-protocol.html">model-context-protocol</a><a class="topic" href="/topic/nodejs.html">nodejs</a><span class="topic">ripgrep</span><a class="topic" href="/topic/sandbox.html">sandbox</a><span class="topic">shell-execution</span><a class="topic" href="/topic/typescript.html">typescript</a></div>
+<div class="topics"><a class="topic" href="/topic/ai-agent.html">ai-agent</a><a class="topic" href="/topic/ai-tools.html">ai-tools</a><a class="topic" href="/topic/audit-log.html">audit-log</a><a class="topic" href="/topic/claude.html">claude</a><a class="topic" href="/topic/claude-desktop.html">claude-desktop</a><a class="topic" href="/topic/cli.html">cli</a><a class="topic" href="/topic/developer-tools.html">developer-tools</a><a class="topic" href="/topic/devtools.html">devtools</a><span class="topic">filesystem</span><a class="topic" href="/topic/local-first.html">local-first</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/model-context-protocol.html">model-context-protocol</a><a class="topic" href="/topic/nodejs.html">nodejs</a><a class="topic" href="/topic/ripgrep.html">ripgrep</a><a class="topic" href="/topic/sandbox.html">sandbox</a><span class="topic">shell-execution</span><a class="topic" href="/topic/typescript.html">typescript</a></div>
 <a class="btn" href="https://github.com/anshupriyan/cli-bridge" rel="noopener">View on GitHub ↗</a>
 <h2>About cli-bridge</h2><p class="sub">A local Model Context Protocol (MCP) server that gives Claude Desktop — or any MCP-compatible client — sandboxed filesystem access and gated shell command execution, scoped entirely to a single workspace root directory.</p><p class="sub">cli-bridge is a lightweight MCP server that plugs into Claude Desktop (or any MCP client) and gives it:</p><p class="sub">- 📂 Filesystem tools — read, write, edit, search, and grep files, all confined to one workspace root - 💻 Shell execution — run real commands on your machine, gated behind an explicit Dev Mode toggle - 📝 Project memory — an append-only journal (PROJECTLOG.md) so an agent can pick up context across sessions - 🔒 Audit logging — every tool call recorded to a local log file, nothing sent anywhere else</p><p class="sub">Everything runs locally, on your machine — no external API calls, no cloud dependency, no telemetry.</p><p class="sub">⚠️ Dev Mode — Read Before Enabling Shell Execution</p><p class="sub">[!CAUTION] executecommand can run any executable available on your system, with the same permissions as the app hosting the MCP client. This is real shell execution, not a sandbox.</p><p class="sub">------ Default state Dev Mode is OFF every time the server starts. executecommand is blocked before anything spawns. Turning it on Requires an explicit toggledevmode({ enabledevmode: true }) call — nothing enables it silently. Your responsibility Once enabled, any command run — including destructive ones (deleting files, modifying system state, installing software, network calls) — executes for real. There is no command allowlist, no confirmation beyond your MCP client&#x27;s own approval settings, and no undo. Liability This project&#x27;s </p><p class="sub"><i>From the project README.</i></p>
 <h2>Maintaining this server?</h2>
 <p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
 <pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/anshupriyan--cli-bridge.html)</pre>
 <button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
-<h2>Related MCP servers</h2><a class="card" href="/s/bolivestilo--Homekit.html">
+<h2>Related MCP servers</h2><a class="card" href="/s/alperensarikavak--slimcp.html">
+  <span class="name"><span class="owner">alperensarikavak/</span>slimcp</span>
+  <p>Cut MCP tool token usage by 90%+. Audit how much context your MCP servers eat and slim it down with a smart proxy — Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Codex.</p>
+  <span class="meta"><span>⭐ 3</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/bolivestilo--Homekit.html">
   <span class="name"><span class="owner">bolivestilo/</span>Homekit</span>
   <p>Homekit gives any AI agent direct, physical control over Apple Home. Flip lights. Lock doors. Read sensors. Through a single open interface.</p>
   <span class="meta"><span>⭐ 68</span><span>TypeScript</span></span>
@@ -123,10 +127,6 @@ padding:9px 18px;font-size:14px;cursor:pointer}
 </a><a class="card" href="/s/xfloukiex-lab--pandaclip.html">
   <span class="name"><span class="owner">xfloukiex-lab/</span>pandaclip</span>
   <p>One local-first MCP server for agent working state — clipboard history &amp; snippets, TTL cache, file-organizer overlay, and a knowledge graph — plus a live desktop activity lens. 40 tools, SQLite everyw</p>
-  <span class="meta"><span>⭐ 4</span><span>TypeScript</span></span>
-</a><a class="card" href="/s/adityajha2005--decisionkit.html">
-  <span class="name"><span class="owner">adityajha2005/</span>decisionkit</span>
-  <p>Fast, cheap, probability-scored decisions for coding agents, scripts and CI. CLI + MCP server + Claude Code plugin for the OpenAI Decisions API and Jev (TypeSafe AI).</p>
   <span class="meta"><span>⭐ 4</span><span>TypeScript</span></span>
 </a>
 

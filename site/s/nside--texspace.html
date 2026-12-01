@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>nside/texspace — MCP Server | MCP Radar</title>
+<meta name="description" content="Serverless planet-scale geocoding in Rust &amp; WASM — query 427M global rooftops from 8.5 GB of static files over HTTP Range (zero servers, MIT) — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/nside--texspace.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="nside/texspace — MCP Server | MCP Radar">
+<meta property="og:description" content="Serverless planet-scale geocoding in Rust &amp; WASM — query 427M global rooftops from 8.5 GB of static files over HTTP Range (zero servers, MIT) — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "nside/texspace", "description": "Serverless planet-scale geocoding in Rust & WASM — query 427M global rooftops from 8.5 GB of static files over HTTP Range (zero servers, MIT)", "codeRepository": "https://github.com/nside/texspace", "programmingLanguage": "Rust", "url": "https://mcp.liqiwa.com/s/nside--texspace.html", "dateCreated": "2026-11-29"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">nside/</span>texspace</h1>
+<p class="sub">Serverless planet-scale geocoding in Rust &amp; WASM — query 427M global rooftops from 8.5 GB of static files over HTTP Range (zero servers, MIT)</p>
+<div class="chips">
+  <div class="chip">⭐ <b>6</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/rust.html"><span class="lang-dot" style="--lang:#dea584"></span><b>Rust</b></a>
+  <div class="chip">momentum <b>▲ 60.0</b></div>
+  <div class="chip">created <b>2026-11-29</b></div>
+  <div class="chip">on radar since <b>2026-12-01</b></div>
+  
+</div>
+<div class="topics"><span class="topic">address-verification</span><a class="topic" href="/topic/cloudflare-workers.html">cloudflare-workers</a><a class="topic" href="/topic/duckdb.html">duckdb</a><span class="topic">geocoder</span><span class="topic">geocoding</span><a class="topic" href="/topic/geospatial.html">geospatial</a><span class="topic">http-range</span><span class="topic">maplibre</span><a class="topic" href="/topic/mcp.html">mcp</a><span class="topic">openstreetmap</span><span class="topic">overture-maps</span><span class="topic">pelias</span><span class="topic">pmtiles</span><span class="topic">reverse-geocoding</span><a class="topic" href="/topic/rust.html">rust</a><span class="topic">s2-geometry</span><a class="topic" href="/topic/serverless.html">serverless</a><a class="topic" href="/topic/sqlite.html">sqlite</a><a class="topic" href="/topic/wasm.html">wasm</a><a class="topic" href="/topic/webassembly.html">webassembly</a></div>
+<a class="btn" href="https://github.com/nside/texspace" rel="noopener">View on GitHub ↗</a><a class="btn ghost" href="https://texspace.dev" rel="noopener nofollow">Homepage ↗</a>
+<h2>About texspace</h2><p class="sub">Serverless planet-scale geocoding. Query 427M global rooftops directly from 8.5 GB of static files — in the browser, at the edge (Cloudflare Workers), offline on iOS/Android, or locally in Rust, JavaScript/TypeScript, Python, and DuckDB — with no servers, no Elasticsearch or PostgreSQL, no libpostal, and zero per-request fees.</p><p class="sub">Implements TEXSPACE (Robust Location Search from Text Queries, Sengar et al., ACMGIS &#x27;07) over Hilbert-clustered .txg HTTP Range archives (TXGSPEC.md) and memory-mapped SQLite shards with S2 cell geometry, built from OpenStreetMap, Overture Maps, OpenAddresses, GeoNames, and public cadastre parcels.</p><p class="sub">- Live serverless demo: texspace.dev / texspace.dev/demo - JavaScript / TypeScript SDK: npmjs.com/package/texspace (npm install texspace) - Rust CLI &amp; crates: crates.io/crates/texspace - Pre-built binaries (7 platforms + DuckDB + iOS/Android + WASM): GitHub Releases</p><p class="sub">Quickstart (Serverless — Zero Servers, Zero Download)</p><p class="sub">Or drop a 100% serverless geocoder onto any MapLibre GL + PMTiles map in 3 lines (see examples/maplibre-pmtiles/):</p><p class="sub">Or query from the Rust CLI with zero local download:</p><p class="sub">Verified Serverless Benchmarks (8.52 GB .txg v1, 0 servers): 93.9% Top-1 / 95.5% Top-3 (14.6 m median) on the strictly blind 440-query 5-continent third-party civic holdout (vs. Google Maps 93.6%, Mapbox 87.5%, Pelias 76.6%, Photon 63.2%), and 70.4% GH6 on MESSY STREETS Table 4 (72.58% full 10k Gold, 44.7 m median, 174 QPS) — see eval/txgbenchmarkreport.md.</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/nside--texspace.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/BlackHole1--passportsim.html">
+  <span class="name"><span class="owner">BlackHole1/</span>passportsim</span>
+  <p>Develop and debug FoloToy AI Passport firmware without the device: an ESP32-C3 emulator that runs unmodified ESP-IDF images in the browser (WebAssembly) or on macOS and Windows, with a CLI and an MCP </p>
+  <span class="meta"><span>⭐ 11</span><span>Rust</span></span>
+</a><a class="card" href="/s/platypus-labs--platypus-db.html">
+  <span class="name"><span class="owner">platypus-labs/</span>platypus-db</span>
+  <p>Fast, lightweight SQL client for PostgreSQL, MySQL, SQL Server, SQLite, DuckDB and more, with an MCP server for AI agents. Rust + Tauri.</p>
+  <span class="meta"><span>⭐ 9</span><span>Rust</span></span>
+</a><a class="card" href="/s/do-md--homekb.html">
+  <span class="name"><span class="owner">do-md/</span>homekb</span>
+  <p>Local-first personal Markdown knowledge base with semantic search, AI Q&amp;A, MCP, desktop/web clients, and a self-hostable zero-data-at-rest relay.</p>
+  <span class="meta"><span>⭐ 6</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/Adeniyikayodee--ng-postcode.html">
+  <span class="name"><span class="owner">Adeniyikayodee/</span>ng-postcode</span>
+  <p>Rust, Python, JavaScript, and Java libraries and MCP servers for Nigeria&#x27;s NIPOST digital postcode (NDAPS): offline validation, lookup, and reverse geocoding.</p>
+  <span class="meta"><span>⭐ 4</span><span>Python</span></span>
+</a><a class="card" href="/s/emanuele-em--kanzo.html">
+  <span class="name"><span class="owner">emanuele-em/</span>kanzo</span>
+  <p>Self-hosted kanban for humans and agents. One 4 MB binary, starts in 2 ms, zero setup.</p>
+  <span class="meta"><span>⭐ 198</span><span>Rust</span></span>
+</a><a class="card" href="/s/hsuanshao--AgentMemory.html">
+  <span class="name"><span class="owner">hsuanshao/</span>AgentMemory</span>
+  <p>Self-hosted memory service for AI agents that work in teams, written in Rust: layered L0→L3 memory, async LLM distillation, hybrid BM25 + vector recall, and department/team/member isolation. SQLite or</p>
+  <span class="meta"><span>⭐ 36</span><span>Rust</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>
