@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>mayank-urnextdoor/mcp-kit — MCP Server | MCP Radar</title>
-<meta name="description" content="Production-ready TypeScript starter kit for MCP servers: scoped token auth, rate limiting, typed tools, audit logging — stats, momentum and related MCP servers on MCP Radar.">
+<meta name="description" content="TypeScript layer for MCP servers on a network: scoped bearer tokens, per-token rate limits, typed zod tools, JSON audit logs. Streamable HTTP and stdi — stats, momentum and related MCP servers on MCP Radar.">
 <link rel="canonical" href="https://mcp.liqiwa.com/s/mayank-urnextdoor--mcp-kit.html">
 <link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
 <meta property="og:title" content="mayank-urnextdoor/mcp-kit — MCP Server | MCP Radar">
-<meta property="og:description" content="Production-ready TypeScript starter kit for MCP servers: scoped token auth, rate limiting, typed tools, audit logging — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:description" content="TypeScript layer for MCP servers on a network: scoped bearer tokens, per-token rate limits, typed zod tools, JSON audit logs. Streamable HTTP and stdi — stats, momentum and related MCP servers on MCP Radar.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://mcp.liqiwa.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -73,7 +73,7 @@ border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none
 .subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
 padding:9px 18px;font-size:14px;cursor:pointer}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "mayank-urnextdoor/mcp-kit", "description": "Production-ready TypeScript starter kit for MCP servers: scoped token auth, rate limiting, typed tools, audit logging", "codeRepository": "https://github.com/mayank-urnextdoor/mcp-kit", "programmingLanguage": "TypeScript", "url": "https://mcp.liqiwa.com/s/mayank-urnextdoor--mcp-kit.html", "dateCreated": "2026-11-27"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "mayank-urnextdoor/mcp-kit", "description": "TypeScript layer for MCP servers on a network: scoped bearer tokens, per-token rate limits, typed zod tools, JSON audit logs. Streamable HTTP and stdio.", "codeRepository": "https://github.com/mayank-urnextdoor/mcp-kit", "programmingLanguage": "TypeScript", "url": "https://mcp.liqiwa.com/s/mayank-urnextdoor--mcp-kit.html", "dateCreated": "2026-11-27"}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
@@ -87,17 +87,17 @@ padding:9px 18px;font-size:14px;cursor:pointer}
 </header>
 
 <h1><span class="owner">mayank-urnextdoor/</span>mcp-kit</h1>
-<p class="sub">Production-ready TypeScript starter kit for MCP servers: scoped token auth, rate limiting, typed tools, audit logging</p>
+<p class="sub">TypeScript layer for MCP servers on a network: scoped bearer tokens, per-token rate limits, typed zod tools, JSON audit logs. Streamable HTTP and stdio.</p>
 <div class="chips">
   <div class="chip">⭐ <b>4</b> stars</div>
   <div class="chip">⑂ <b>0</b> forks</div>
   <a class="chip" href="/lang/typescript.html"><span class="lang-dot" style="--lang:#3178c6"></span><b>TypeScript</b></a>
-  <div class="chip">momentum <b>▲ 10.0</b></div>
+  <div class="chip">momentum <b>▲ 8.0</b></div>
   <div class="chip">created <b>2026-11-27</b></div>
   <div class="chip">on radar since <b>2026-12-01</b></div>
   
 </div>
-<div class="topics"><a class="topic" href="/topic/ai-agents.html">ai-agents</a><a class="topic" href="/topic/claude.html">claude</a><a class="topic" href="/topic/llm.html">llm</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/model-context-protocol.html">model-context-protocol</a><a class="topic" href="/topic/rate-limiting.html">rate-limiting</a><a class="topic" href="/topic/security.html">security</a><a class="topic" href="/topic/typescript.html">typescript</a></div>
+<div class="topics"><a class="topic" href="/topic/ai-agents.html">ai-agents</a><a class="topic" href="/topic/claude.html">claude</a><a class="topic" href="/topic/llm.html">llm</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/model-context-protocol.html">model-context-protocol</a><a class="topic" href="/topic/rate-limiting.html">rate-limiting</a><a class="topic" href="/topic/security.html">security</a><a class="topic" href="/topic/typescript.html">typescript</a><span class="topic">zod</span></div>
 <a class="btn" href="https://github.com/mayank-urnextdoor/mcp-kit" rel="noopener">View on GitHub ↗</a>
 <h2>About mcp-kit</h2><p class="sub">A small TypeScript framework for building Model Context Protocol servers that are safe to put on a network.</p><p class="sub">The official @modelcontextprotocol/sdk gives you the protocol and the transports. It leaves out everything around them: who is calling, what they may do, how often, and what happened. Every MCP server that leaves localhost ends up writing that layer. mcp-kit is that layer, kept small enough to read in one sitting (roughly 1,000 lines of non-comment code in src/).</p><p class="sub">- Scoped bearer tokens. Tokens look like mcpk. Only a SHA-256 hash is stored, lookup is by the public id, and comparison is constant time. Each token has a set of scopes (read, write, or your own). - Scope-aware tools. tools/list only shows a caller the tools its token can use. tools/call checks the scope again before anything runs. - defineTool(). A zod schema, a required scope and a typed handler. Input is validated, defaults are applied, and failures come back as structured errors with field paths. - Per-token rate limiting. A token bucket with a pluggable store interface. The default store is in-memory. Requests over the limit get 429 with Retry-After. - Structured logs and audit events. JSON lines on stderr, request ids that you can pass in with X-Request-Id, redaction of secret-looking fields, and one audit event per tool call through a hook you can replace. - Both transports. Streamable HTTP (stateless) for remote clients and stdio for local ones, running the same tools. - Token CLI. Mint, list and revoke tokens. The plaintext is printed once. - Example server. Notes CRUD over an in-memory store, wit</p><p class="sub"><i>From the project README.</i></p>
 <h2>Maintaining this server?</h2>
@@ -107,11 +107,7 @@ padding:9px 18px;font-size:14px;cursor:pointer}
 <h2>Related MCP servers</h2><a class="card" href="/s/myroster-ai--roster.html">
   <span class="name"><span class="owner">myroster-ai/</span>roster</span>
   <p>One MCP server for every account your AI assistant uses. Self-hosted and open source.</p>
-  <span class="meta"><span>⭐ 3</span><span>TypeScript</span></span>
-</a><a class="card" href="/s/Gowthaman90--mcp-bastion.html">
-  <span class="name"><span class="owner">Gowthaman90/</span>mcp-bastion</span>
-  <p>Reliability + security proxy for the Model Context Protocol (MCP): self-healing connections, runtime tool-security (rug-pull/poisoning detection), and a compliance-mapped audit trail.</p>
-  <span class="meta"><span>⭐ 6</span><span>TypeScript</span></span>
+  <span class="meta"><span>⭐ 4</span><span>TypeScript</span></span>
 </a><a class="card" href="/s/Ryrahul--session-relay.html">
   <span class="name"><span class="owner">Ryrahul/</span>session-relay</span>
   <p>Share AI coding-agent sessions with your team: /share in Claude Code, Codex, OpenCode, Gemini CLI, Copilot CLI, Cursor or ZCode, /pickup in another. Self-hosted, open source.</p>
@@ -124,10 +120,14 @@ padding:9px 18px;font-size:14px;cursor:pointer}
   <span class="name"><span class="owner">techsaurabh-394/</span>mcp-notes-server</span>
   <p>TypeScript MCP server that gives AI assistants a searchable notes store (6 typed tools)</p>
   <span class="meta"><span>⭐ 3</span><span>TypeScript</span></span>
-</a><a class="card" href="/s/mehrad77--PixelArtPitch.html">
-  <span class="name"><span class="owner">mehrad77/</span>PixelArtPitch</span>
-  <p>Short pixel-art pitch videos made by a crew of AI agents while you watch, steer and pick. Local studio, byte-exact engine, MCP tools, any model.</p>
+</a><a class="card" href="/s/alperensarikavak--slimcp.html">
+  <span class="name"><span class="owner">alperensarikavak/</span>slimcp</span>
+  <p>Cut MCP tool token usage by 90%+. Audit how much context your MCP servers eat and slim it down with a smart proxy — Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Codex.</p>
   <span class="meta"><span>⭐ 3</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/heitorcarvalhohlbryzeis6-cloud--whatsapp-mcp-server.html">
+  <span class="name"><span class="owner">heitorcarvalhohlbryzeis6-cloud/</span>whatsapp-mcp-server</span>
+  <p>WhatsApp MCP Server for AI Agents - TypeScript, Baileys and Cloud API</p>
+  <span class="meta"><span>⭐ 58</span><span>HTML</span></span>
 </a>
 
 
