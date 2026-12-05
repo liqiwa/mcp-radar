@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joye-Co/qqbot — MCP Server | MCP Radar</title>
+<meta name="description" content="Turn QQ group discussions into a searchable community knowledge base &amp; MCP server (self-hosted Node.js + SQLite) — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/Joye-Co--qqbot.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="Joye-Co/qqbot — MCP Server | MCP Radar">
+<meta property="og:description" content="Turn QQ group discussions into a searchable community knowledge base &amp; MCP server (self-hosted Node.js + SQLite) — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Joye-Co/qqbot", "description": "Turn QQ group discussions into a searchable community knowledge base & MCP server (self-hosted Node.js + SQLite)", "codeRepository": "https://github.com/Joye-Co/qqbot", "programmingLanguage": "TypeScript", "url": "https://mcp.liqiwa.com/s/Joye-Co--qqbot.html", "dateCreated": "2026-12-04"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">Joye-Co/</span>qqbot</h1>
+<p class="sub">Turn QQ group discussions into a searchable community knowledge base &amp; MCP server (self-hosted Node.js + SQLite)</p>
+<div class="chips">
+  <div class="chip">⭐ <b>23</b> stars</div>
+  <div class="chip">⑂ <b>4</b> forks</div>
+  <a class="chip" href="/lang/typescript.html"><span class="lang-dot" style="--lang:#3178c6"></span><b>TypeScript</b></a>
+  <div class="chip">momentum <b>▲ 238.0</b></div>
+  <div class="chip">created <b>2026-12-04</b></div>
+  <div class="chip">on radar since <b>2026-12-05</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/ai-agent.html">ai-agent</a><a class="topic" href="/topic/knowledge-base.html">knowledge-base</a><a class="topic" href="/topic/mcp.html">mcp</a><span class="topic">napcat</span><a class="topic" href="/topic/nodejs.html">nodejs</a><a class="topic" href="/topic/onebot.html">onebot</a><span class="topic">qqbot</span><a class="topic" href="/topic/self-hosted.html">self-hosted</a><a class="topic" href="/topic/sqlite.html">sqlite</a><a class="topic" href="/topic/typescript.html">typescript</a></div>
+<a class="btn" href="https://github.com/Joye-Co/qqbot" rel="noopener">View on GitHub ↗</a><a class="btn ghost" href="https://jiajia.fun" rel="noopener nofollow">Homepage ↗</a>
+<h2>About qqbot</h2><p class="sub">把 QQ 群里有价值的讨论，变成可搜索的社区知识库与 AI 可调用的 MCP 服务。</p><p class="sub">简体中文 · English · 在线演示 · 交流群 · 作者主页 · 参与贡献 · 安全政策</p><p class="sub">技术社群每天都在 QQ 群里产生大量一手踩坑经验与工程讨论，但几天后就会被刷走。qqbot（夹夹） 用一条闭环把它们留下来：在群里 @ 它回答问题，自动审核脱敏后沉淀为公开知识库网页与只读 /mcp 接口，让群友、搜索引擎和 AI coding agent 都能继续查、继续用。</p><p class="sub">- QQ 群实时问答与图文卡片：结合近期群聊上下文、知识库语料、网页链接与图片 / PDF 附件回答提问；复杂对比表或示意图可通过隔离沙箱渲染成清晰 PNG 卡片发回群里。 - 自动审核、脱敏与知识沉淀：过滤闲聊并自动隐去真实群名与个人昵称，按需整理为结构化条目、公开讨论页与每日 / 每周社区简报。 - 公开检索与 MCP 接入：提供全站检索、网页端登录提问与 /mcp 服务端，可在 Claude Code、Cursor、Codex 等工具中直接检索社区问答。 - 轻量自托管、模型自由切换：核心只需一台 Linux VPS 与 Node.js 24 + SQLite 即可运行，原生支持 DeepSeek、Gemini 及任意 OpenAI 兼容模型接口。</p><p class="sub">运行离线类型检查、仓库规范门禁与测试：pnpm typecheck &amp;&amp; pnpm ci:hygiene &amp;&amp; pnpm test。</p><p class="sub">本仓库采用 0 文档、配置即真相 约定——没有单独的教程文档，所有可运行配置、服务单元与部署脚本直接位于代码与模板中：</p><p class="sub">- 应用配置模板：复制 config.example.json 为 config.json 填入本地测试配置（切勿提交任何真实密钥或 ID）。 - Linux VPS 主路径：使用 deploy/vps/env.example、deploy/vps/Caddyfile.example、deploy/vps/qqbot-app@.service 与 deploy/vps/qqbot-connector@.service 配合 deploy/vps/qqbot-vps-deploy.sh 部署。 - QQ 接入端转发：在运行 NapCat 的主机上使用 connector/host/ 经单一出站 WebSocket 连接服务端，无需公网入站端口。 - 可选增强组件：无网只读 HTML-to-PNG 卡片沙箱见 deploy/sandbox/；本地回环 Langfuse 观测见 deploy/langfuse/；兼容 Cloudflare Workers 部署模板见各子目录 wrangler.example.jsonc。 - 线上运维红线：见 .agents/skills/vps-ops/SKILL.md 与 .agents/skills/release-ops/SKILL.md。</p><p class="sub">欢迎加入 QQ 交流群 一群开心快乐的小奶龙（群号：831907794）——夹夹本体（群里叫「副校长」）就在群里，可直接 @ 它体验提问与知识库沉淀流程：</p><p class="sub">- 作者个人网站：joyehuang.me · 在线知识库：jiajia.fun</p><p class="sub">- CONTRIBUTING.md · CODEOFCONDUCT.md · SECURITY.md · AGENTS.md - 代码采用 MIT License 开源；dashboard-ui/src/brand/filo/ 下的角色插画归原作者保留所有权利，Fork 或第三方部署删除该目录后前端会自动回退为中性占位图标。</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/Joye-Co--qqbot.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/Raito777--sockpit.html">
+  <span class="name"><span class="owner">Raito777/</span>sockpit</span>
+  <p>The flight recorder for your WebSocket and Socket.IO traffic: record, replay message by message, capture the 30 s before a crash, and let an AI explain it over MCP. Self-hosted alternative to Socket.I</p>
+  <span class="meta"><span>⭐ 8</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/abdvlrqhman--DevDash-AgenticOS.html">
+  <span class="name"><span class="owner">abdvlrqhman/</span>DevDash-AgenticOS</span>
+  <p>A self-hosted workspace where a small team and its AI agents build software together, on one Linux server you own. Claude Code sessions, shared projects, tasks, services and native apps.</p>
+  <span class="meta"><span>⭐ 5</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/bybit-exchange--kaas.html">
+  <span class="name"><span class="owner">bybit-exchange/</span>kaas</span>
+  <p>Turn scattered notes, docs and transcripts into a queryable Markdown wiki — an LLM knowledge-base compiler with MCP access, no embeddings, self-hosted.</p>
+  <span class="meta"><span>⭐ 82</span><span>Python</span></span>
+</a><a class="card" href="/s/pickleshell--pickleshell.html">
+  <span class="name"><span class="owner">pickleshell/</span>pickleshell</span>
+  <p>PickleShell ChatGPT Plugin - Interactive sessions with your local AI agent from ChatGPT</p>
+  <span class="meta"><span>⭐ 5</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/herry2059--project-os-for-codex.html">
+  <span class="name"><span class="owner">herry2059/</span>project-os-for-codex</span>
+  <p>Open-source control plane for Codex projects: Git-backed context, visible agent progress, scoped MCP access, resumable work, and safe handoffs.</p>
+  <span class="meta"><span>⭐ 104</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/bolivestilo--Homekit.html">
+  <span class="name"><span class="owner">bolivestilo/</span>Homekit</span>
+  <p>Homekit gives any AI agent direct, physical control over Apple Home. Flip lights. Lock doors. Read sensors. Through a single open interface.</p>
+  <span class="meta"><span>⭐ 68</span><span>TypeScript</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

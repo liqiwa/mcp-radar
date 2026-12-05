@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SourceAstra/mica — MCP Server | MCP Radar</title>
+<meta name="description" content="让知识主动到来，让知识创造价值——装在自己电脑上的个人 AI 智库／个人知识库：RSS 信息流 AI 降噪筛选、论文与技术文档 AI 伴读精读、知识沉淀管理、一键创作输出。本地优先、数据完全自主、自托管开源，支持 MCP 与手机推送。 — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/SourceAstra--mica.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="SourceAstra/mica — MCP Server | MCP Radar">
+<meta property="og:description" content="让知识主动到来，让知识创造价值——装在自己电脑上的个人 AI 智库／个人知识库：RSS 信息流 AI 降噪筛选、论文与技术文档 AI 伴读精读、知识沉淀管理、一键创作输出。本地优先、数据完全自主、自托管开源，支持 MCP 与手机推送。 — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "SourceAstra/mica", "description": "让知识主动到来，让知识创造价值——装在自己电脑上的个人 AI 智库／个人知识库：RSS 信息流 AI 降噪筛选、论文与技术文档 AI 伴读精读、知识沉淀管理、一键创作输出。本地优先、数据完全自主、自托管开源，支持 MCP 与手机推送。", "codeRepository": "https://github.com/SourceAstra/mica", "programmingLanguage": "Python", "url": "https://mcp.liqiwa.com/s/SourceAstra--mica.html", "dateCreated": "2026-12-05"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">SourceAstra/</span>mica</h1>
+<p class="sub">让知识主动到来，让知识创造价值——装在自己电脑上的个人 AI 智库／个人知识库：RSS 信息流 AI 降噪筛选、论文与技术文档 AI 伴读精读、知识沉淀管理、一键创作输出。本地优先、数据完全自主、自托管开源，支持 MCP 与手机推送。</p>
+<div class="chips">
+  <div class="chip">⭐ <b>5</b> stars</div>
+  <div class="chip">⑂ <b>3</b> forks</div>
+  <a class="chip" href="/lang/python.html"><span class="lang-dot" style="--lang:#3572A5"></span><b>Python</b></a>
+  <div class="chip">momentum <b>▲ 56.0</b></div>
+  <div class="chip">created <b>2026-12-05</b></div>
+  <div class="chip">on radar since <b>2026-12-05</b></div>
+  
+</div>
+<div class="topics"><span class="topic">ai-knowledge-base</span><span class="topic">ai-research-assistant</span><a class="topic" href="/topic/arxiv.html">arxiv</a><a class="topic" href="/topic/knowledge-management.html">knowledge-management</a><a class="topic" href="/topic/llm.html">llm</a><a class="topic" href="/topic/local-first.html">local-first</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/model-context-protocol.html">model-context-protocol</a><a class="topic" href="/topic/note-taking.html">note-taking</a><span class="topic">paper-reading</span><a class="topic" href="/topic/personal-knowledge-base.html">personal-knowledge-base</a><a class="topic" href="/topic/personal-knowledge-management.html">personal-knowledge-management</a><a class="topic" href="/topic/python.html">python</a><a class="topic" href="/topic/react.html">react</a><span class="topic">research-assistant</span><span class="topic">rss-reader</span><a class="topic" href="/topic/second-brain.html">second-brain</a><a class="topic" href="/topic/self-hosted.html">self-hosted</a><a class="topic" href="/topic/sqlite.html">sqlite</a><span class="topic">technical-reading</span></div>
+<a class="btn" href="https://github.com/SourceAstra/mica" rel="noopener">View on GitHub ↗</a>
+<h2>About mica</h2><p class="sub">English · 简体中文 &amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; 痛点对比 · 四大能力 · 3 步跑起来 · MCP 接入 · 演示视频</p><p class="sub">「已知 ≠ 不感兴趣」·「没有原文行号的 AI 总结只是新垃圾」·「私有文档不该为云端模型打工」 Mica 是一台装在你自己电脑上的个人 AI 智库：0 Docker、单机 SQLite、日均模型成本</p><p class="sub">如果你是研发工程师、架构师、独立研究者或知识创作者，大概每天都在经历这四重内耗：</p><p class="sub">你现在的日常 用 Mica 之后 :--- :--- 订了几十个 RSS / arXiv / Releases，每天几百条未读红点，95% 是水文与小补丁 后台自动滤除 95%+ 噪音，每天只看 3–5 条真正改写认知的一手变化 跳过几篇入门科普，黑盒算法以为你不感兴趣，把整个硬核领域一并降权 点「已知 / 太浅」绝不降热度，只抬高深度门槛（L1 → L4）——你越懂，它推得越深 好文章丢进笔记软件就再也没打开过，写方案、做选型时满世界重搜出处 一键入库自动抓全文并锚定起止行号，全库问答与写作每句都能点回原文第几行 通用 AI 记不住你的研究语境，也不敢把本机私有文档与压测数据喂给云端 单机 SQLite 本地闭环，私有资料物理不出本机，原生 MCP 直连 Cursor / Claude</p><p class="sub">昨晚 148 条订阅更新 → 今早只留 3 条硬核变化：第 2 条直接标红提醒「新论文推翻了你智库里 rev.02 的旧假设」，并同步预警受影响的工坊文稿。</p><p class="sub">1. 越睡越懂你深浅的「白盒认知画像 + 每日睡梦」 - 把“我已经懂了”和“我不感兴趣”彻底分开：点「已知」或「太浅」绝不降低你对这个领域的关注度，而是悄悄把该方向的深度底线从 L1 抬高到 L4——你越懂，下次推给你的就越直奔实测数据、论文边界与源码变更。 - 白天随手评，夜里「每日睡梦」自动巩固：你在伴读后给出「🔥 高价值 / 👌 一般价值 / ✕ 无价值」，或在工坊引用、在 IDE 里查资料；深夜睡梦自动复盘全天行为，提纯技术概念权重、更新筛选条款，并顺手派生补充检索。 - 彻底白盒，拒绝黑盒玄学：睡梦昨晚改了哪几条、依据哪篇文章，第二天打开一眼看清；任何规则与概念权重都可以行内编辑、🔒 锁死铁律、单点遗忘，或一键回滚到任意历史版本。</p><p class="sub">2. 砍掉 95% 噪音：高价值变化与“认知冲突”主动上门 - 跨源聚簇，直给增量：同时监听 RSS、网页、arXiv 与 GitHub Releases，先经本地 0-Token 规则闸门砍掉常规补丁和营销噪音，再把多篇报道同一突破的来源聚成一条卡片，并写明五因子打分依据与“为什么推给你”。 - 问题探针 + 智库冲突预警：遇到智库答不出的难题，一键挂成问题探针持续后台盯防；当外部新实证推翻你库中已有的旧结论时，Mica 直接标红预警，把旧结论与新条件边界并列摆在眼前。</p><p class="sub">3. 双模 AI 技术伴读 + 原文行号锚定，终结“收藏吃灰” - 硬核长文不再看一半放弃：遇到复杂英文论文或长篇工程复盘，可开启内置流式 AI 技术伴读对照原文段落随时追问；也完全兼容你在 Chrome 侧栏用 Gemini 伴读完一键贴回 Mica，统一沉淀与打分。 - 一键入库，精确到行：点一下「收入智库」，后台自动抓取全文并精确锚定核心论点的起止行号。从此全库有据问答，AI 输出的每一句判断都挂着可点击的原件行号，拒绝幻觉编造。</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/SourceAstra--mica.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/bybit-exchange--kaas.html">
+  <span class="name"><span class="owner">bybit-exchange/</span>kaas</span>
+  <p>Turn scattered notes, docs and transcripts into a queryable Markdown wiki — an LLM knowledge-base compiler with MCP access, no embeddings, self-hosted.</p>
+  <span class="meta"><span>⭐ 82</span><span>Python</span></span>
+</a><a class="card" href="/s/do-md--homekb.html">
+  <span class="name"><span class="owner">do-md/</span>homekb</span>
+  <p>Local-first personal Markdown knowledge base with semantic search, AI Q&amp;A, MCP, desktop/web clients, and a self-hostable zero-data-at-rest relay.</p>
+  <span class="meta"><span>⭐ 6</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/amkkoussay--Mersad.html">
+  <span class="name"><span class="owner">amkkoussay/</span>Mersad</span>
+  <p>MIRSAD (مِرصاد) — a shared, living memory hub for AI agents: bi-temporal facts, first-class decisions, owner-resolved conflicts, and a live graph view. Local-first </p>
+  <span class="meta"><span>⭐ 13</span><span>Python</span></span>
+</a><a class="card" href="/s/Codrihub--memora.html">
+  <span class="name"><span class="owner">Codrihub/</span>memora</span>
+  <p>Second brain for your AI: a self-hosted memory vault your AI agents read and write over MCP. Install with npm, Docker or one command.</p>
+  <span class="meta"><span>⭐ 7</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/spcaeo--skald.html">
+  <span class="name"><span class="owner">spcaeo/</span>skald</span>
+  <p>Every visit, truly told. Self-hosted web analytics from your server access log: see people, AI assistants (ChatGPT, Claude, Perplexity), crawlers and bots that JavaScript analytics miss. Every figure </p>
+  <span class="meta"><span>⭐ 16</span><span>Python</span></span>
+</a><a class="card" href="/s/ozankasikci--global-agent-memory.html">
+  <span class="name"><span class="owner">ozankasikci/</span>global-agent-memory</span>
+  <p>Local-first, project-aware memory MCP server for Claude Code, Codex, and other AI agents, with Obsidian and an owner dashboard.</p>
+  <span class="meta"><span>⭐ 11</span><span>Python</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>
