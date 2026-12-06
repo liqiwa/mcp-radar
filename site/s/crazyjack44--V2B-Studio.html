@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>crazyjack44/V2B-Studio — MCP Server | MCP Radar</title>
+<meta name="description" content="V2B Studio — Multi-Shot Video to Blender Clay Mannequin, Retarget Studio &amp; Camera Desktop App — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/crazyjack44--V2B-Studio.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="crazyjack44/V2B-Studio — MCP Server | MCP Radar">
+<meta property="og:description" content="V2B Studio — Multi-Shot Video to Blender Clay Mannequin, Retarget Studio &amp; Camera Desktop App — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "crazyjack44/V2B-Studio", "description": "V2B Studio — Multi-Shot Video to Blender Clay Mannequin, Retarget Studio & Camera Desktop App", "codeRepository": "https://github.com/crazyjack44/V2B-Studio", "programmingLanguage": "Python", "url": "https://mcp.liqiwa.com/s/crazyjack44--V2B-Studio.html", "dateCreated": "2026-12-04"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">crazyjack44/</span>V2B-Studio</h1>
+<p class="sub">V2B Studio — Multi-Shot Video to Blender Clay Mannequin, Retarget Studio &amp; Camera Desktop App</p>
+<div class="chips">
+  <div class="chip">⭐ <b>3</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/python.html"><span class="lang-dot" style="--lang:#3572A5"></span><b>Python</b></a>
+  <div class="chip">momentum <b>▲ 15.0</b></div>
+  <div class="chip">created <b>2026-12-04</b></div>
+  <div class="chip">on radar since <b>2026-12-06</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/blender.html">blender</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><span class="topic">mocap</span><span class="topic">motion-capture</span><span class="topic">retargeting</span><span class="topic">smplx</span><span class="topic">video-to-3d</span></div>
+<a class="btn" href="https://github.com/crazyjack44/V2B-Studio" rel="noopener">View on GitHub ↗</a>
+<h2>About V2B-Studio</h2><p class="sub">将电影、电视剧与短视频片段一键转换为可编辑的 Blender 角色白模动画、动作重定向工程与相机运镜资产 —— 支持本地离线 GPU 推理、多镜头切分、多人追踪与 Retarget Studio 实时预览</p><p class="sub">宣传视频 · 下载安装 · 模型权重 · MCP 接入 · 核心功能 · 源码结构 · 运行环境 · 许可协议</p><p class="sub">点击上方动图或下方按钮观看 / 下载完整 1080p 60fps 高清宣传片（56 秒 · 含原声配乐与音效）</p><p class="sub">本仓库在 Releases (v2.2.0) 直接提供已打包好的 Windows x64 桌面端程序，开箱即用：</p><p class="sub">发布文件 类型 大小 说明 --- --- --- --- V2B-Studio-Setup-2.2.0.exe 安装程序（推荐） 82.0 MB 标准 Windows 安装向导，支持自定义安装目录并自动创建桌面与开始菜单快捷方式 V2B-Studio-2.2.0-win-x64-portable.zip 免安装便携版 115.6 MB 解压至纯英文路径后直接双击 V2B Studio.exe 启动 V2BStudioPromo.mp4 高清宣传片 53.8 MB 1920×1080 @ 60fps 完整演示宣传片（含音轨）</p><p class="sub">V2B Studio 内置标准 Model Context Protocol (MCP) 服务端（src/v2b/mcpserver.py），支持接入 Antigravity / Claude Desktop / Cursor 等 AI 客户端，通过自然语言完成视频预检、多镜头导出、动作重定向预览与秒级重烘焙。</p><p class="sub">也支持 HTTP 模式启动：python -m v2b.mcpserver --transport streamable-http --host 127.0.0.1 --port 8765</p><p class="sub">能力分组 代表工具 典型自然语言指令 --- --- --- 环境与预检 v2bhealth、v2bpreflightvideo “检查 Blender 与 GPU 环境，并检测这段 MP4 的切镜点” 异步导出任务 v2brunvideojob、v2brunmultishotjob、v2bgetjobstatus “把这个视频导出为 Blender 白模与运镜工程，并跟踪进度” 重定向与重烘 v2binspectcharactermodel、v2bpreviewretarget、v2brebakejob “渲染这个角色的站姿三视图预览，确认无误后重烘焙刚才的任务”</p><p class="sub">完整参数与 16 个 Tools / 5 个 Resources 清单见 MCP 接入指南。</p><p class="sub">- 🎞️ 多镜头视频智能切分：支持长视频自动镜头检测与手动时间轴微调，按镜头独立重建相机坐标系与角色轨迹。 - 🧍 多人追踪与 3D 人体动作恢复：结合目标检测、ByteTrack 跨帧身份维持与 PromptHMR 姿态推理，支持可选人物体型文字提示词与遮挡轨迹拼接。 - 🎥 背景稀疏特征运镜恢复：自动排除前景人物掩码，基于 COLMAP 稀疏背景重建恢复真实相机位姿与焦距，与人物和参考地面处于同一世界坐标系。 - 🦴 Retarget Studio 动作重定向：支持导入开源或自定义 .blend / .fbx 角色模型（如 UE5-Blender-Rig、Quaternius 或 Blender Rigify 角色），提供自动骨骼映射、FK/IK 切换、实时三视图预览与秒级重烘焙。 - 🧩 输出可编辑 Blender 工程： - masterintegrated.blend：人物动画 + 恢复相机 + 参考地面 + 原片相机参考图整合工程 ---</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/crazyjack44--V2B-Studio.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/LiCinCan--blender-ai-mcp-addon.html">
+  <span class="name"><span class="owner">LiCinCan/</span>blender-ai-mcp-addon</span>
+  <p>AI assistant and MCP server for Blender: visual chat, scene tools, multi-agent workflows. Works with OpenAI, ChatGPT, Claude, Gemini, Ollama, OpenCode. Blender AI addon and plugin, copilot for 3D, bpy</p>
+  <span class="meta"><span>⭐ 953</span><span>Python</span></span>
+</a><a class="card" href="/s/anujasid--blender-ai-mcp-addon.html">
+  <span class="name"><span class="owner">anujasid/</span>blender-ai-mcp-addon</span>
+  <p>AI assistant and MCP server for Blender: visual chat, scene tools, multi-agent workflows. Works with OpenAI, ChatGPT, Claude, Gemini, Ollama, OpenCode. Blender AI addon and plugin, copilot for 3D, bpy</p>
+  <span class="meta"><span>⭐ 679</span><span>Python</span></span>
+</a><a class="card" href="/s/anujasid--mcp-for-blender-pro.html">
+  <span class="name"><span class="owner">anujasid/</span>mcp-for-blender-pro</span>
+  <p>AI assistant and MCP server for Blender: visual chat, scene tools, model selection, multi-agent workflows. Works with OpenAI, Claude, Gemini, Ollama and OpenCode. Blender AI automation, bpy scripting,</p>
+  <span class="meta"><span>⭐ 334</span><span>Python</span></span>
+</a><a class="card" href="/s/usefulwrong--human-models-mcp.html">
+  <span class="name"><span class="owner">usefulwrong/</span>human-models-mcp</span>
+  
+  <span class="meta"><span>⭐ 19</span><span>Python</span></span>
+</a><a class="card" href="/s/loopcut-ai--loopcut.html">
+  <span class="name"><span class="owner">loopcut-ai/</span>loopcut</span>
+  <p>Render Blender scenes on cloud GPUs from Claude Code, Codex and Cursor. MCP server + CLI, paid with Loopcut credits.</p>
+  <span class="meta"><span>⭐ 3</span><span>Python</span></span>
+</a><a class="card" href="/s/bookwjitchieni1986--blender-ai-mcp-addon.html">
+  <span class="name"><span class="owner">bookwjitchieni1986/</span>blender-ai-mcp-addon</span>
+  <p>AI assistant and MCP server for Blender: visual chat, scene tools, multi-agent workflows. Works with ChatGPT/GPT, Claude, Gemini, Ollama, OpenCode. Blender AI addon, copilot for 3D, bpy Python scripti</p>
+  <span class="meta"><span>⭐ 2760</span><span></span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

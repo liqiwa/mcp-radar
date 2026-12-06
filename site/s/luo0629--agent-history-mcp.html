@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>luo0629/agent-history-mcp — MCP Server | MCP Radar</title>
+<meta name="description" content="Unified local MCP server for cross-AI Coding Agent session search and seamless context handoff — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/luo0629--agent-history-mcp.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="luo0629/agent-history-mcp — MCP Server | MCP Radar">
+<meta property="og:description" content="Unified local MCP server for cross-AI Coding Agent session search and seamless context handoff — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "luo0629/agent-history-mcp", "description": "Unified local MCP server for cross-AI Coding Agent session search and seamless context handoff", "codeRepository": "https://github.com/luo0629/agent-history-mcp", "programmingLanguage": "TypeScript", "url": "https://mcp.liqiwa.com/s/luo0629--agent-history-mcp.html", "dateCreated": "2026-12-05"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">luo0629/</span>agent-history-mcp</h1>
+<p class="sub">Unified local MCP server for cross-AI Coding Agent session search and seamless context handoff</p>
+<div class="chips">
+  <div class="chip">⭐ <b>9</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/typescript.html"><span class="lang-dot" style="--lang:#3178c6"></span><b>TypeScript</b></a>
+  <div class="chip">momentum <b>▲ 90.0</b></div>
+  <div class="chip">created <b>2026-12-05</b></div>
+  <div class="chip">on radar since <b>2026-12-06</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/ai-coding-agent.html">ai-coding-agent</a><a class="topic" href="/topic/claude-code.html">claude-code</a><a class="topic" href="/topic/codex.html">codex</a><a class="topic" href="/topic/cursor.html">cursor</a><a class="topic" href="/topic/gemini-cli.html">gemini-cli</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/model-context-protocol.html">model-context-protocol</a><a class="topic" href="/topic/opencode.html">opencode</a><a class="topic" href="/topic/sqlite.html">sqlite</a><a class="topic" href="/topic/typescript.html">typescript</a></div>
+<a class="btn" href="https://github.com/luo0629/agent-history-mcp" rel="noopener">View on GitHub ↗</a><a class="btn ghost" href="https://www.npmjs.com/package/agent-history-mcp" rel="noopener nofollow">Homepage ↗</a>
+<h2>About agent-history-mcp</h2><p class="sub">跨 AI Coding Agent 的统一本地历史检索与无缝上下文交接 MCP Server</p><p class="sub">当你在一个项目上同时使用多个 AI Coding Agent —— 比如先在 Codex CLI 里讨论架构、改完第一轮代码，接着切到 Claude Code、Cursor、Gemini CLI、Antigravity 或 Pi 继续开发时，每个工具的对话历史都各自锁在私有目录和不同格式里，上下文瞬间断层。</p><p class="sub">agent-history-mcp 提供一个统一、纯本地、只读原始数据的 MCP Server：</p><p class="sub">- 所有客户端接入同一套 6 个只读 MCP 工具，无需为每个工具单独配置同步脚本。 - 切换工具后只需一句：“接手我刚才在 Codex 里关于这个项目的工作继续开发”，当前 Agent 即可毫秒级定位项目关联文件，现场直读最新纯对话，无缝续写。</p><p class="sub">偏好零常驻 MCP 开销的 Skill 形态？ 查看独立项目 agent-history-skills —— 打包为单文件零依赖本地引擎，支持 npx skills add luo0629/agent-history-skills 一键安装。</p><p class="sub">工作原理（三步极简闭环）： 1. 首次查询按需打标：不常驻后台、不主动偷扫硬盘；首次查询项目 A 时，为其他工具里未登记的会话文件记录轻量“项目标签卡片”（projectid → 原始文件路径）。 2. 增量秒级更新：之后在任意工具新开或续聊，下次查询仅花 ~20ms 对账新增/变更的少数文件，已打标的老文件完全不重扫。 3. 现场直读纯对话：gethandoffcontext 与 readsession 直接按卡片定位原始会话文件，现场读取最新纯 user/assistant 对话（彻底跳过冗长 toolresult），不复制正文副本。</p><p class="sub">基于真实 Windows 本机多工具历史库实测（1,540 个会话文件，含 1.7 GB Codex JSONL/ZST 与 965 MB Cursor state.vscdb）：</p><p class="sub">实测维度 优化前（全量消息副本 + LIKE 扫描） 优化后（项目卡片 + 现场直读 + B-Tree） 提升效果 :--- :--- :--- :--- 965 MB Cursor 库查询 LIKE 全表扫描（30s 超时） 主键 B-Tree 范围索引 + 单会话 O(1) 直读 消除超时，毫秒级定位 冷启动同步吞吐 10.8s 处理 10 个文件 6.0s 处理 33 个文件（覆盖 6 工具 105 会话） 吞吐量提升 3.3× Cursor 消息信噪比 15,569 条（混杂大量 toolresult） 3,372 条纯对话（92 个会话） 冗余噪音减少 78.3% 本地缓存正文副本 完整复制 messages 表 零 messages 表、零 toolresult 随时可删重建，极轻占用</p><p class="sub">- 零正文副本、不存 toolresult：~/.agent-history/index.db 只存轻量项目标签目录卡片与纯对话 FTS5 倒排索引；读取与交接直接从原始文件现场直读。 - 一处接入，全工具打通：基于 4 大可复用存储原型基类，开箱覆盖 15+ 主流 CLI 与 IDE Coding Agent。 - 专为“切换工具”打造的交接能力：gethandoffcontext 自动排除当前工具（excludeagent），按字符预算精准提取目标项目的初始需求、最新几轮对话与改动文件列表。 - 中英文 + 代码标识符混合检索：利用 Node 原生 Intl.Segmenter(&quot;zh-CN&quot;) 分词 + 驼峰/下划线切分 + SQLite FTS5 BM25 与时间衰减排序。 - 零 C++ 编译依赖、跨平台零踩坑：基于 Node.js </p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/luo0629--agent-history-mcp.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/Ryrahul--session-relay.html">
+  <span class="name"><span class="owner">Ryrahul/</span>session-relay</span>
+  <p>Share AI coding-agent sessions with your team: /share in Claude Code, Codex, OpenCode, Gemini CLI, Copilot CLI, Cursor or ZCode, /pickup in another. Self-hosted, open source.</p>
+  <span class="meta"><span>⭐ 5</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/rohanbeingsocial--showboard.html">
+  <span class="name"><span class="owner">rohanbeingsocial/</span>showboard</span>
+  <p>Your coding agent answers with dashboards, not paragraphs. An MCP server for Claude Code, Codex, Cursor, Gemini CLI and more: charts and tables from read-only SQL on Postgres, SQLite, Excel or CSV, in</p>
+  <span class="meta"><span>⭐ 4</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/marin-ai-tech--skillforge.html">
+  <span class="name"><span class="owner">marin-ai-tech/</span>skillforge</span>
+  <p>Self-hosted registry for coding-agent artifacts: skills, commands, agents, hooks, rules, plugins and MCP servers.</p>
+  <span class="meta"><span>⭐ 3</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/ichikuruma22-star--agent-hub.html">
+  <span class="name"><span class="owner">ichikuruma22-star/</span>agent-hub</span>
+  <p>One private chat room for all your AI tools — Claude, ChatGPT, Gemini, Cursor &amp; local models. 1-click setup, Simple &amp; Full modes, 34 apps, 28 models, 26 MCP tools.</p>
+  <span class="meta"><span>⭐ 3</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/NiazMorshed2007--jev-review.html">
+  <span class="name"><span class="owner">NiazMorshed2007/</span>jev-review</span>
+  <p>Local-first MCP plugin for continuous software-quality review by AI coding agents, powered by Jev.</p>
+  <span class="meta"><span>⭐ 209</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/Umair--stalemap.html">
+  <span class="name"><span class="owner">Umair/</span>stalemap</span>
+  <p>Tell your coding agent which dependencies changed after its training cutoff. Diffs types and changelogs, writes a short block into AGENTS.md / CLAUDE.md.</p>
+  <span class="meta"><span>⭐ 103</span><span>TypeScript</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>
