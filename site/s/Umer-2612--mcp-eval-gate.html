@@ -97,7 +97,7 @@ padding:9px 18px;font-size:14px;cursor:pointer}
   <div class="chip">on radar since <b>2026-09-26</b></div>
   <div class="chip">star trend <b>5 → 7</b> since 2026-09-26</div>
 </div>
-<div class="topics"><a class="topic" href="/topic/ci.html">ci</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/model-context-protocol.html">model-context-protocol</a><a class="topic" href="/topic/python.html">python</a><span class="topic">regression-testing</span><a class="topic" href="/topic/testing.html">testing</a></div>
+<div class="topics"><a class="topic" href="/topic/ci.html">ci</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/model-context-protocol.html">model-context-protocol</a><a class="topic" href="/topic/python.html">python</a><a class="topic" href="/topic/regression-testing.html">regression-testing</a><a class="topic" href="/topic/testing.html">testing</a></div>
 <a class="btn" href="https://github.com/Umer-2612/mcp-eval-gate" rel="noopener">View on GitHub ↗</a>
 <h2>About mcp-eval-gate</h2><p class="sub">A CI regression gate for MCP servers. It calls your server&#x27;s tools, compares the results to a saved baseline, and fails the build when the output gets worse, even if the schema did not change.</p><p class="sub">Read the write-up: MCP server testing in CI: the bug no schema check can see.</p><p class="sub">An MCP server&#x27;s tool names and input schemas can stay identical while what a tool returns quietly gets worse: a refactor breaks a code path, a dependency bump changes behavior. Nothing crashes, the agent using it just gets worse answers.</p><p class="sub">Other tools cover parts of this. The official Inspector&#x27;s CLI runs scripted single-run assertions. mcp-server-diff compares declared schemas and says it does not test output correctness. A few other early tools record golden outputs and diff them too, for example vexyo and cisco-open/mcptoolkit-test. mcp-eval-gate is another take on golden-output regression.</p><p class="sub">1. You describe how to reach your server and list the tool calls that matter, with the output you expect from each, in a goldenset.yaml. 2. run --update-baseline calls every tool and records the results as the baseline, once, while everything is known to be good. 3. run calls the same tools again and compares against the baseline. It prints a table and a diff, and exits 1 if anything failed or got worse, so any CI job can gate on it.</p><p class="sub">Then point server at your own server and replace the cases. --update-baseline refuses to record while any case fails, since a baseline should hold known-good output.</p><p class="sub"><i>From the project README.</i></p>
 <h2>Maintaining this server?</h2>
@@ -116,6 +116,10 @@ padding:9px 18px;font-size:14px;cursor:pointer}
   <span class="name"><span class="owner">test-bit-sys/</span>agentbisect</span>
   <p>? Git bisect &amp; time-travel trajectory debugging for AI coding agents (Claude Code, Cursor, Antigravity, Aider). Pinpoint, diff, and fork regressions in O(log N).</p>
   <span class="meta"><span>⭐ 3</span><span>Python</span></span>
+</a><a class="card" href="/s/Dvurechensky--AI.SubstrateReplay.Skill.html">
+  <span class="name"><span class="owner">Dvurechensky/</span>AI.SubstrateReplay.Skill</span>
+  <p>AI-assisted reverse engineering for Codex, Claude Code, and MCP clients. Compare original and reconstructed code, pinpoint the first behavioral difference, and replay test branches from saved checkpoi</p>
+  <span class="meta"><span>⭐ 3</span><span>Python</span></span>
 </a><a class="card" href="/s/LiCinCan--blender-ai-mcp-addon.html">
   <span class="name"><span class="owner">LiCinCan/</span>blender-ai-mcp-addon</span>
   <p>AI assistant and MCP server for Blender: visual chat, scene tools, multi-agent workflows. Works with OpenAI, ChatGPT, Claude, Gemini, Ollama, OpenCode. Blender AI addon and plugin, copilot for 3D, bpy</p>
@@ -124,10 +128,6 @@ padding:9px 18px;font-size:14px;cursor:pointer}
   <span class="name"><span class="owner">anujasid/</span>blender-ai-mcp-addon</span>
   <p>AI assistant and MCP server for Blender: visual chat, scene tools, multi-agent workflows. Works with OpenAI, ChatGPT, Claude, Gemini, Ollama, OpenCode. Blender AI addon and plugin, copilot for 3D, bpy</p>
   <span class="meta"><span>⭐ 679</span><span>Python</span></span>
-</a><a class="card" href="/s/hirotomasato--yowes.html">
-  <span class="name"><span class="owner">hirotomasato/</span>yowes</span>
-  <p>Generate realistic teacher documents (ID cards, licenses, letters) for 13 countries via MCP.</p>
-  <span class="meta"><span>⭐ 174</span><span>Python</span></span>
 </a>
 
 

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ibrahim-bayer/claude-code-token-optimization-by-tool-call — MCP Server | MCP Radar</title>
+<meta name="description" content="Keep shell output out of Claude Code&#x27;s context window. Hook, MCP server and CLI: passing commands return one line, failures return a deterministic err — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/ibrahim-bayer--claude-code-token-optimization-by-tool-call.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="ibrahim-bayer/claude-code-token-optimization-by-tool-call — MCP Server | MCP Radar">
+<meta property="og:description" content="Keep shell output out of Claude Code&#x27;s context window. Hook, MCP server and CLI: passing commands return one line, failures return a deterministic err — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "ibrahim-bayer/claude-code-token-optimization-by-tool-call", "description": "Keep shell output out of Claude Code's context window. Hook, MCP server and CLI: passing commands return one line, failures return a deterministic error extract.", "codeRepository": "https://github.com/ibrahim-bayer/claude-code-token-optimization-by-tool-call", "programmingLanguage": "JavaScript", "url": "https://mcp.liqiwa.com/s/ibrahim-bayer--claude-code-token-optimization-by-tool-call.html", "dateCreated": "2026-12-05"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">ibrahim-bayer/</span>claude-code-token-optimization-by-tool-call</h1>
+<p class="sub">Keep shell output out of Claude Code&#x27;s context window. Hook, MCP server and CLI: passing commands return one line, failures return a deterministic error extract.</p>
+<div class="chips">
+  <div class="chip">⭐ <b>7</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/javascript.html"><span class="lang-dot" style="--lang:#f1e05a"></span><b>JavaScript</b></a>
+  <div class="chip">momentum <b>▲ 35.0</b></div>
+  <div class="chip">created <b>2026-12-05</b></div>
+  <div class="chip">on radar since <b>2026-12-07</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/ai-coding-agent.html">ai-coding-agent</a><a class="topic" href="/topic/claude-code.html">claude-code</a><a class="topic" href="/topic/context-engineering.html">context-engineering</a><span class="topic">llm-cost-reduction</span><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/token-optimization.html">token-optimization</a></div>
+<a class="btn" href="https://github.com/ibrahim-bayer/claude-code-token-optimization-by-tool-call" rel="noopener">View on GitHub ↗</a>
+<h2>About claude-code-token-optimization-by-tool-call</h2><p class="sub">Claude Code token optimization: keep shell output out of the context window</p><p class="sub">run-tool cuts the tokens AI coding agents spend reading shell output. It is a zero-dependency Node.js command runner that ships as a Claude Code hook, an MCP server and a CLI.</p><p class="sub">- Success: a passing test, build, install, lint or git push returns one line instead of hundreds. - Failure: a failing one returns a deterministic error extract: the failing tests, compiler errors and stack frames that matter, with L-L line references into the full log on disk. It uses no LLM summary, so there is no extra model call and no invented error text.</p><p class="sub">Built by IB Group while developing LeanCart, and used there in day-to-day agent-driven development.</p><p class="sub">Keywords: Claude Code, Claude Code hooks, PreToolUse hook, MCP server, token optimization, context window, context engineering, AI coding agent, LLM cost reduction, test output summarizer, error extraction, jest, vitest, tsc, eslint, pytest, cargo, go test.</p><p class="sub">- Tool output is paid for many times. A coding agent re-reads its whole context on every API call. So 8,000 tokens of passing-lint output, printed once, is paid for again on each of the next dozens of calls. - How much it is: in 14 days of real agent sessions on a large TypeScript monorepo (the LeanCart codebase), Bash output took about 27% of all input tokens. - Executors are the target, reads are not. Reads (cat, grep, git diff) are the agent&#x27;s work and must stay untouched. Executors (tests, builds, installs, lint, typecheck, git writes) mostly need one fact: did it pass? When they fail, the agent needs the failu</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/ibrahim-bayer--claude-code-token-optimization-by-tool-call.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/erayerturk--surgical-context-mcp.html">
+  <span class="name"><span class="owner">erayerturk/</span>surgical-context-mcp</span>
+  <p>🧠 Save 70–95% tokens in Claude Code, Cursor, Windsurf &amp; Cline. Local Tree-sitter code graph MCP server: surgical edit context instead of full-file reads, refactor safety checks, and a hook that blocks</p>
+  <span class="meta"><span>⭐ 4</span><span>Python</span></span>
+</a><a class="card" href="/s/00200200--usagetrim.html">
+  <span class="name"><span class="owner">00200200/</span>usagetrim</span>
+  <p>Keep the signal. Cut the noise. Local CLI + MCP — fold verbose tool output for Claude Code, Codex, Cursor &amp; Desktop.</p>
+  <span class="meta"><span>⭐ 11</span><span>Python</span></span>
+</a><a class="card" href="/s/tensilestream--buildanchor.html">
+  <span class="name"><span class="owner">tensilestream/</span>buildanchor</span>
+  <p>Local-first Build Truth &amp; verification layer for AI coding agents. Stops hallucinations, cuts token costs by 90%, and fixes monorepo test failures for Claude, Cursor, Aider, &amp; Copilot.</p>
+  <span class="meta"><span>⭐ 3</span><span>Python</span></span>
+</a><a class="card" href="/s/abhishekswe--agent-fastpath.html">
+  <span class="name"><span class="owner">abhishekswe/</span>agent-fastpath</span>
+  <p>Jev MCP server: a decision layer for coding agents, built on TypeSafe Jev (System One model). Ship gates, risk checks, file triage that keeps files out of context, and a safe headless browser, with ca</p>
+  <span class="meta"><span>⭐ 3</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/Kerneta--daidocs.html">
+  <span class="name"><span class="owner">Kerneta/</span>daidocs</span>
+  <p>Open plain-text file format for AI memory. Your assistant&#x27;s long-term memory as .dai files on your disk: readable by Claude, GPT, Gemini, Cursor, local models and grep (all LLM models work). MCP serve</p>
+  <span class="meta"><span>⭐ 29</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/Koragraph--KoragraphMCP.html">
+  <span class="name"><span class="owner">Koragraph/</span>KoragraphMCP</span>
+  <p>The memory layer that gets better as you use it. What broke, why, what depended on what, even the &quot;push this to Wednesday&quot; kind of thing that never makes it into any doc. No one has to write it down. </p>
+  <span class="meta"><span>⭐ 13</span><span>JavaScript</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

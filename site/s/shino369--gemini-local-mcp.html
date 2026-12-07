@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>shino369/gemini-local-mcp — MCP Server | MCP Radar</title>
+<meta name="description" content="Single-process, security-hardened local MCP server with OAuth 2.1 for Gemini Custom Apps over Tailscale Funnel — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/shino369--gemini-local-mcp.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="shino369/gemini-local-mcp — MCP Server | MCP Radar">
+<meta property="og:description" content="Single-process, security-hardened local MCP server with OAuth 2.1 for Gemini Custom Apps over Tailscale Funnel — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "shino369/gemini-local-mcp", "description": "Single-process, security-hardened local MCP server with OAuth 2.1 for Gemini Custom Apps over Tailscale Funnel", "codeRepository": "https://github.com/shino369/gemini-local-mcp", "programmingLanguage": "TypeScript", "url": "https://mcp.liqiwa.com/s/shino369--gemini-local-mcp.html", "dateCreated": "2026-12-06"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">shino369/</span>gemini-local-mcp</h1>
+<p class="sub">Single-process, security-hardened local MCP server with OAuth 2.1 for Gemini Custom Apps over Tailscale Funnel</p>
+<div class="chips">
+  <div class="chip">⭐ <b>6</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/typescript.html"><span class="lang-dot" style="--lang:#3178c6"></span><b>TypeScript</b></a>
+  <div class="chip">momentum <b>▲ 60.0</b></div>
+  <div class="chip">created <b>2026-12-06</b></div>
+  <div class="chip">on radar since <b>2026-12-07</b></div>
+  
+</div>
+
+<a class="btn" href="https://github.com/shino369/gemini-local-mcp" rel="noopener">View on GitHub ↗</a>
+<h2>About gemini-local-mcp</h2><p class="sub">內建 OAuth 2.1 + PKCE 的本機 MCP 伺服器，讓你透過 Tailscale Funnel 從 Google Gemini（網頁版 / 桌面版 Custom Apps） 控制本機電腦（Windows、macOS 或 Linux）；當 Antigravity 額度用完時，依然可以繼續推進手邊任務。</p><p class="sub">- 從 Gemini 操作本機電腦：瀏覽與搜尋檔案（listfiles、readfile、searchfiles）、編輯或新增程式碼與文件（editfile、writefile）、執行預先核准的指令（runtask），並可選擇性開啟本機 shell 指令（runshell）。 - 單一程序、輕量簡潔：將 OAuth 2.1 驗證與無狀態的 Streamable HTTP MCP 伺服器整合在同一個 Node.js 程序中，僅相依兩個鎖定版本的執行期套件（@modelcontextprotocol/sdk 與 zod），不需要 supergateway、Python proxy 或 npx -y。 - 三種安全設定檔（settings.json）： - readonly：僅在 allowedRoots 範圍內開放 listfiles、readfile 與 searchfiles。 - workspace（預設）：額外開放 allowedRoots 內的 editfile、writefile 與預先核准的 runtask 指令；runshell 預設維持關閉。 - power：類似 Claude Code 的 bypassPermissions 工作流，但 permissions.deny 與寫死的底層防護依然生效。 - 跨平台腳本：內建隨需啟動腳本（scripts/session.ps1 / scripts/session.sh）、即時安全檢查腳本（scripts/verify-security.ps1 / scripts/verify-security.sh），以及選用的背景服務安裝腳本（Windows 工作排程器、Linux systemd、macOS launchd）。 - 相容 Gemini 的 OAuth 2.1：支援 Gemini 的動態 callback URL（https://oauth-redirect.googleusercontent.com/r/、https://gemini.google.com/），同時在 /.well-known/oauth-protected-resource 與 /.well-known/oauth-protected-resource/mcp 提供 RFC 9728 metadata，並強制執行 PKCE S256、RFC 9207 iss、RFC 8707 resource 及 RFC 7009 /oauth/revoke。</p><p class="sub">將本機操作權限開放給雲端 AI 主要面臨兩種風險：來自網際網路的未授權存取，以及通過驗證後的間接 prompt injection。gemini-local-mcp 預設針對兩者提供防護：</p><p class="sub">- 傳輸與 HTTP 邊界：嚴格綁定 127.0.0.1:8020（若設定非本機回環位址則採 fail-closed 拒絕啟動），移除任何無驗證的本機橋接埠（如 supergateway），依嚴格白名單驗證 Host 與 Origin，且絕不回傳 Access-Control-Allow-Origin: 。 - 驗證與 token 管理：預設停用動態用戶端註冊（POST /oauth/register 回傳 404），每次呼叫 /mcp 皆須攜帶有效的 OAuth Bearer token 並強制檢查 scope（mcp:read / mcp:write）。密鑰與 to</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/shino369--gemini-local-mcp.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/XiaoDuoYa--codex-with-chatgpt.html">
+  <span class="name"><span class="owner">XiaoDuoYa/</span>codex-with-chatgpt</span>
+  <p>ChatGPT thinks. Codex works. Use ChatGPT as the planning brain while keeping the Codex harness.</p>
+  <span class="meta"><span>⭐ 2301</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/qybaihe--bla.html">
+  <span class="name"><span class="owner">qybaihe/</span>bla</span>
+  <p>🛡️ BLA (Blind LLM Agents) — Adversarial defense shield that protects binaries, Electron apps, JS bundles, Python, and WebAssembly against AI reverse-engineering agents like REA. Poison -&gt; Exhaust -&gt; H</p>
+  <span class="meta"><span>⭐ 1537</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/INK-Q--agy-fast.html">
+  <span class="name"><span class="owner">INK-Q/</span>agy-fast</span>
+  <p>Non-invasive MCP accelerator plugin for Google Antigravity (CLI/Desktop/IDE): cuts LLM turns (-34%), token quota (-31%), and upload traffic (-40%) without affecting native UI or diffs.</p>
+  <span class="meta"><span>⭐ 1411</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/shinthink--blitzstrike.html">
+  <span class="name"><span class="owner">shinthink/</span>blitzstrike</span>
+  <p>⚡ Blitz Strike — a universal MCP penetration-testing toolbelt. Structured methodology: reconnaissance &amp; attack-surface mapping, source-to-sink analysis, and live validation. 57 escalation chains, 130-</p>
+  <span class="meta"><span>⭐ 634</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/0xwilliamortiz--openclaude-improved.html">
+  <span class="name"><span class="owner">0xwilliamortiz/</span>openclaude-improved</span>
+  <p>runs anywhere. uses anything</p>
+  <span class="meta"><span>⭐ 563</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/sherwinvishesh--clara.html">
+  <span class="name"><span class="owner">sherwinvishesh/</span>clara</span>
+  <p>Project management for software teams that work with coding agents. The board is Markdown in your repo; people use a CLI and a web board, agents use MCP.</p>
+  <span class="meta"><span>⭐ 515</span><span>TypeScript</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

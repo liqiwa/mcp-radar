@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>moritzfuch1/gh-trending-calc — MCP Server | MCP Radar</title>
+<meta name="description" content="2026 GitHub Trending daily/weekly velocity thresholds, fork-ratio skew checker, stdio MCP server, and MIT benchmark dataset — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/moritzfuch1--gh-trending-calc.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="moritzfuch1/gh-trending-calc — MCP Server | MCP Radar">
+<meta property="og:description" content="2026 GitHub Trending daily/weekly velocity thresholds, fork-ratio skew checker, stdio MCP server, and MIT benchmark dataset — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "moritzfuch1/gh-trending-calc", "description": "2026 GitHub Trending daily/weekly velocity thresholds, fork-ratio skew checker, stdio MCP server, and MIT benchmark dataset", "codeRepository": "https://github.com/moritzfuch1/gh-trending-calc", "programmingLanguage": "TypeScript", "url": "https://mcp.liqiwa.com/s/moritzfuch1--gh-trending-calc.html", "dateCreated": "2026-12-06"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">moritzfuch1/</span>gh-trending-calc</h1>
+<p class="sub">2026 GitHub Trending daily/weekly velocity thresholds, fork-ratio skew checker, stdio MCP server, and MIT benchmark dataset</p>
+<div class="chips">
+  <div class="chip">⭐ <b>53</b> stars</div>
+  <div class="chip">⑂ <b>5</b> forks</div>
+  <a class="chip" href="/lang/typescript.html"><span class="lang-dot" style="--lang:#3178c6"></span><b>TypeScript</b></a>
+  <div class="chip">momentum <b>▲ 540.0</b></div>
+  <div class="chip">created <b>2026-12-06</b></div>
+  <div class="chip">on radar since <b>2026-12-07</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/benchmark.html">benchmark</a><a class="topic" href="/topic/cli.html">cli</a><span class="topic">github-star-tracker</span><span class="topic">github-stars-guide</span><span class="topic">github-trending</span><span class="topic">how-to-get-github-stars</span><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/open-source.html">open-source</a><span class="topic">star-history</span><span class="topic">trending-repositories</span></div>
+<a class="btn" href="https://github.com/moritzfuch1/gh-trending-calc" rel="noopener">View on GitHub ↗</a><a class="btn ghost" href="https://gitstar.dev/tools/trending-calculator" rel="noopener nofollow">Homepage ↗</a>
+<h2>About gh-trending-calc</h2><p class="sub">GitHub Trending Velocity and Fork-Ratio Calculator (gh-trending-calc)</p><p class="sub">Read-only developer utilities, live daily observed GitHub Trending threshold snapshots, an MCP server, and a Manifest V3 browser badge for sizing GitHub Trending star velocity, spotting unhealthy fork-to-star skew below 6%, and planning realistic pre-launch release pacing.</p><p class="sub">- Live interactive calculator: https://gitstar.dev/tools/trending-calculator - 2026 language board table: https://gitstar.dev/trending - Cloudflare Pages benchmark mirror: https://gh-trending-benchmarks.pages.dev/ - GitHub Pages mirror: https://moritzfuch1.github.io/gh-trending-calc/ - Star credibility and safety reference: https://gitstar.dev/is-buying-github-stars-safe - Live dataset license: MIT (dataset/dailyhistory.csv, dataset/latestsnapshot.json, dataset/2026githubtrendingthresholds.csv) - Chinese README: README.zh-CN.md</p><p class="sub">Live scraped from github.com/trending on 2026-12-07 (UTC) via scripts/scrapetrending.ts. Raw history: dataset/dailyhistory.csv.</p><p class="sub">Board Daily floor (min - median) Weekly floor (min - median) Median fork % Daily leader --- --- --- --- --- All languages 73 - 416 / day 405 - 3232 / wk 10.7% RinDig/icm-architect (+2723) Python 17 - 201 / day 169 - 2041 / wk 14.2% RinDig/icm-architect (+2723) TypeScript 12 - 161 / day 116 - 800 / wk 14.4% thesysdev/openui (+1056) Rust 159 - 213 / day 135 - 1004 / wk 4.8% dmtrKovalenko/fframes (+480) Go 3 - 21 / day 7 - 249 / wk 9.7% ollama/ollama (+146) JavaScript 8 - 35 / day 452 - 730 / wk 9.8% jackwener/OpenCLI (+138)</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/moritzfuch1--gh-trending-calc.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/dominikmaye5--gh-star-audit.html">
+  <span class="name"><span class="owner">dominikmaye5/</span>gh-star-audit</span>
+  <p>Open-source GitHub star credibility, fork-to-star skew, and velocity anomaly auditor (CLI, GitHub Action, Go module, and stdio MCP server)</p>
+  <span class="meta"><span>⭐ 80</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/wakeup595626-cmyk--mcphelm.html">
+  <span class="name"><span class="owner">wakeup595626-cmyk/</span>mcphelm</span>
+  <p>Open-source control center for the OpenAI Secure MCP Tunnel: register local MCP servers (stdio/HTTP), run and supervise the official tunnel-client, and connect ChatGPT / Codex through a desktop app, l</p>
+  <span class="meta"><span>⭐ 5</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/adityajha2005--decisionkit.html">
+  <span class="name"><span class="owner">adityajha2005/</span>decisionkit</span>
+  <p>Fast, cheap, probability-scored decisions for coding agents, scripts and CI. CLI + MCP server + Claude Code plugin for the OpenAI Decisions API and Jev (TypeSafe AI).</p>
+  <span class="meta"><span>⭐ 4</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/foster-oss--foster.html">
+  <span class="name"><span class="owner">foster-oss/</span>foster</span>
+  <p>Stops AI coding agents, and people, from installing malware, hallucinated names and look-alike packages, before the install runs. Agent Skill, Claude Code plugin, MCP server and CLI for npm, PyPI, Car</p>
+  <span class="meta"><span>⭐ 4</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/HakashiKatake--docorbit.html">
+  <span class="name"><span class="owner">HakashiKatake/</span>docorbit</span>
+  <p>DocOrbit discovers authoritative documentation, resolves it against your project&#x27;s dependency versions, retrieves task-specific context, and verifies generated code against documentation contracts.</p>
+  <span class="meta"><span>⭐ 3</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/FlowPackerPulse--meanp-rpocket-remap.html">
+  <span class="name"><span class="owner">FlowPackerPulse/</span>meanp-rpocket-remap</span>
+  <p>Modern C++23 Runtime Patching Framework for 2026 Windows Memory Analysis</p>
+  <span class="meta"><span>⭐ 50</span><span>HTML</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

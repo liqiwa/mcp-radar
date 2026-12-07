@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dark-ps/Titan — MCP Server | MCP Radar</title>
+<meta name="description" content="An autonomous AI agent that works, not just chats. Run commands, edit files, browse the web, and build things inside your own workspace. — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/dark-ps--Titan.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="dark-ps/Titan — MCP Server | MCP Radar">
+<meta property="og:description" content="An autonomous AI agent that works, not just chats. Run commands, edit files, browse the web, and build things inside your own workspace. — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "dark-ps/Titan", "description": "An autonomous AI agent that works, not just chats. Run commands, edit files, browse the web, and build things inside your own workspace.", "codeRepository": "https://github.com/dark-ps/Titan", "programmingLanguage": "Python", "url": "https://mcp.liqiwa.com/s/dark-ps--Titan.html", "dateCreated": "2026-12-05"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">dark-ps/</span>Titan</h1>
+<p class="sub">An autonomous AI agent that works, not just chats. Run commands, edit files, browse the web, and build things inside your own workspace.</p>
+<div class="chips">
+  <div class="chip">⭐ <b>22</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/python.html"><span class="lang-dot" style="--lang:#3572A5"></span><b>Python</b></a>
+  <div class="chip">momentum <b>▲ 220.0</b></div>
+  <div class="chip">created <b>2026-12-05</b></div>
+  <div class="chip">on radar since <b>2026-12-07</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/agentic-ai.html">agentic-ai</a><a class="topic" href="/topic/ai-agent.html">ai-agent</a><span class="topic">ai-agent-skill</span><a class="topic" href="/topic/ai-agent-tools.html">ai-agent-tools</a><a class="topic" href="/topic/ai-agents-automation.html">ai-agents-automation</a><a class="topic" href="/topic/ai-assistants.html">ai-assistants</a><a class="topic" href="/topic/coding-agents.html">coding-agents</a><span class="topic">etc</span><a class="topic" href="/topic/llm.html">llm</a><a class="topic" href="/topic/local-ai.html">local-ai</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/multimodal-ai.html">multimodal-ai</a><a class="topic" href="/topic/open-source.html">open-source</a><a class="topic" href="/topic/self-hosted.html">self-hosted</a><span class="topic">tool-use</span><span class="topic">web-based</span></div>
+<a class="btn" href="https://github.com/dark-ps/Titan" rel="noopener">View on GitHub ↗</a><a class="btn ghost" href="https://dark.ps" rel="noopener nofollow">Homepage ↗</a>
+<h2>About Titan</h2><p class="sub">A browser-based autonomous AI agent and project workspace</p><p class="sub">Titan is the web-based evolution of Ps Agent, a terminal-based autonomous agent that developed through Ps Agent v1–v4. Titan marks the project&#x27;s move from the terminal to its first browser interface. It keeps the agent, tools, provider integrations and real project workspace behind a unified chat-driven interface.</p><p class="sub">Project identity: Titan is the current product name. The supplied project identity does not establish an official numbered Titan release, so this README deliberately does not label it “Titan v5”. Ps Agent v1–v4 are the historical terminal generations.</p><p class="sub">Developed and maintained by the DarkPs organization · dark.ps</p><p class="sub">The recordings below show the bundled Titan web interface at two screen sizes. Keep both MP4 files beside this README when publishing the repository so the links work.</p><p class="sub">Platform Recording ------ Desktop / PC ▶ Watch the desktop walkthrough — 1600 × 900, with an on-screen mouse pointer and click indicators Mobile ▶ Watch the mobile walkthrough — portrait layout, 720 × 1560</p><p class="sub">About these recordings: the videos use Titan&#x27;s actual compiled front-end bundle and bundled Lottie/TGS animations, but the API responses, project contents, tool results and chat response are demonstration data. They are UI simulations, not a live connection to an AI provider, and they do not prove that a model or external integration is configured on a particular machine.</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/dark-ps--Titan.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/sanjiblamichhane--apply.html">
+  <span class="name"><span class="owner">sanjiblamichhane/</span>apply</span>
+  <p>Your private job-search agent: finds roles, writes tailored résumés and cover letters, fills application forms. Runs locally with your own model. You press Submit.</p>
+  <span class="meta"><span>⭐ 3</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/SysikNagibator--AiPC.html">
+  <span class="name"><span class="owner">SysikNagibator/</span>AiPC</span>
+  <p>Give the agent &quot;this&quot; and he gets a real PC.</p>
+  <span class="meta"><span>⭐ 29</span><span>Python</span></span>
+</a><a class="card" href="/s/glincker--awesome-selfhosted-ai.html">
+  <span class="name"><span class="owner">glincker/</span>awesome-selfhosted-ai</span>
+  <p>Curated list of self-hosted open-source AI: local LLMs, chat UIs, agents, MCP servers, RAG, speech and image generation. Health-checked weekly, dead projects removed automatically.</p>
+  <span class="meta"><span>⭐ 113</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/fluyeporlaweb--ai-agent-tools.html">
+  <span class="name"><span class="owner">fluyeporlaweb/</span>ai-agent-tools</span>
+  <p>Curated directory of open-source AI tools for marketing and agents: MCP servers, skills, SDKs and workflows for Claude, Cursor, Windsurf and any MCP-compatible agent. Maintained by fluyeporlaweb.</p>
+  <span class="meta"><span>⭐ 7</span><span></span></span>
+</a><a class="card" href="/s/OutSystems--outsystems11-mcp.html">
+  <span class="name"><span class="owner">OutSystems/</span>outsystems11-mcp</span>
+  <p>Skills that let Claude Code, GitHub Copilot, Cursor, Kiro and other coding agents work with OutSystems 11 apps via the Service Studio MCP server.</p>
+  <span class="meta"><span>⭐ 6</span><span>C#</span></span>
+</a><a class="card" href="/s/magna-nz--tallybook.html">
+  <span class="name"><span class="owner">magna-nz/</span>tallybook</span>
+  <p>Prices your Claude Code and Codex sessions from the transcripts on disk, shows what each agent cost over any period, and tells you in plain English what would have been cheaper. CLI, Browser UI and MC</p>
+  <span class="meta"><span>⭐ 5</span><span>Go</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

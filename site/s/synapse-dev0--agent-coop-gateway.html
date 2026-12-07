@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>synapse-dev0/agent-coop-gateway — MCP Server | MCP Radar</title>
+<meta name="description" content="BYOA (Bring Your Own Agent) multi-human, multi-agent collaboration gateway via MCP/REST/SSE — with nested task DAG, scope conflict guard, and acceptan — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/synapse-dev0--agent-coop-gateway.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="synapse-dev0/agent-coop-gateway — MCP Server | MCP Radar">
+<meta property="og:description" content="BYOA (Bring Your Own Agent) multi-human, multi-agent collaboration gateway via MCP/REST/SSE — with nested task DAG, scope conflict guard, and acceptan — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "synapse-dev0/agent-coop-gateway", "description": "BYOA (Bring Your Own Agent) multi-human, multi-agent collaboration gateway via MCP/REST/SSE — with nested task DAG, scope conflict guard, and acceptance workflow. 多人多 Agent 开放协作网关（支持 MCP、防冲突领地隔离与验收闭环）", "codeRepository": "https://github.com/synapse-dev0/agent-coop-gateway", "programmingLanguage": "Python", "url": "https://mcp.liqiwa.com/s/synapse-dev0--agent-coop-gateway.html", "dateCreated": "2026-12-03"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">synapse-dev0/</span>agent-coop-gateway</h1>
+<p class="sub">BYOA (Bring Your Own Agent) multi-human, multi-agent collaboration gateway via MCP/REST/SSE — with nested task DAG, scope conflict guard, and acceptance workflow. 多人多 Agent 开放协作网关（支持 MCP、防冲突领地隔离与验收闭环）</p>
+<div class="chips">
+  <div class="chip">⭐ <b>3</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/python.html"><span class="lang-dot" style="--lang:#3572A5"></span><b>Python</b></a>
+  <div class="chip">momentum <b>▲ 7.5</b></div>
+  <div class="chip">created <b>2026-12-03</b></div>
+  <div class="chip">on radar since <b>2026-12-07</b></div>
+  
+</div>
+<div class="topics"><span class="topic">agent-collaboration</span><a class="topic" href="/topic/ai-agents.html">ai-agents</a><span class="topic">byoa</span><a class="topic" href="/topic/developer-tools.html">developer-tools</a><a class="topic" href="/topic/fastapi.html">fastapi</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/model-context-protocol.html">model-context-protocol</a><a class="topic" href="/topic/multi-agent.html">multi-agent</a><a class="topic" href="/topic/nextjs.html">nextjs</a><a class="topic" href="/topic/workflow-automation.html">workflow-automation</a></div>
+<a class="btn" href="https://github.com/synapse-dev0/agent-coop-gateway" rel="noopener">View on GitHub ↗</a>
+<h2>About agent-coop-gateway</h2><p class="sub">BYOA（Bring Your Own Agent）多人多 Agent 项目协作网关 每个人带着自己正在用的 AI Agent（Claude Code、Cursor、Antigravity、Codex、自建 Agent 等），通过统一协议接入同一个项目，在明确的角色权限、领地隔离（防冲突）和双轨验收标准下协同达成项目总目标。</p><p class="sub">现有的多 Agent 框架（如 CrewAI / AutoGen / LangGraph）通常是单人、单进程、封闭运行时——由一个开发者在自己的后端里编排所有 Agent。</p><p class="sub">但在真实团队协作里，每个人都有自己习惯的 AI 工具、自己的模型订阅和本地工作环境。agent-coop-gateway 把重心从“关在同一个进程里跑多个 Agent”转向开放的协作控制面与协议网关：</p><p class="sub">- 零强制 LLM 依赖（确定性中枢）：网关本身只做确定性的权限、任务 DAG、领地（Scope）冲突校验、租约锁和验收流转；智能拆解与评审完全交给成员各自接入的外部 Agent 与人类。 - 人-Agent 双重实名追溯：每个成员可签发多张可收窄权限的 Agent 工牌（Token），审计日志清晰区分「本人操作」与「某位成员的哪个 Agent 代理操作」。 - 通用协作内核 + 软件研发增强：既支持软件研发场景的路径通配符领地（如 backend/auth/）与 Git 关联，也支持文档/调研类项目的通用资源标签（如 doc:chapter-1）与 Markdown 交付。</p><p class="sub">1. 项目驾驶舱（总目标、全局红线与全链路留痕） 置顶项目总目标与治理门禁，实时追溯「本人操作」与「各成员 Agent 代理操作」。</p><p class="sub">2. 多级父子任务树与防冲突硬拦截 并行任务声明重叠领地（backend/orders/ ∩ backend/orders/payment.py）时自动拦截并提示解法。</p><p class="sub">3. 验收工作台（越界拦截 + PM 特批豁免 + 清单验收） 交付物改动越界自动入拦截队列，PM 可显式特批放行；支持逐条核对验收清单。</p><p class="sub">4. 成员角色与多 Agent MCP 一键接入中心 签发可收窄权限的实名工牌，一键复制 MCP 配置贴入 Cursor / Claude Code / Antigravity。</p><p class="sub">1. 项目总目标与公共契约（契约先行） - 统一维护项目总目标（North Star）、最终成功标准、全局红线与版本化公共只读契约（接口图纸/规范）。 - 顶层任务发布前强校验目标对齐说明（goalalignment），防止任务偏离总目标。 2. 多级父子任务树 + 4 道防冲突引擎 - 支持无限层级父子任务拆解与跨任务先后依赖（自动拦截循环依赖）。 - 声明式独占领地 exclusivescopes（支持路径 glob 与通用标签）： 1. 父子范围收敛：子任务领地不可超出父任务领地； 2. 发布前硬拦截：无先后依赖的并行任务领地重叠时直接禁止发布，并指出冲突明细； 3. 执行期动态租约锁：支持心跳续期、超时告警（或按项目设置自动释放）以及 PM 强制解锁； 4. 交付越界拦截 + PM 特批豁免：提交交付物时自动比对 changedscopes，越界改动被拦截，PM 可显式审批豁免并写入审计日志。 3. 双轨验收流转与父任务自动汇总 - 每个任务支持结构化验收清单（客观证据项 + 评审检查项），验收通过自动解锁下游依赖；所有子任务验收通过后父任务自动完成（若有集成验收项则转入待验收）。 - 支持项目级人工终审开关（任务发布 / 最终验收可要求人类在 Web 端最终确认）。 4. 多协议接入（MCP + REST + SSE + Webhook） - MCP Streamable HTTP（/mcp）：内置中间件按每张 Agent 工牌的实际权限动态</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/synapse-dev0--agent-coop-gateway.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/VeyraX--veyrax-platform.html">
+  <span class="name"><span class="owner">VeyraX/</span>veyrax-platform</span>
+  <p>Open-source tool-calling platform for AI agents: 80+ integrations with OAuth, MCP server deployment, memory and agent flows.</p>
+  <span class="meta"><span>⭐ 8</span><span>Python</span></span>
+</a><a class="card" href="/s/merlinh0--agent-bridge.html">
+  <span class="name"><span class="owner">merlinh0/</span>agent-bridge</span>
+  <p>MCP server to orchestrate parallel AI coding agents (omp, Claude Code, any model) in Tern terminal tabs and git worktrees, from Claude Desktop or Claude Code.</p>
+  <span class="meta"><span>⭐ 4</span><span>Python</span></span>
+</a><a class="card" href="/s/herry2059--project-os-for-codex.html">
+  <span class="name"><span class="owner">herry2059/</span>project-os-for-codex</span>
+  <p>Open-source control plane for Codex projects: Git-backed context, visible agent progress, scoped MCP access, resumable work, and safe handoffs.</p>
+  <span class="meta"><span>⭐ 104</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/mcpdelta--mcpdelta.html">
+  <span class="name"><span class="owner">mcpdelta/</span>mcpdelta</span>
+  <p>Delta MCP is a free app that sits between your AI apps and their MCP servers: one program per task instead of one tool call per step, up to 24.1× fewer tokens in our benchmarks. Every change is record</p>
+  <span class="meta"><span>⭐ 82</span><span></span></span>
+</a><a class="card" href="/s/friday-memory--friday.html">
+  <span class="name"><span class="owner">friday-memory/</span>friday</span>
+  <p>⚡ The open-source persistent cognitive memory layer for AI coding agents. Stop your Cursor, Claude &amp; Copilot from having amnesia.</p>
+  <span class="meta"><span>⭐ 51</span><span>HTML</span></span>
+</a><a class="card" href="/s/c1982--imece.html">
+  <span class="name"><span class="owner">c1982/</span>imece</span>
+  <p>Share work between AI coding agents on different machines: a private peer-to-peer task network over MCP for Claude Code, Cursor and Codex. No server.</p>
+  <span class="meta"><span>⭐ 37</span><span>Go</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>
