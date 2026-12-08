@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>yangchen0226/lingo-ai — MCP Server | MCP Radar</title>
+<meta name="description" content="Lingo AI (灵果) — Open-Source HTML Prototype Hosting, Interactive Panorama Canvas, AI PRD &amp; Remote MCP Platform — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/yangchen0226--lingo-ai.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="yangchen0226/lingo-ai — MCP Server | MCP Radar">
+<meta property="og:description" content="Lingo AI (灵果) — Open-Source HTML Prototype Hosting, Interactive Panorama Canvas, AI PRD &amp; Remote MCP Platform — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "yangchen0226/lingo-ai", "description": "Lingo AI (灵果) — Open-Source HTML Prototype Hosting, Interactive Panorama Canvas, AI PRD & Remote MCP Platform", "codeRepository": "https://github.com/yangchen0226/lingo-ai", "programmingLanguage": "TypeScript", "url": "https://mcp.liqiwa.com/s/yangchen0226--lingo-ai.html", "dateCreated": "2026-12-07"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">yangchen0226/</span>lingo-ai</h1>
+<p class="sub">Lingo AI (灵果) — Open-Source HTML Prototype Hosting, Interactive Panorama Canvas, AI PRD &amp; Remote MCP Platform</p>
+<div class="chips">
+  <div class="chip">⭐ <b>5</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/typescript.html"><span class="lang-dot" style="--lang:#3178c6"></span><b>TypeScript</b></a>
+  <div class="chip">momentum <b>▲ 50.0</b></div>
+  <div class="chip">created <b>2026-12-07</b></div>
+  <div class="chip">on radar since <b>2026-12-08</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/ai-agent.html">ai-agent</a><a class="topic" href="/topic/claude-code.html">claude-code</a><a class="topic" href="/topic/codex.html">codex</a><a class="topic" href="/topic/cursor.html">cursor</a><span class="topic">html-hosting</span><span class="topic">lingo-ai</span><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/model-context-protocol.html">model-context-protocol</a><span class="topic">prd</span><a class="topic" href="/topic/product-management.html">product-management</a><a class="topic" href="/topic/prototype.html">prototype</a><a class="topic" href="/topic/typescript.html">typescript</a></div>
+<a class="btn" href="https://github.com/yangchen0226/lingo-ai" rel="noopener">View on GitHub ↗</a><a class="btn ghost" href="https://lingo.newpm.ai" rel="noopener nofollow">Homepage ↗</a>
+<h2>About lingo-ai</h2><p class="sub">把 Claude Code / Cursor / Codex 生成的 HTML / ZIP 原型拖进来，3 秒拿到永久分享链接、交互式页面关系全景图、访客定点批注、自动同步的双语 PRD，以及可被任意 AI Agent 双向读写的远程 MCP Server。</p><p class="sub">在线体验 Live Demo · MCP / Skill 接入指南 · English README · 安全说明</p><p class="sub">在 Vibe Coding / AI 辅助产品设计时代，用 Claude Code、Cursor、Codex、v0 等工具几分钟就能做出高保真 HTML 多页原型，但交付与评审的「最后一公里」依然很痛：</p><p class="sub">- 发给老板/研发看很麻烦：发 ZIP 解压路径错乱，发静态页又没有批注、密码保护、水印和版本管理； - 多页原型看不清全局结构：尤其是 JS 渲染壳、动态侧栏路由的多页原型，点来点去找不到全貌； - 评审意见无法回流给 AI：飞书/微信里截完图说“这里改一下”，研发和 AI Agent 还是得手动定位文件、对齐 PRD； - 外部研发拉源码不安全：想让协作者用 MCP 拉原型源码开发，却不想把整套账号权限或历史版本/评审记录全部暴露。</p><p class="sub">Lingo AI（灵果）把整条链路做成了一个可私有化部署的轻量开源系统，零外部依赖即可跑起来，开箱支持中 / EN 双语。</p><p class="sub">1. 极速托管、永久短链与版本热更新 - 拖拽即上线：支持直接拖入单个 .html 或多页 .zip 原型包（含 Vite / React / Vue 构建产物）；未登录先进入 30 分钟安全暂存，登录后自动认领成链。 - 同链热更新 &amp; 一键回滚：同一项目多次推送自动升级 v1 → v2 → v3，对外分享短链 /p/:slug 保持不变，随时回滚历史版本。 - 自动路径重写与 SPA 兜底：自动将根绝对路径 /assets/...、CSS url(/...) 改写为相对路径，并支持 SPA History 路由刷新兜底。</p><p class="sub">2. 交互式全景画布（Panorama Canvas） - 静态 HTML + JS 渲染双引擎解析：不仅识别 ，还内置线性词法扫描器解析内联/外部 JS 侧栏路由与页面守卫，自动划分需求分组与带文案的页面流转连线。 - 丝滑画布交互：支持鼠标滚轮/双指捏合围绕光标缩放、画布拖拽平移、点击直达对应真机/桌面预览页。 - 卡片拖拽位置持久化：按版本保存拖拽后的卡片布局到数据库（支持重置），热更新发布新版本时自动继承仍存在页面的位置。</p><p class="sub">3. 访客定点批注、AI 评审与双语活体 PRD - Closed Shadow DOM 悬浮工具栏：访客在分享链接内即可切换手机视图、定点插图钉批注、查看 PRD 规范，或按 ⌘J 直接向 AI 追问当前原型与 PRD 规则。 - 评审收件箱 + AI 合理性分析：访客批注实时推送给作者，AI 自动识别合理性、重复项、模糊描述及与 PRD 的冲突，并生成可直接粘贴给 Coding Agent 的修改提示词。 - 双引擎 LLM 适配：LLMMODEL 默认 deepseek-v4.1-flash。支持 OpenAI 兼容接口与 SSE 流式输出，未配置 API Key 时使用本地确定性规则引擎。</p><p class="sub">4. 原生远程 MCP Server &amp; Agent Skill（Claude Code / Cursor / Codex） - 开箱即用：内置 Streamable HTTP MCP 端点 /mcp、一键可读的 /skill.md 和零依赖 stdio 桥接包 lingo-mcp-bridge.mjs。 - 6 个核心 MCP 工具： - lingolistprojects / lingogetproject / lingolistfiles / lingo</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/yangchen0226--lingo-ai.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/tinhien11--tdai-memory-mcp.html">
+  <span class="name"><span class="owner">tinhien11/</span>tdai-memory-mcp</span>
+  <p>Local-first MCP memory server — Memory + CodeGraph + Wiki in one SQLite file. Tree-sitter code indexing, markdown wiki, lifecycle hooks, auto-capture. No API key, no cloud.</p>
+  <span class="meta"><span>⭐ 4</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/NiazMorshed2007--jev-review.html">
+  <span class="name"><span class="owner">NiazMorshed2007/</span>jev-review</span>
+  <p>Local-first MCP plugin for continuous software-quality review by AI coding agents, powered by Jev.</p>
+  <span class="meta"><span>⭐ 209</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/0xsline--OpenChatCut.html">
+  <span class="name"><span class="owner">0xsline/</span>OpenChatCut</span>
+  <p>Local-first conversational AI video editor with a professional multi-track timeline, Agent Skills, MCP integration, and Remotion-powered rendering.</p>
+  <span class="meta"><span>⭐ 130</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/DevCrabs-Inc--yandex-metrika-mcp.html">
+  <span class="name"><span class="owner">DevCrabs-Inc/</span>yandex-metrika-mcp</span>
+  <p>Read-only MCP server for Yandex Metrika (Яндекс Метрика): verifiable reports, period comparisons, time series and exports for Claude, Cursor, VS Code and Codex.</p>
+  <span class="meta"><span>⭐ 130</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/nduc99911--repo-context-mcp.html">
+  <span class="name"><span class="owner">nduc99911/</span>repo-context-mcp</span>
+  <p>MCP server: repo map, code search, and token-aware context packs for AI coding agents</p>
+  <span class="meta"><span>⭐ 104</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/Umair--stalemap.html">
+  <span class="name"><span class="owner">Umair/</span>stalemap</span>
+  <p>Tell your coding agent which dependencies changed after its training cutoff. Diffs types and changelogs, writes a short block into AGENTS.md / CLAUDE.md.</p>
+  <span class="meta"><span>⭐ 103</span><span>TypeScript</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

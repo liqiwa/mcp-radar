@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>jklhlil01/learn-deepseek-harness — MCP Server | MCP Radar</title>
+<meta name="description" content="Al Agent(智能体）入门与DeepSeek Harness 实战教程：源自 DeepSeek Harness 真实源码，拒绝玩具 Demo！10 章循序渐进，每章核心仅几十行代码、难度友好！全面覆盖插件内核、权限审批、对话树、上下文压缩、沙箱、Skills/MCP 与自我进化。每章可独立运行。 — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/jklhlil01--learn-deepseek-harness.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="jklhlil01/learn-deepseek-harness — MCP Server | MCP Radar">
+<meta property="og:description" content="Al Agent(智能体）入门与DeepSeek Harness 实战教程：源自 DeepSeek Harness 真实源码，拒绝玩具 Demo！10 章循序渐进，每章核心仅几十行代码、难度友好！全面覆盖插件内核、权限审批、对话树、上下文压缩、沙箱、Skills/MCP 与自我进化。每章可独立运行。 — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "jklhlil01/learn-deepseek-harness", "description": "Al Agent(智能体）入门与DeepSeek Harness 实战教程：源自 DeepSeek Harness 真实源码，拒绝玩具 Demo！10 章循序渐进，每章核心仅几十行代码、难度友好！全面覆盖插件内核、权限审批、对话树、上下文压缩、沙箱、Skills/MCP 与自我进化。每章可独立运行。支持在线体验，https://jklhlil01.github.io/learn-deepseek-", "codeRepository": "https://github.com/jklhlil01/learn-deepseek-harness", "programmingLanguage": "TypeScript", "url": "https://mcp.liqiwa.com/s/jklhlil01--learn-deepseek-harness.html", "dateCreated": "2026-12-07"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">jklhlil01/</span>learn-deepseek-harness</h1>
+<p class="sub">Al Agent(智能体）入门与DeepSeek Harness 实战教程：源自 DeepSeek Harness 真实源码，拒绝玩具 Demo！10 章循序渐进，每章核心仅几十行代码、难度友好！全面覆盖插件内核、权限审批、对话树、上下文压缩、沙箱、Skills/MCP 与自我进化。每章可独立运行。支持在线体验，https://jklhlil01.github.io/learn-deepseek-</p>
+<div class="chips">
+  <div class="chip">⭐ <b>9</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/typescript.html"><span class="lang-dot" style="--lang:#3178c6"></span><b>TypeScript</b></a>
+  <div class="chip">momentum <b>▲ 90.0</b></div>
+  <div class="chip">created <b>2026-12-07</b></div>
+  <div class="chip">on radar since <b>2026-12-08</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/agent-harness.html">agent-harness</a><span class="topic">agent-tutorial</span><a class="topic" href="/topic/ai-agent.html">ai-agent</a><a class="topic" href="/topic/chinese.html">chinese</a><a class="topic" href="/topic/coding-agent.html">coding-agent</a><a class="topic" href="/topic/context-engineering.html">context-engineering</a><a class="topic" href="/topic/deepseek.html">deepseek</a><a class="topic" href="/topic/deepseek-harness.html">deepseek-harness</a><span class="topic">from-scratch</span><span class="topic">learn-by-doing</span><span class="topic">learn-claude-code</span><a class="topic" href="/topic/llm-agent.html">llm-agent</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/model-context-protocol.html">model-context-protocol</a><span class="topic">plugin-architecture</span><a class="topic" href="/topic/sandbox.html">sandbox</a><span class="topic">self-evolving-agent</span><a class="topic" href="/topic/tool-use.html">tool-use</a><a class="topic" href="/topic/tutorial.html">tutorial</a><a class="topic" href="/topic/typescript.html">typescript</a></div>
+<a class="btn" href="https://github.com/jklhlil01/learn-deepseek-harness" rel="noopener">View on GitHub ↗</a><a class="btn ghost" href="https://jklhlil01.github.io/learn-deepseek-harness/" rel="noopener nofollow">Homepage ↗</a>
+<h2>About learn-deepseek-harness</h2><p class="sub">Learn DeepSeek Harness — 从零手写一个真正的 AI Agent 内核</p><p class="sub">模型是大脑，Harness 是躯体与手脚。 10 章渐进式 TypeScript 教程 · 每章仅 15～85 行核心代码 · 100% 严格对照 DeepSeek 官方开源项目 deepseek-ai/deepseek-harness 真实源码提炼</p><p class="sub">不用 git clone，不用花钱买 Key，直接点下面两个独立在线地址体验全套 10 章流程与底层原理：</p><p class="sub">独立在线体验入口 你能玩到什么？ 预览效果 --- --- --- 💻 在线 Win11 一键启动模拟终端（主站） 1:1 仿真 Windows 11 Terminal，完整敲一遍 d01～d10 全部命令、审批 y/n、对话树、沙箱、MCP 与 AI 自我进化，响应 ≤ 5 秒 🎨 交互式架构可视化图解站（副站） 4 大交互实验室：插件盒热插拔 + 模拟实测、多分支对话树 &amp; /compact 压缩图、Agent 循环步进器、10 章真实源码自动 Diff</p><p class="sub">📸 点击展开更多交互实验室高清预览（插件盒热插拔 / 多分支对话树 &amp; 上下文压缩）</p><p class="sub">实验室 01：ctx 插件盒热插拔 + 模拟拦截测试 实验室 02：多分支 ChatTree + Spill / Compact 省 80% Token</p><p class="sub">智能来自模型训练，但真正能干活的 Agent 产品 = 模型 + Harness。</p><p class="sub">模型是大脑，Harness 是躯体与手脚。 本仓库用 10 章、每章仅 15～85 行核心大白话 TypeScript，带你从零亲手为大模型造出这副躯体与手脚——严格对照 DeepSeek 官方开源项目 deepseek-ai/deepseek-harness 真实源码提炼，零门槛、可实跑、一脉相承。</p><p class="sub">过去两年，“Agent（智能体）”这个词几乎被各种拖拽式工作流和脆弱的 Prompt 拼接库用烂了。很多人拉了一堆节点图、写了几十层 if-else，结果做出来的依然是一台稍微换个需求就卡死的“伪 Agent”。</p><p class="sub">无论你看 Anthropic 的 Claude Code、OpenAI 的 Codex，还是 DeepSeek 开源的 DeepSeek Harness（dsh），真正改变软件工程的顶级 Agent 产品都遵循同一个铁律：</p><p class="sub">不要试图用代码去硬写“智能”，而是为模型搭建一个它能自由感知、行动、受控、甚至自我进化的世界——这个世界，就是 Harness。</p><p class="sub">这 10 块拼图，就是当今全球最前沿 Agent 工程的全部精髓，也是 DeepSeek Harness 最核心的架构灵魂。</p><p class="sub">把这 10 章亲手跑通、读透，你会发现：不管是 Claude Code、Codex 还是任何自研 Agent 框架，底层的秘密你全都一眼看穿；再回头去翻官方几百个文件的庞大源码，你也再也不会发怵。</p><p class="sub">很多人想学 Agent，一打开官方仓库看到几十个包、几百个文件就直接劝退。这个教程就是为了彻底消除你的畏难情绪而设计的：</p><p class="sub">1. 极度克制的代码量，循序渐进无痛递进 - 学完第 1 章（约 85 行）：你就掌握了 DeepSeek Harness 50%； - 学完第 2 章（新增约 35 行）：底座彻底定型，你就掌握了 DeepSeek Harness 70%； - 第 3～10 章：每章只聚焦 1 个核心能力，新增代码仅 15～75 行，并且直接放在文件最上面第一屏——打开文件第一眼就是本章重点，学过的固定底座和 TypeScript 类型声明都收在下半区，随时可以跳过！ 2. 全程说人话、零外部运行时依赖、全部真 API 实跑 - 拒绝晦涩术语和多层类套娃； - 没有任何离线假 Mock 代码，不装任何重型框架。 - 每</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/jklhlil01--learn-deepseek-harness.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/sandbaseai--deepseek-harness-handbook.html">
+  <span class="name"><span class="owner">sandbaseai/</span>deepseek-harness-handbook</span>
+  <p>Independent, source-backed handbook for DeepSeek AI&#x27;s official DeepSeek Harness (dsh): agents, plugins, security, troubleshooting, and runbooks.</p>
+  <span class="meta"><span>⭐ 29</span><span>HTML</span></span>
+</a><a class="card" href="/s/Dominic789654--awesome-deepseek-harness.html">
+  <span class="name"><span class="owner">Dominic789654/</span>awesome-deepseek-harness</span>
+  <p>A curated list of plugins, skills, MCP servers, patch/profile layers, orchestrators &amp; UIs for DeepSeek Harness (DSH). Visualization · PPT · Coding · Agents · Loops (auto-research) and more. #dsh</p>
+  <span class="meta"><span>⭐ 151</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/maojindao55--deepseek-harness-acp.html">
+  <span class="name"><span class="owner">maojindao55/</span>deepseek-harness-acp</span>
+  <p>Standalone Agent Client Protocol (ACP) server for DeepSeek Harness with real-time streaming, reasoning trace, MCP tools, and session recovery.</p>
+  <span class="meta"><span>⭐ 4</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/BeforeWave--dsh-with-chatgpt.html">
+  <span class="name"><span class="owner">BeforeWave/</span>dsh-with-chatgpt</span>
+  <p>Bring ChatGPT’s reasoning to your local codebase. Work directly, or delegate larger tasks to DSH.</p>
+  <span class="meta"><span>⭐ 23</span><span></span></span>
+</a><a class="card" href="/s/liangyou09--lyshell.html">
+  <span class="name"><span class="owner">liangyou09/</span>lyshell</span>
+  <p>AI-native terminal &amp; SSH client — built-in DeepSeek Harness to launch agents in TUI or embedded Web UI, plus SFTP, serial/Telnet and MCP server.</p>
+  <span class="meta"><span>⭐ 3</span><span></span></span>
+</a><a class="card" href="/s/xmtlzzz--dsh-any-agent.html">
+  <span class="name"><span class="owner">xmtlzzz/</span>dsh-any-agent</span>
+  <p>MCP server that drives DeepSeek Harness (DSH) as a long-lived coding agent from any MCP client — resume-aware, interruptible, approval-capable.</p>
+  <span class="meta"><span>⭐ 3</span><span>JavaScript</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

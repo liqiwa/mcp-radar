@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>weidu12123/agy-route — MCP Server | MCP Radar</title>
+<meta name="description" content="Per-account isolated egress router, Camoufox browser capsule, round-robin scheduler, and concurrent MCP server for Google Antigravity (Rust + GPUI) — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/weidu12123--agy-route.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="weidu12123/agy-route — MCP Server | MCP Radar">
+<meta property="og:description" content="Per-account isolated egress router, Camoufox browser capsule, round-robin scheduler, and concurrent MCP server for Google Antigravity (Rust + GPUI) — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "weidu12123/agy-route", "description": "Per-account isolated egress router, Camoufox browser capsule, round-robin scheduler, and concurrent MCP server for Google Antigravity (Rust + GPUI)", "codeRepository": "https://github.com/weidu12123/agy-route", "programmingLanguage": "Rust", "url": "https://mcp.liqiwa.com/s/weidu12123--agy-route.html", "dateCreated": "2026-12-06"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">weidu12123/</span>agy-route</h1>
+<p class="sub">Per-account isolated egress router, Camoufox browser capsule, round-robin scheduler, and concurrent MCP server for Google Antigravity (Rust + GPUI)</p>
+<div class="chips">
+  <div class="chip">⭐ <b>17</b> stars</div>
+  <div class="chip">⑂ <b>2</b> forks</div>
+  <a class="chip" href="/lang/rust.html"><span class="lang-dot" style="--lang:#dea584"></span><b>Rust</b></a>
+  <div class="chip">momentum <b>▲ 89.0</b></div>
+  <div class="chip">created <b>2026-12-06</b></div>
+  <div class="chip">on radar since <b>2026-12-08</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/antigravity.html">antigravity</a><a class="topic" href="/topic/camoufox.html">camoufox</a><a class="topic" href="/topic/gpui.html">gpui</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/proxy.html">proxy</a><a class="topic" href="/topic/rust.html">rust</a><a class="topic" href="/topic/windows.html">windows</a></div>
+<a class="btn" href="https://github.com/weidu12123/agy-route" rel="noopener">View on GitHub ↗</a>
+<h2>About agy-route</h2><p class="sub">专为 Google Antigravity（Desktop IDE &amp; agy CLI）打造的单号独立出口路由器、隔离指纹浏览器与多号轮询调度台</p><p class="sub">纯 Rust + GPUI 原生桌面应用 · 零 Node.js / 零 Python 运行时依赖 · 100% 本地运行</p><p class="sub">为什么需要它 · 功能一览 · 3 分钟快速上手 · 进阶玩法 · 安全与架构 · FAQ · Roadmap</p><p class="sub">单账号使用官方 Antigravity 客户端已经很流畅；但当你同时维护多个账号、需要独立干净的出口 IP、希望耗尽自动接力或让 Claude Code / Codex 等外部 Agent 并行调度时，传统做法往往痛点频出：</p><p class="sub">多号日常痛点 传统做法的问题 agy-route 的解决方式 :--- :--- :--- 出口串号 &amp; 污染系统代理 切系统代理会影响全机流量，不隔离又容易多号共用同一 IP 进程级独立路由 (:18921)：Google/Antigravity 核心流量强制走账号绑定出口且 Fail-Closed，第三方服务走本地跳板，完全不动系统代理 登录 / 过验证 / 封禁申诉串环境 日常浏览器切换 Google 账号极易 Cookie、指纹、IP 交叉污染 内置原生 Camoufox 隔离浏览器：每号独立 Profile + 同账号独立出口，一键完成 OAuth 登录、过验证、直达申诉闭环 额度难盯 &amp; 切号打断任务 看不清 5H / 周限额与重置倒计时，手动切号容易打断正在跑的对话 CPA 风格分组额度全景 + 轮询接力：一眼看清 Gemini 4 与 Claude/GPT 余量，内置三层防打断锁，仅在空闲低余量时平滑切换 CLI 与多 Agent 并发隔离 终端和多 Agent 难以安全复用多号池，容易把主力号刷空 agyr 隔离命令 + 内置 MCP Server：支持并发多 Worker 独立出口执行，带额度止损线、只读护栏与勾选白名单</p><p class="sub">- 分组双限额一目了然：独立展示 Gemini 模型（含 Gemini 4 系列）与 Claude / GPT 模型的 5 小时限额、周限额 及中文重置倒计时，自动识别套餐与模型开放状态（如 未开放 提示）。 - 轮询接力编排：在 编排顺位 中按顺序点选主力号，低余量时按循环轮询切往下一顺位（不会因队首回血而在两号间反复横跳），并带三层防打断机制（UI 活跃态 + 只读数据库运行态 + 连续空闲复核），绝不打断正在执行中的 Agent。 - 错峰后台巡检：低频控制面刷新及时感知套餐升降级、额度重置与风控状态，零额外推理消耗。</p><p class="sub">- 零 Playwright / 零 Python：直接进程级拉起便携版 Camoufox，在首次引导或设置中即可一键下载安装内核。 - 单号独立环境 + 同出口直达：每个账号拥有独立浏览器数据目录、地区对齐指纹以及专属 :109XX 单号代理（永不分流、永不回退）。 - 异常闭环处理：自动识别 需验证 与 TOS 封禁 状态（并拦截误切封禁号），卡片上直接点击 过验证 或 去申诉 即可在同出口隔离浏览器中打开官方页面完成操作。</p><p class="sub">- 原生双协议桥接：同时支持 HTTP CONNECT 与 SOCKS5 监听，兼容 IPv4 / IPv6 双栈上游节点，并支持经由前置本地跳板（Clash / FlClash / v2rayN / Xray）链式转发。 - 风控拥挤预警：卡片与列表双视图展示每个节点的出口 IP、地区、延迟与绑定负载，自动高亮 多号拥挤 (≥3) 节点；点击已绑数量徽章即可展开账号列表并快速改绑。 - 极速检索：支持按节点名、地区、出口 IP、端口乃至已绑账号邮箱实时搜索过滤。</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/weidu12123--agy-route.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/digikala--reroute.html">
+  <span class="name"><span class="owner">digikala/</span>reroute</span>
+  <p>The gate your app&#x27;s traffic runs through. An HTTP(S) debugging proxy for macOS, in a window or in the terminal: capture API calls, mock them from files, redirect them, change them with scripts, and ex</p>
+  <span class="meta"><span>⭐ 7</span><span>Rust</span></span>
+</a><a class="card" href="/s/hexboy--Proxyboy.html">
+  <span class="name"><span class="owner">hexboy/</span>Proxyboy</span>
+  <p>The gate your app&#x27;s traffic runs through. An HTTP(S) debugging proxy for macOS and Windows: capture API calls, mock them from files, redirect them, change them with scripts, and expose remote servers </p>
+  <span class="meta"><span>⭐ 5</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/lemonadesaltbagel--sill.html">
+  <span class="name"><span class="owner">lemonadesaltbagel/</span>sill</span>
+  <p>Native Windows Bash for AI coding agents. Run Claude Code, Codex, opencode &amp; Gemini CLI without Git Bash, MSYS2 or WSL. Built in Rust, with MCP support.</p>
+  <span class="meta"><span>⭐ 67</span><span>Rust</span></span>
+</a><a class="card" href="/s/DicSeek--gemlatch.html">
+  <span class="name"><span class="owner">DicSeek/</span>gemlatch</span>
+  <p>Turn Gemini Web into a local Coding Agent or a 0-token-wait subagent for Claude Code, Cursor &amp; Antigravity — Zero plugins, 100% official MCP, single Rust binary, any language, sandboxed patch &amp; rollba</p>
+  <span class="meta"><span>⭐ 66</span><span>Rust</span></span>
+</a><a class="card" href="/s/sikandervsn--cuba.html">
+  <span class="name"><span class="owner">sikandervsn/</span>cuba</span>
+  <p>Extremely light, superfast parametric CAD. 26 MB, opens in under a second, runs on everyday laptops. Agent first (MCP) with a full GUI. Built in Rust.</p>
+  <span class="meta"><span>⭐ 23</span><span>Rust</span></span>
+</a><a class="card" href="/s/termlet--termlet.html">
+  <span class="name"><span class="owner">termlet/</span>termlet</span>
+  <p>轻巧的 SSH 终端，AI 也能安全上手 · The lightweight SSH client your AI can safely use</p>
+  <span class="meta"><span>⭐ 21</span><span>Rust</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khalidabdi1/ShipDeck — MCP Server | MCP Radar</title>
+<meta name="description" content="Self-hosted, open-source EAS for Expo: build, sign, submit and ship over-the-air updates from your terminal. No account, no server. — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/Khalidabdi1--ShipDeck.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="Khalidabdi1/ShipDeck — MCP Server | MCP Radar">
+<meta property="og:description" content="Self-hosted, open-source EAS for Expo: build, sign, submit and ship over-the-air updates from your terminal. No account, no server. — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Khalidabdi1/ShipDeck", "description": "Self-hosted, open-source EAS for Expo: build, sign, submit and ship over-the-air updates from your terminal. No account, no server.", "codeRepository": "https://github.com/Khalidabdi1/ShipDeck", "programmingLanguage": "TypeScript", "url": "https://mcp.liqiwa.com/s/Khalidabdi1--ShipDeck.html", "dateCreated": "2026-12-07"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">Khalidabdi1/</span>ShipDeck</h1>
+<p class="sub">Self-hosted, open-source EAS for Expo: build, sign, submit and ship over-the-air updates from your terminal. No account, no server.</p>
+<div class="chips">
+  <div class="chip">⭐ <b>4</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/typescript.html"><span class="lang-dot" style="--lang:#3178c6"></span><b>TypeScript</b></a>
+  <div class="chip">momentum <b>▲ 40.0</b></div>
+  <div class="chip">created <b>2026-12-07</b></div>
+  <div class="chip">on radar since <b>2026-12-08</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/android.html">android</a><a class="topic" href="/topic/app-store.html">app-store</a><a class="topic" href="/topic/bun.html">bun</a><a class="topic" href="/topic/cli.html">cli</a><a class="topic" href="/topic/devtools.html">devtools</a><span class="topic">eas</span><a class="topic" href="/topic/expo.html">expo</a><a class="topic" href="/topic/google-play.html">google-play</a><a class="topic" href="/topic/ios.html">ios</a><a class="topic" href="/topic/mcp.html">mcp</a><span class="topic">opentui</span><span class="topic">ota-updates</span><a class="topic" href="/topic/react-native.html">react-native</a><a class="topic" href="/topic/self-hosted.html">self-hosted</a><span class="topic">terminal-ui</span><a class="topic" href="/topic/testflight.html">testflight</a><a class="topic" href="/topic/tui.html">tui</a><a class="topic" href="/topic/typescript.html">typescript</a></div>
+<a class="btn" href="https://github.com/Khalidabdi1/ShipDeck" rel="noopener">View on GitHub ↗</a><a class="btn ghost" href="https://www.npmjs.com/package/shipdeck-cli" rel="noopener nofollow">Homepage ↗</a>
+<h2>About ShipDeck</h2><p class="sub">ShipDeck is an open-source terminal UI for shipping Expo apps. It opens your project, shows local build history and logs, and helps you find the cause of common build failures. The goal is to build, sign, submit to the App Store and Google Play, and ship over-the-air updates on machines you control, with no ShipDeck account or hosted service.</p><p class="sub">ShipDeck v0.1.0 is the first release. It supports Expo apps; other frameworks are planned for v0.2.0 (see the roadmap).</p><p class="sub">The UI was designed on Doop first, and every screen matches its frame. The grid shows the approved designs, including flows you can preview in the demo while their underlying actions are still in development. Doop canvas</p><p class="sub">No Bun or Node version requirements: npm installs a prebuilt binary for your platform.</p><p class="sub">Then run shipdeck in your Expo project folder. On first run, ShipDeck offers to write a starter shipdeck.json or import your existing eas.json.</p><p class="sub">Key What it does --- --- ← / → or h / l Move focus left to the sidebar or right to the content. On a detail page, ← goes back. tab Next pane: the content&#x27;s lists top to bottom, then back to the sidebar ↑ / ↓ or k / j Move up or down and wrap. Moving past the last row of a pane continues into the next pane with selectable rows. 1–9 Jump to a section enter Open the selected item or enter the section from the sidebar esc Go back or close the keys overlay ? Show all keys q Quit</p><p class="sub">In Env, ← / → switch profiles while the content has focus. Use h or tab to return to the sidebar.</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/Khalidabdi1--ShipDeck.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/FidelisMM--shipstores.html">
+  <span class="name"><span class="owner">FidelisMM/</span>shipstores</span>
+  <p>Ship iOS and Android apps from your AI agent. MCP server for App Store Connect, Google Play Console and Expo EAS.</p>
+  <span class="meta"><span>⭐ 16</span><span>Python</span></span>
+</a><a class="card" href="/s/tunaarikaya--magaza-mcp.html">
+  <span class="name"><span class="owner">tunaarikaya/</span>magaza-mcp</span>
+  <p>Tek MCP sunucusu, iki mağaza: App Store Connect + Google Play. Tamamen Türkçe.</p>
+  <span class="meta"><span>⭐ 88</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/saasagelabs--twring.html">
+  <span class="name"><span class="owner">saasagelabs/</span>twring</span>
+  <p>Call the AI agents you already run, and let them call you. A live voice for Claude Code, Codex, Hermes and Gemini CLI: iPhone and Android app, self-hostable server.</p>
+  <span class="meta"><span>⭐ 5</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/mkly--thelastsaas.html">
+  <span class="name"><span class="owner">mkly/</span>thelastsaas</span>
+  <p>An open-source MCP server, API, and CLI for records, files, permissions, and reminders. Single binary, self-hosted.</p>
+  <span class="meta"><span>⭐ 3</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/lakpriya1s--looktap.html">
+  <span class="name"><span class="owner">lakpriya1s/</span>looktap</span>
+  <p>Let AI agents drive iPhone and Android devices from the shell: read the screen, tap, type, swipe, screenshot, logs and crashes. No server, zero dependencies.</p>
+  <span class="meta"><span>⭐ 3</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/phuocka--a-company.html">
+  <span class="name"><span class="owner">phuocka/</span>a-company</span>
+  <p>Self-hosted AI teammates / Đội ngũ AI tự lưu trữ. Windows ZIP &amp; macOS DMG; Zero-Docker Lite CLI; Docker/server. Web, Desktop &amp; Mobile. Apache-2.0.</p>
+  <span class="meta"><span>⭐ 15</span><span>TypeScript</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>chengqing198-lang/paper-ai-detector — MCP Server | MCP Radar</title>
+<meta name="description" content="HoloCadence-1D · Paper AI Detector (v2.2.0): Offline CPU content-lexicon-blind English, Chinese &amp; bilingual scientific AI-risk detector, paragraph-ada — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/chengqing198-lang--paper-ai-detector.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="chengqing198-lang/paper-ai-detector — MCP Server | MCP Radar">
+<meta property="og:description" content="HoloCadence-1D · Paper AI Detector (v2.2.0): Offline CPU content-lexicon-blind English, Chinese &amp; bilingual scientific AI-risk detector, paragraph-ada — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "chengqing198-lang/paper-ai-detector", "description": "HoloCadence-1D · Paper AI Detector (v2.2.0): Offline CPU content-lexicon-blind English, Chinese & bilingual scientific AI-risk detector, paragraph-adaptive Haar localizer & 15-ch IG", "codeRepository": "https://github.com/chengqing198-lang/paper-ai-detector", "programmingLanguage": "Python", "url": "https://mcp.liqiwa.com/s/chengqing198-lang--paper-ai-detector.html", "dateCreated": "2026-12-07"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">chengqing198-lang/</span>paper-ai-detector</h1>
+<p class="sub">HoloCadence-1D · Paper AI Detector (v2.2.0): Offline CPU content-lexicon-blind English, Chinese &amp; bilingual scientific AI-risk detector, paragraph-adaptive Haar localizer &amp; 15-ch IG</p>
+<div class="chips">
+  <div class="chip">⭐ <b>238</b> stars</div>
+  <div class="chip">⑂ <b>19</b> forks</div>
+  <a class="chip" href="/lang/python.html"><span class="lang-dot" style="--lang:#3572A5"></span><b>Python</b></a>
+  <div class="chip">momentum <b>▲ 2418.0</b></div>
+  <div class="chip">created <b>2026-12-07</b></div>
+  <div class="chip">on radar since <b>2026-12-08</b></div>
+  
+</div>
+<div class="topics"><span class="topic">1d-cnn</span><span class="topic">academic-publishing</span><span class="topic">ai-detection</span><a class="topic" href="/topic/conformal-prediction.html">conformal-prediction</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><span class="topic">meta-research</span><a class="topic" href="/topic/nlp.html">nlp</a><a class="topic" href="/topic/pytorch.html">pytorch</a><span class="topic">scientific-writing</span><span class="topic">stylometry</span><span class="topic">wavelet-transform</span></div>
+<a class="btn" href="https://github.com/chengqing198-lang/paper-ai-detector" rel="noopener">View on GitHub ↗</a>
+<h2>About paper-ai-detector</h2><p class="sub">HoloCadence-1D · Paper AI Detector v2.2.0 / 科研论文词盲一维结构 AI 检测与多峰小波段落定位工具（原生支持中英文与双语混排）</p><p class="sub">Repository Cover (Vector PDF): (Left) 126-year first-order stylistic derivative dψ₁/dt across 1,065,777 papers (1900–2026, 29,444 journal × genre × modality fixed-effect cells) revealing 122 years of ±2σ pre-LLM stationarity shattered by the +0.050 SD/yr (z = 6.3, p = 3e−10) post-2023 velocity jump; (Right) HoloCadence-1D content-lexicon-blind symbolic-spectral &amp;amp; multi-peak Haar wavelet hybrid localizer (Architecture Vector PDF · High-Res PNG).</p><p class="sub">What&#x27;s New in v2.2.0 / v2.2.0 原生中文与中英双语升级</p><p class="sub">- Native Chinese &amp; Bilingual (zh / zh-en / en) ΣZH = 48 Content-Lexicon-Blind Front-End (paperaidetector/cjktokenizer.py): - Bit-Exact English Invariance (0.0 drift): Pure-English manuscripts (language=&quot;en&quot;) execute the exact unmodified v2.1.0 pipeline (17/17 SHA-256 frozen weights &amp; calibration tables untouched). - 100% Content-Lexicon-Blind Chinese Projection: Automatically detects Chinese (&quot;zh&quot;) and bilingual (&quot;zh-en&quot;) manuscripts, splits on 。！？ + guarded ASCII .!?, strips Chinese C1–C3 back-matter boilerplate (致谢 / 参考文献 / 数据可用性声明 / 生成式人工智能使用声明) and Chinese Harvard citations （王等，2021）, and projects Mandarin closed-class particles, numeral-classifiers, derived nominalizations (-化/-性), adverbials (-地, disambiguated from 地 dì land/plot nouns), passive complements (被/受/由/得以), and post-comma resultative tail adjuncts (，从而/进而/以此/借此) onto Σ = 48 while erasing 100% of open-class Chinese domain nouns/verbs (0.0 score drift under equal-length domain-term substitution). - Native Chinese Entity-Bigram DAG Clos</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/chengqing198-lang--paper-ai-detector.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/sunilgentyala--aegis-integrity.html">
+  <span class="name"><span class="owner">sunilgentyala/</span>aegis-integrity</span>
+  <p>Free, local-first academic integrity checker and MCP server: citation hallucination detection, AI-text and plagiarism signals, venue guideline checks (IEEE, ACM, Elsevier). Documents never leave your </p>
+  <span class="meta"><span>⭐ 11</span><span>Python</span></span>
+</a><a class="card" href="/s/kanaworksai-hue--audio-studio-mcp.html">
+  <span class="name"><span class="owner">kanaworksai-hue/</span>audio-studio-mcp</span>
+  <p>Local AI BGM and sound effects for Claude Code and any MCP client. Stable Audio 3 on Apple Silicon (MLX) and Windows NVIDIA GPUs (PyTorch). No cloud, no API key.</p>
+  <span class="meta"><span>⭐ 465</span><span>Python</span></span>
+</a><a class="card" href="/s/amos689--paper-preflight.html">
+  <span class="name"><span class="owner">amos689/</span>paper-preflight</span>
+  <p>Pre-submission integrity gate for LaTeX papers: every reference verified against real scholarly records. No LLM guessing.</p>
+  <span class="meta"><span>⭐ 36</span><span>Python</span></span>
+</a><a class="card" href="/s/MarkIvor--predictorlab.html">
+  <span class="name"><span class="owner">MarkIvor/</span>predictorlab</span>
+  <p>Self-hosted tabular ML that doesn&#x27;t lie. Leakage Guard, conformal intervals, profit-optimized thresholds, counterfactuals &amp; instant REST/MCP API.</p>
+  <span class="meta"><span>⭐ 8</span><span>Python</span></span>
+</a><a class="card" href="/s/alphaparkinc--genpark-minhash-lsh-document-deduplicator-skill.html">
+  <span class="name"><span class="owner">alphaparkinc/</span>genpark-minhash-lsh-document-deduplicator-skill</span>
+  <p>MinHash and Locality-Sensitive Hashing (LSH) near-duplicate document clustering and Jaccard similarity estimation.</p>
+  <span class="meta"><span>⭐ 7</span><span>Python</span></span>
+</a><a class="card" href="/s/alphaparkinc--genpark-bpe-tokenizer-byte-pair-encoder-skill.html">
+  <span class="name"><span class="owner">alphaparkinc/</span>genpark-bpe-tokenizer-byte-pair-encoder-skill</span>
+  <p>Byte-Pair Encoding (BPE) subword tokenizer trainer and deterministic text encoder/decoder.</p>
+  <span class="meta"><span>⭐ 7</span><span>Python</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WoYun520/grok-bot-orca-plugin — MCP Server | MCP Radar</title>
+<meta name="description" content="Dual-engine (grok-bot-sdk direct + GBA fallback) Grok Bot sidebar panel, full-width workbench, Orca dispatch, and built-in MCP server for Orca. — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/WoYun520--grok-bot-orca-plugin.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="WoYun520/grok-bot-orca-plugin — MCP Server | MCP Radar">
+<meta property="og:description" content="Dual-engine (grok-bot-sdk direct + GBA fallback) Grok Bot sidebar panel, full-width workbench, Orca dispatch, and built-in MCP server for Orca. — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "WoYun520/grok-bot-orca-plugin", "description": "Dual-engine (grok-bot-sdk direct + GBA fallback) Grok Bot sidebar panel, full-width workbench, Orca dispatch, and built-in MCP server for Orca.", "codeRepository": "https://github.com/WoYun520/grok-bot-orca-plugin", "programmingLanguage": "HTML", "url": "https://mcp.liqiwa.com/s/WoYun520--grok-bot-orca-plugin.html", "dateCreated": "2026-12-07"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">WoYun520/</span>grok-bot-orca-plugin</h1>
+<p class="sub">Dual-engine (grok-bot-sdk direct + GBA fallback) Grok Bot sidebar panel, full-width workbench, Orca dispatch, and built-in MCP server for Orca.</p>
+<div class="chips">
+  <div class="chip">⭐ <b>27</b> stars</div>
+  <div class="chip">⑂ <b>1</b> forks</div>
+  <a class="chip" href="/lang/html.html"><span class="lang-dot" style="--lang:#e34c26"></span><b>HTML</b></a>
+  <div class="chip">momentum <b>▲ 272.0</b></div>
+  <div class="chip">created <b>2026-12-07</b></div>
+  <div class="chip">on radar since <b>2026-12-08</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/grok-bot.html">grok-bot</a><a class="topic" href="/topic/mcp.html">mcp</a><span class="topic">orca-plugin</span></div>
+<a class="btn" href="https://github.com/WoYun520/grok-bot-orca-plugin" rel="noopener">View on GitHub ↗</a>
+<h2>About grok-bot-orca-plugin</h2><p class="sub">把你云端所有的 Grok Bot 直接搬进 Orca 和 Mirasim 里聊天与干活 —— 零中转、保留云端记忆与沙盒，支持侧边栏常驻、双栏大屏工作台、全端历史同步、双向联动与共享 MCP Server。</p><p class="sub">Bring all your cloud Grok Bots directly into Orca and Mirasim with zero LLM middleman: dual-engine (grok-bot-sdk direct + Grok Bot Anywhere fallback), sidebar &amp; full-width workbench, full cross-device cloud history, one-click agent dispatch, and a shared built-in MCP server.</p><p class="sub">- Orca 插件：见下方说明（支持真 SSE 实时推送、截图粘贴/文件拖拽走 GBA 兜底、Git diff 带资料） - Mirasim 原生空间应用 + 全局 MCP：详见 mirasim/README.md（支持右侧栏原生应用、双栏展开、@应用 8 个对话工具、跨端同步与一键派发 Mirasim 会话）</p><p class="sub">1. 右侧边栏 + 一键双栏大屏 - 平时常驻右侧边栏，按 Cmd+Shift+G（Windows/Linux Ctrl+Shift+G）随时呼出，底部状态栏实时显示在线状态与未读回复数。 - 点击顶栏 ⤢ 一键在 Orca 主编辑区打开双栏宽屏工作台（.grokchat），搜索与切换全部云端 Bot。 2. SDK 直连：免开桌面端、全端完整历史与实时推送 - 内置零依赖 RongleCat/grok-bot-sdk，浏览器授权登录一次即可直连云端。 - 拉取包含手机端、网页端、Orca 的完整云端记录，支持顶部 ↑ 加载更早记录 翻页。 - 实时显示云端 Bot 思考状态与主动推送消息，收到回复自动弹系统通知（可一键静音）。 3. 截图直接粘贴、文件直接拖入 - 输入框支持 Cmd+V 粘贴截图与拖拽本地文件；发附件或存草稿时自动走 Grok Bot Anywhere 通道（若未启动会在后台自动拉起并重试）。 4. 一键喂资料给云端 Bot（📎 带资料） - 点一下即可把「当前正在做的项目改动」「Orca 里其他 Bot 刚才的回复」或「项目里的文件」带入本次提问，短内容自动附带、长内容自动打包成附件，不弄脏输入框。 5. 一键把云端回复派给 Orca 执行（派发给 Orca ▾） - 每条云端回复下方直接提供一键按钮（交给指定 Orca Bot 或当前项目新开 Chat 执行），高级区可修改指令、切换工作区、选择 Agent 引擎或发给运行中的终端；也支持一键「复制」和「存为 MD」。 6. 多 Bot 并行对比（多发） &amp; 自定义快捷指令 - 一次勾选最多 6 个 Bot 群发同一问题，同屏对比回答。 - 为每个 Bot 单独保存常用指令胶囊，点一下即可套用。 7. 内置 grok-bot MCP Server（6 个工具） - 安装插件后，Orca 里所有 AI Agent / Bot 均可直接调用云端 Grok Bot： - listgrokbots — 搜索与列出全部云端 Grok Bot - askgrokbot — 向指定 Bot 提问并等待回复（支持附本地文件） - draftgrokbot — 创建草稿不立即发送 - getgrokbothistory — 读取完整云端聊天历史 - listgrokbotfiles — 查看 Bot 云端沙盒文件 - listgrokbotskills — 查看 Bot 云端已配置技能</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/WoYun520--grok-bot-orca-plugin.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/robzilla1738--grokbot-gateway.html">
+  <span class="name"><span class="owner">robzilla1738/</span>grokbot-gateway</span>
+  <p>CLI and MCP server that let outside coding agents message your Grok Bot bots and work in their box over Tailscale</p>
+  <span class="meta"><span>⭐ 10</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/SpatariuRares--agent-config-manager.html">
+  <span class="name"><span class="owner">SpatariuRares/</span>agent-config-manager</span>
+  <p>One local panel to see and manage Claude Code, Codex, Gemini CLI and Copilot CLI: plugins, skills, agents, MCP servers and hooks.</p>
+  <span class="meta"><span>⭐ 6</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/hetaoBackend--grokbot-bridge.html">
+  <span class="name"><span class="owner">hetaoBackend/</span>grokbot-bridge</span>
+  <p>Talk to your Grok Bot Bots from Claude Code, Codex or any MCP client without bringing Grok Bot to the front. Claude Code + Codex plugin, macOS.</p>
+  <span class="meta"><span>⭐ 4</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/xintu1314--screenbench.html">
+  <span class="name"><span class="owner">xintu1314/</span>screenbench</span>
+  <p>Multi-Screen UI Design Systems &amp; Local MCP Visual Workbench for Claude Code, Cursor, Codex &amp; Antigravity.</p>
+  <span class="meta"><span>⭐ 260</span><span>HTML</span></span>
+</a><a class="card" href="/s/XRayLau1--maitaiyi.html">
+  <span class="name"><span class="owner">XRayLau1/</span>maitaiyi</span>
+  <p>麦门综合门诊：12 项问诊测出你的麦门体质，出具诊断证明书与 Rp. 处方笺（麦当劳 MCP）</p>
+  <span class="meta"><span>⭐ 128</span><span>HTML</span></span>
+</a><a class="card" href="/s/OtherworldMail--Tower-Events-resp-At-Sunrise.html">
+  <span class="name"><span class="owner">OtherworldMail/</span>Tower-Events-resp-At-Sunrise</span>
+  <p>Rediscover seasonal Tower and Farm events in Destiny 2. Built on Sunrise 0.3.2.0.</p>
+  <span class="meta"><span>⭐ 94</span><span>HTML</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

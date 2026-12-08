@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>nayuengin/noma-yeah — MCP Server | MCP Radar</title>
+<meta name="description" content="Windows WAV silence normalizer, 4-format batch converter, direct metadata editor, and local MCP server — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/nayuengin--noma-yeah.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="nayuengin/noma-yeah — MCP Server | MCP Radar">
+<meta property="og:description" content="Windows WAV silence normalizer, 4-format batch converter, direct metadata editor, and local MCP server — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "nayuengin/noma-yeah", "description": "Windows WAV silence normalizer, 4-format batch converter, direct metadata editor, and local MCP server", "codeRepository": "https://github.com/nayuengin/noma-yeah", "programmingLanguage": "Rust", "url": "https://mcp.liqiwa.com/s/nayuengin--noma-yeah.html", "dateCreated": "2026-12-06"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">nayuengin/</span>noma-yeah</h1>
+<p class="sub">Windows WAV silence normalizer, 4-format batch converter, direct metadata editor, and local MCP server</p>
+<div class="chips">
+  <div class="chip">⭐ <b>5</b> stars</div>
+  <div class="chip">⑂ <b>1</b> forks</div>
+  <a class="chip" href="/lang/rust.html"><span class="lang-dot" style="--lang:#dea584"></span><b>Rust</b></a>
+  <div class="chip">momentum <b>▲ 27.0</b></div>
+  <div class="chip">created <b>2026-12-06</b></div>
+  <div class="chip">on radar since <b>2026-12-08</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/audio.html">audio</a><a class="topic" href="/topic/egui.html">egui</a><span class="topic">flac</span><a class="topic" href="/topic/mcp.html">mcp</a><span class="topic">mp3</span><span class="topic">ogg</span><a class="topic" href="/topic/rust.html">rust</a><span class="topic">wav</span><a class="topic" href="/topic/windows.html">windows</a></div>
+<a class="btn" href="https://github.com/nayuengin/noma-yeah" rel="noopener">View on GitHub ↗</a><a class="btn ghost" href="https://nayuengin.github.io/noma-yeah/" rel="noopener nofollow">Homepage ↗</a>
+<h2>About noma-yeah</h2><p class="sub">最初の変換 &amp;nbsp;&amp;middot;&amp;nbsp; 入手方法 &amp;nbsp;&amp;middot;&amp;nbsp; 主な機能 &amp;nbsp;&amp;middot;&amp;nbsp; MCP サーバー &amp;nbsp;&amp;middot;&amp;nbsp; ビルド &amp;nbsp;&amp;middot;&amp;nbsp; ドキュメント &amp;nbsp;&amp;middot;&amp;nbsp; ライセンス</p><p class="sub">NomaYeah は、WAV の前後無音を無劣化で整えて 4 形式（WAV / MP3 / OGG Vorbis / FLAC）へ書き出し、元データのメタデータ＆ジャケット編集とローカル MCP サーバー連携（nomayeah-mcp.exe）まで 1 つで行える Windows デスクトップアプリです。</p><p class="sub">- C2PA 来歴情報は既定で除去します: 変換出力・タグ直接編集のどちらでも、構造判定で C2PA ストアを取り除きます（WAV の RIFF C2PA チャンクと id3 内 GEOB/APIC、MP3 の ID3v2、OGG の METADATABLOCKPICTURE、FLAC の PICTURE・先頭 ID3v2、および貼り付けジャケットの PNG caBX・JPEG APP11 JUMBF・WebP C2PA）。 - 温存したい場合: 変換モードは 詳細設定 →「C2PA を残す」（MCP では keepc2pa: true）をオンにします。タグ直接編集では除去箇所が保存前の差分確認画面に必ず表示され、その画面のトグル（MCP では stripc2pa: false）で温存へ切り替えられます。 - 例外: ライブラリ単体 API の audio::normalizefile は C2PA を除去せず非 data チャンクをそのまま保持します。また ID3v2.2、タグ全体の unsynchronisation、拡張ヘッダー、圧縮・暗号化フレームは推測で書き換えずそのまま残します。 - 変換モードは元 WAV を変更しません（no-clobber）: 出力先は既定で元ファイルと同じフォルダーですが、変換設定パネルまたは確認画面から別の出力先フォルダーも選べます。既存ファイルは上書きせず、song (2).wav のように連番で避けます。既定の .nomayeah サフィックスはオフにできます。 - タグ直接編集は差分確認後に既存ファイルを書き換えます: WAV / MP3 / OGG / FLAC の直接編集は必ず保存前の差分確認画面を通り、FileRevision 楽観ロック、同一フォルダー一時ファイルへの書き出しと事後自己検証、原子的置換、ディスク Undo ジャーナル（タグ・ジャケット・ファイル名を復元）および任意 .bak バックアップで保護されます。</p><p class="sub">項目 要件 --- --- OS Windows 10（22H2 以降）/ Windows 11（x64） グラフィックス（GUI） OpenGL 2.0 以上に対応したドライバー（不足時は起動時にダイアログで案内します） フォント（GUI） Windows 標準フォント（Segoe UI と Yu Gothic UI、なければ Meiryo UI。フォント本体は同梱せず実行時に読み込みます）</p><p class="sub">1. NomaYeah（nomayeah.exe）を起動します。 2. 変換画面へ .wav ファイルをドラッグ＆ドロップします（または「ファイルを追加」で選択）。 3. 用途プリセットを選ぶか、冒頭・末尾の無音長（既定: 冒頭 500 ms・末尾 1000 ms）と出力形式（WAV / MP3 / OGG / FLAC）にチェックを入れます。必要に応じて各曲の再生ボタン（Ctrl+Space / P）で変換前後の無音を試聴できます（B で切替）</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/nayuengin--noma-yeah.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/Namitjain07--Swift-Download-Manager.html">
+  <span class="name"><span class="owner">Namitjain07/</span>Swift-Download-Manager</span>
+  <p>Free, open-source download manager and accelerator for Windows, Linux and macOS: up to 32 connections per file, resume, queues, scheduler, browser add-on, web interface, Docker server, and Wi-Fi + Eth</p>
+  <span class="meta"><span>⭐ 15</span><span>Rust</span></span>
+</a><a class="card" href="/s/RaptorTwentyOne--Anabolic.html">
+  <span class="name"><span class="owner">RaptorTwentyOne/</span>Anabolic</span>
+  <p>Task Manager on steroids: a Windows task manager that stays responsive under load and shows who is doing what, and why. Kernel tracing, stutters, network, history, and an MCP server for AI assistants.</p>
+  <span class="meta"><span>⭐ 13</span><span>Rust</span></span>
+</a><a class="card" href="/s/lemonadesaltbagel--sill.html">
+  <span class="name"><span class="owner">lemonadesaltbagel/</span>sill</span>
+  <p>Native Windows Bash for AI coding agents. Run Claude Code, Codex, opencode &amp; Gemini CLI without Git Bash, MSYS2 or WSL. Built in Rust, with MCP support.</p>
+  <span class="meta"><span>⭐ 67</span><span>Rust</span></span>
+</a><a class="card" href="/s/AndrianLeah--craft-mcp-hub.html">
+  <span class="name"><span class="owner">AndrianLeah/</span>craft-mcp-hub</span>
+  <p>Unofficial MCP hub for the ArtCraft app suite: one shared, windowless MCP server per app, for every AI client session.</p>
+  <span class="meta"><span>⭐ 24</span><span>Rust</span></span>
+</a><a class="card" href="/s/sikandervsn--cuba.html">
+  <span class="name"><span class="owner">sikandervsn/</span>cuba</span>
+  <p>Extremely light, superfast parametric CAD. 26 MB, opens in under a second, runs on everyday laptops. Agent first (MCP) with a full GUI. Built in Rust.</p>
+  <span class="meta"><span>⭐ 23</span><span>Rust</span></span>
+</a><a class="card" href="/s/weidu12123--agy-route.html">
+  <span class="name"><span class="owner">weidu12123/</span>agy-route</span>
+  <p>Per-account isolated egress router, Camoufox browser capsule, round-robin scheduler, and concurrent MCP server for Google Antigravity (Rust + GPUI)</p>
+  <span class="meta"><span>⭐ 17</span><span>Rust</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>
