@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>kevinke1203/a-share-mcp — MCP Server | MCP Radar</title>
+<meta name="description" content="🔥 A股 &amp; 美股跨市场盯盘 MCP Server / AI Skill — 支持连板天梯、游资龙虎榜、板块主力资金、期货金价、美股产业映射A股题材与产业链拆解 | Claude Code / Cursor / OpenClaw 炒股复盘插件 (Powered by 马上雷达) — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/kevinke1203--a-share-mcp.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="kevinke1203/a-share-mcp — MCP Server | MCP Radar">
+<meta property="og:description" content="🔥 A股 &amp; 美股跨市场盯盘 MCP Server / AI Skill — 支持连板天梯、游资龙虎榜、板块主力资金、期货金价、美股产业映射A股题材与产业链拆解 | Claude Code / Cursor / OpenClaw 炒股复盘插件 (Powered by 马上雷达) — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "kevinke1203/a-share-mcp", "description": "🔥 A股 & 美股跨市场盯盘 MCP Server / AI Skill — 支持连板天梯、游资龙虎榜、板块主力资金、期货金价、美股产业映射A股题材与产业链拆解 | Claude Code / Cursor / OpenClaw 炒股复盘插件 (Powered by 马上雷达)", "codeRepository": "https://github.com/kevinke1203/a-share-mcp", "programmingLanguage": "TypeScript", "url": "https://mcp.liqiwa.com/s/kevinke1203--a-share-mcp.html", "dateCreated": "2026-12-10"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">kevinke1203/</span>a-share-mcp</h1>
+<p class="sub">🔥 A股 &amp; 美股跨市场盯盘 MCP Server / AI Skill — 支持连板天梯、游资龙虎榜、板块主力资金、期货金价、美股产业映射A股题材与产业链拆解 | Claude Code / Cursor / OpenClaw 炒股复盘插件 (Powered by 马上雷达)</p>
+<div class="chips">
+  <div class="chip">⭐ <b>14</b> stars</div>
+  <div class="chip">⑂ <b>1</b> forks</div>
+  <a class="chip" href="/lang/typescript.html"><span class="lang-dot" style="--lang:#3178c6"></span><b>TypeScript</b></a>
+  <div class="chip">momentum <b>▲ 142.0</b></div>
+  <div class="chip">created <b>2026-12-10</b></div>
+  <div class="chip">on radar since <b>2026-12-11</b></div>
+  
+</div>
+<div class="topics"><span class="topic">a-share</span><span class="topic">akshare</span><a class="topic" href="/topic/claude-code.html">claude-code</a><a class="topic" href="/topic/codex.html">codex</a><a class="topic" href="/topic/cursor.html">cursor</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/openclaw.html">openclaw</a><a class="topic" href="/topic/quant.html">quant</a><a class="topic" href="/topic/stock-market.html">stock-market</a><span class="topic">tushare</span><span class="topic">tushare-pro</span><a class="topic" href="/topic/workbuddy.html">workbuddy</a></div>
+<a class="btn" href="https://github.com/kevinke1203/a-share-mcp" rel="noopener">View on GitHub ↗</a>
+<h2>About a-share-mcp</h2><p class="sub">📊 A-Share MCP &amp; AI Skill（A股 AI 量化看盘与全球产业映射插件 · 马上雷达开源）</p><p class="sub">让 WorkBuddy、Claude Desktop、Cursor、Cherry Studio、Windsurf、Claude Code、Codex、OpenClaw 直接连上 A 股实时量化数据与全球跨市场产业行情的开源 MCP Server &amp; Agent Skill（npm 包：a-share-radar-mcp · GitHub：kevinke1203/a-share-mcp）。</p><p class="sub">不用再让 AI 去网页搜索滞后的二手资讯——直接喂给它干净客观的个股实时行情、盘中异动筛选、量能、主力资金、涨停、龙虎榜与跨市场实时数据，一句话就能帮你做量化分析与每日复盘：</p><p class="sub">✨ v0.1.4 重磅升级：新增 A 股个股批量实时行情（getasharerealtimequotes）与 盘中实时异动选股筛选器（screenasharerealtimestocks）；全部 20 个工具声明标准 readOnlyHint: true，客户端自动免弹窗直出；采用紧凑 JSON + 极简 Markdown 表格输出，单次对话节省 35%~65% Token（CLI 模式支持 --json 对接脚本）。</p><p class="sub">- ⚡ A 股个股实时行情 &amp; 盘中异动选股：“帮我查一下 300308、002371、600519 现在多少钱、主力净流入多少？再筛一下今天成交额超 10 亿、主力净流入超 5000 万、涨幅 3%~7% 的光模块/半导体股票！” - 🌎 隔夜美股/日韩 → A 股映射：“昨晚美股夜盘和日韩哪些科技产业涨得最好？对应今天 A 股哪些题材和代表公司？” - 🌡️ 大盘情绪 &amp; 全天成交额预测：“现在市场情绪多少分？按当前成交速度，今天两市预计放量还是缩量？最近融资资金在加仓吗？” - 💰 主力资金追踪 &amp; 盘中回放：“回放一下上午 10:30 大盘跳水时是哪些板块主力在流出？半导体最近 10 天是持续吸金还是边拉边撤？” - 🚀 连板梯队 &amp; 龙头封炸板细节：“今天连板晋级率怎么样、最高几板？帮我查一下 300308 今天几点封板、盘中有没有炸板？” - 🐉 机构与知名游资龙虎榜：“今天龙虎榜上，机构席位和章盟主、陈小群等知名游资都在净买入哪些股票？有没有共同买进的？” - 🔗 题材上下游产业链拆解：“把『CPO光模块』按上游材料、中游制造、下游应用拆解一下，看看哪个细分环节今天涨了、哪个还没动？” - 🥇 期货金价 &amp; 宏观财报日历排雷：“今天沪铜、碳酸锂期货和实时金价走势如何？本周有哪些重磅宏观数据（美联储/CPI）和公司财报披露？” - 🤖 量化筛选脚本 &amp; 自动早晚报：“拉取近 5 日行业资金热力图和连涨题材数据帮我写个量化筛选脚本，并在每天收盘后自动生成复盘日报。”</p><p class="sub">不想折腾本地环境？想看实时分钟级分时曲线、完整上下游产业链图谱与每日盘前早报？ 本开源项目底层高信噪比结构化数据由 「马上雷达」 官方实时快照网关驱动，微信扫码即可直达：</p><p class="sub">📱「马上雷达」微信小程序 扫码直达「我的」页免费领取专属 API Key解锁实时分时看盘与完整上下游产业链图谱</p><p class="sub">📰「马上雷达」微信公众号 扫码关注获取每日盘前跨市场映射早报A 股核心题材异动梳理与新特性更新</p><p class="sub">AI 通过本仓库 MCP / Skill 拿到的每一项结构化数据，均与下方「马上雷达」小程序实时看板同源同步（点击截图可放大细节，点击工具名可跳转查看参数说明）：</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/kevinke1203--a-share-mcp.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/214140846--browser-hands.html">
+  <span class="name"><span class="owner">214140846/</span>browser-hands</span>
+  <p>Give your AI agent hands in your own browser: Chrome extension + local MCP server. Logged-in, parallel, low CPU.</p>
+  <span class="meta"><span>⭐ 27</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/Masikomoore--agent-memory.html">
+  <span class="name"><span class="owner">Masikomoore/</span>agent-memory</span>
+  <p>One memory for every AI agent — self-hosted long-term memory over MCP/REST for Claude Code, Codex, Cursor, Gemini CLI, VS Code, OpenClaw, and more.</p>
+  <span class="meta"><span>⭐ 3</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/DevCrabs-Inc--yandex-metrika-mcp.html">
+  <span class="name"><span class="owner">DevCrabs-Inc/</span>yandex-metrika-mcp</span>
+  <p>Read-only MCP server for Yandex Metrika (Яндекс Метрика): verifiable reports, period comparisons, time series and exports for Claude, Cursor, VS Code and Codex.</p>
+  <span class="meta"><span>⭐ 130</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/Umair--stalemap.html">
+  <span class="name"><span class="owner">Umair/</span>stalemap</span>
+  <p>Tell your coding agent which dependencies changed after its training cutoff. Diffs types and changelogs, writes a short block into AGENTS.md / CLAUDE.md.</p>
+  <span class="meta"><span>⭐ 103</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/arcmira--mcp.html">
+  <span class="name"><span class="owner">arcmira/</span>mcp</span>
+  <p>YouTube transcript search for your AI. Find who said what with timestamps, mentions, sponsors, and recommendations. Remote MCP and agent skills.</p>
+  <span class="meta"><span>⭐ 84</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/OnlyTerp--turnpack.html">
+  <span class="name"><span class="owner">OnlyTerp/</span>turnpack</span>
+  <p>Fewer back-and-forth AI turns. Local MCP context pack + test-gated multi-file ship with automatic rollback.</p>
+  <span class="meta"><span>⭐ 65</span><span>TypeScript</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

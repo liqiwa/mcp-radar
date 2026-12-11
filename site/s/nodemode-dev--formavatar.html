@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>nodemode-dev/formavatar — MCP Server | MCP Radar</title>
+<meta name="description" content="FormAvatar - instead of Live2D Cubism: the 2.5D character avatar studio from the FormAI family of apps. Rig a character from its FormVis layers, pose  — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/nodemode-dev--formavatar.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="nodemode-dev/formavatar — MCP Server | MCP Radar">
+<meta property="og:description" content="FormAvatar - instead of Live2D Cubism: the 2.5D character avatar studio from the FormAI family of apps. Rig a character from its FormVis layers, pose  — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "nodemode-dev/formavatar", "description": "FormAvatar - instead of Live2D Cubism: the 2.5D character avatar studio from the FormAI family of apps. Rig a character from its FormVis layers, pose & animate it on a timeline, give it a voice w/ lip", "codeRepository": "https://github.com/nodemode-dev/formavatar", "programmingLanguage": "TypeScript", "url": "https://mcp.liqiwa.com/s/nodemode-dev--formavatar.html", "dateCreated": "2026-12-07"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">nodemode-dev/</span>formavatar</h1>
+<p class="sub">FormAvatar - instead of Live2D Cubism: the 2.5D character avatar studio from the FormAI family of apps. Rig a character from its FormVis layers, pose &amp; animate it on a timeline, give it a voice w/ lip</p>
+<div class="chips">
+  <div class="chip">⭐ <b>3</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/typescript.html"><span class="lang-dot" style="--lang:#3178c6"></span><b>TypeScript</b></a>
+  <div class="chip">momentum <b>▲ 7.5</b></div>
+  <div class="chip">created <b>2026-12-07</b></div>
+  <div class="chip">on radar since <b>2026-12-11</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/2d-animation.html">2d-animation</a><a class="topic" href="/topic/agentic-ai.html">agentic-ai</a><a class="topic" href="/topic/ai-assisted.html">ai-assisted</a><span class="topic">auto-rigging</span><span class="topic">avatar</span><span class="topic">character-animation</span><span class="topic">character-animator-alternative</span><span class="topic">character-rigging</span><span class="topic">form-alternative-interfaces</span><span class="topic">form-app</span><span class="topic">form-apps</span><span class="topic">formai</span><span class="topic">keyframe-animation</span><span class="topic">lip-sync</span><span class="topic">live2d-alternative</span><a class="topic" href="/topic/local-first.html">local-first</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/self-hosted.html">self-hosted</a><a class="topic" href="/topic/vtuber.html">vtuber</a></div>
+<a class="btn" href="https://github.com/nodemode-dev/formavatar" rel="noopener">View on GitHub ↗</a><a class="btn ghost" href="https://formai.tools/download/?utm_source=github" rel="noopener nofollow">Homepage ↗</a>
+<h2>About formavatar</h2><p class="sub">2.5D character avatars; the living-character app of the FormAI family. Rig a character from its FormVis layers, pose it, animate it on a timeline and give it a voice, on your own machine. No account, and agents drive every step over MCP.</p><p class="sub">Download FormAvatar · Try the offline demo · Run it from source</p><p class="sub">The Animate workspace: the character on the Stage, its layers, Pose and Voice beside it, and its idle clip on the Timeline below.</p><p class="sub">Features · In the box · Form family · Agents · Under the hood · Download · Run from source</p><p class="sub">Rigged from layersA FormVis document in, a posable character out: meshes, head and body turns, blinks, gaze, swaying hair and a mouth that speaks. AnimatedA timeline of the character&#x27;s controls with an ease per key, live take recording, motions such as a wave or a nod, and arms and legs that bend. Given a voiceKokoro speaks a typed line on this computer, the mouth follows it live, and Bake turns it into keys you can edit. Agent-readyOne command catalogue drives the window&#x27;s palette, a command line and an MCP server for Claude Code, Codex, Cursor, Antigravity and Grok.</p><p class="sub">Layers and Mesh: every part of the character, and the mesh editor beside the Stage. Meshes you can shape Drag, box or lasso vertices, add them on edges, automesh by contour or grid, and see the part&#x27;s picture under the triangles. Apply refits the part&#x27;s faces and clips.</p><p class="sub">The Character workspace: looks, colours and proportions, beside the Pose controls. Looks and proportions Recolour hair, eyes, skin and clothes keeping their shading, change head and body proportions, and keep the result as a </p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/nodemode-dev--formavatar.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/nodemode-dev--formshot.html">
+  <span class="name"><span class="owner">nodemode-dev/</span>formshot</span>
+  <p>FormShot - instead of KeyShot: the 3D product renderer from the FormAI family of apps. Drag &amp; drop materials, HDRI &amp; studio lighting &amp; a live path-traced viewport on CPU &amp; GPU, w/ stills, turntables &amp;</p>
+  <span class="meta"><span>⭐ 4</span><span>Rust</span></span>
+</a><a class="card" href="/s/mirabase--mirabase.html">
+  <span class="name"><span class="owner">mirabase/</span>mirabase</span>
+  <p>Agentic Dropbox. Files in, memory out: people and AI agents share files, knowledge and memory in one place, and each agent gets precise context.</p>
+  <span class="meta"><span>⭐ 99</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/KevinChu1110--driftnet.html">
+  <span class="name"><span class="owner">KevinChu1110/</span>driftnet</span>
+  <p>A drift net for your feeds: catch the tools, repos and articles your chats share before they drift away. Sorted, summarised, searchable, local. Any model or none; MCP for agents.</p>
+  <span class="meta"><span>⭐ 25</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/Mairon31--storia_studio.html">
+  <span class="name"><span class="owner">Mairon31/</span>storia_studio</span>
+  <p>Estudio local de animación 2D y edición no lineal con vista previa en vivo, sprites y SVGs editables, exportación FFmpeg hasta 4K y servidor MCP para IA.</p>
+  <span class="meta"><span>⭐ 18</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/jackulau--coding.sh.html">
+  <span class="name"><span class="owner">jackulau/</span>coding.sh</span>
+  <p>Open-source, local-first observability and evals for AI agents: see what Claude Code, Codex, Cursor and others did and what it cost.</p>
+  <span class="meta"><span>⭐ 8</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/Kadri-cloud--email-engine.html">
+  <span class="name"><span class="owner">Kadri-cloud/</span>email-engine</span>
+  <p>Self-hosted event engine for any mailbox: IMAP, JMAP and inbound SMTP in, one replayable event log out, with safe reversible actions, scoped tokens for AI agents, and an MCP server.</p>
+  <span class="meta"><span>⭐ 6</span><span>TypeScript</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

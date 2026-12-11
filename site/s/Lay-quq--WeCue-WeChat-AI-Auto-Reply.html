@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lay-quq/WeCue-WeChat-AI-Auto-Reply — MCP Server | MCP Radar</title>
+<meta name="description" content="WeCue — 微信 AI 自动回复软件（macOS Apple Silicon &amp; Windows）。别人发微信消息时 AI 自动帮你回复，告别繁琐手动回复；支持配置专属知识库按资料精准作答、本人风格与数字分身、联系人记忆、群聊智能@、定时回执与 MCP 协议，数据全程本地加密。WeChat AI — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/Lay-quq--WeCue-WeChat-AI-Auto-Reply.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="Lay-quq/WeCue-WeChat-AI-Auto-Reply — MCP Server | MCP Radar">
+<meta property="og:description" content="WeCue — 微信 AI 自动回复软件（macOS Apple Silicon &amp; Windows）。别人发微信消息时 AI 自动帮你回复，告别繁琐手动回复；支持配置专属知识库按资料精准作答、本人风格与数字分身、联系人记忆、群聊智能@、定时回执与 MCP 协议，数据全程本地加密。WeChat AI — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Lay-quq/WeCue-WeChat-AI-Auto-Reply", "description": "WeCue — 微信 AI 自动回复软件（macOS Apple Silicon & Windows）。别人发微信消息时 AI 自动帮你回复，告别繁琐手动回复；支持配置专属知识库按资料精准作答、本人风格与数字分身、联系人记忆、群聊智能@、定时回执与 MCP 协议，数据全程本地加密。WeChat AI Auto-Reply.", "codeRepository": "https://github.com/Lay-quq/WeCue-WeChat-AI-Auto-Reply", "programmingLanguage": "Unknown", "url": "https://mcp.liqiwa.com/s/Lay-quq--WeCue-WeChat-AI-Auto-Reply.html", "dateCreated": "2026-12-11"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">Lay-quq/</span>WeCue-WeChat-AI-Auto-Reply</h1>
+<p class="sub">WeCue — 微信 AI 自动回复软件（macOS Apple Silicon &amp; Windows）。别人发微信消息时 AI 自动帮你回复，告别繁琐手动回复；支持配置专属知识库按资料精准作答、本人风格与数字分身、联系人记忆、群聊智能@、定时回执与 MCP 协议，数据全程本地加密。WeChat AI Auto-Reply.</p>
+<div class="chips">
+  <div class="chip">⭐ <b>3</b> stars</div>
+  <div class="chip">⑂ <b>1</b> forks</div>
+  
+  <div class="chip">momentum <b>▲ 32.0</b></div>
+  <div class="chip">created <b>2026-12-11</b></div>
+  <div class="chip">on radar since <b>2026-12-11</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/ai-agent.html">ai-agent</a><a class="topic" href="/topic/ai-assistant.html">ai-assistant</a><span class="topic">ai-auto-reply</span><a class="topic" href="/topic/apple-silicon.html">apple-silicon</a><a class="topic" href="/topic/claude.html">claude</a><a class="topic" href="/topic/deepseek.html">deepseek</a><a class="topic" href="/topic/gemini.html">gemini</a><a class="topic" href="/topic/local-first.html">local-first</a><a class="topic" href="/topic/macos.html">macos</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/openai.html">openai</a><a class="topic" href="/topic/wechat.html">wechat</a><span class="topic">wechat-agent</span><span class="topic">wechat-ai</span><span class="topic">wechat-assistant</span><span class="topic">wechat-auto-reply</span><span class="topic">wechat-bot</span><span class="topic">wecue</span><a class="topic" href="/topic/windows.html">windows</a></div>
+<a class="btn" href="https://github.com/Lay-quq/WeCue-WeChat-AI-Auto-Reply" rel="noopener">View on GitHub ↗</a><a class="btn ghost" href="https://wecue.top" rel="noopener nofollow">Homepage ↗</a>
+<h2>About WeCue-WeChat-AI-Auto-Reply</h2><p class="sub">让每一次沟通，都更像你。 面向 macOS（Apple Silicon）与 Windows 的本地优先微信 AI 自动回复与桌面智能沟通搭档</p><p class="sub">WeCue 是一款帮你自动回复微信消息的 AI 桌面软件（支持 macOS Apple Silicon 与 Windows）。</p><p class="sub">- 别人给你发微信消息，AI 自动帮你回：无论是私聊还是群聊，开启后收到消息就能由 AI 结合上下文自动回复，再也不用反复盯着微信、一条条繁琐地手动处理简单或重复的消息。 - 支持配置你自己的专属知识库：把你的产品资料、报价单、常见问题、服务规则或个人手记放进知识库，对方提问时 AI 会先查阅你的知识库再精准回答，有据可依、不胡乱编造。 - 回复更像你本人，随时一键接管：可学习你平时的说话风格并记住每个联系人的习惯，像真人一样自然分段回应；你想亲自回复时随时一键暂停。所有聊天记录、知识库和模型 API Key 全程加密留在你自己的电脑里。</p><p class="sub">入口 地址 说明 --- --- --- 官方主站 https://wecue.top 产品介绍、功能展示与最新公告 下载站 https://wecue.top/download/ 下载 Mac / Windows 版 WeCue 与配套「官方原版微信」 Telegram 官方交流群 https://t.me/wecueapp @wecueapp（WeCue官方 1 群 · 交流、反馈、积分换体验卡） Telegram 官方通知频道 https://t.me/WeChatAutoOfficial @WeChatAutoOfficial（版本更新日志与官方公告）</p><p class="sub">每天微信上充斥着大量重复咨询、简单寒暄、群里 @ 你和来不及秒回的消息。WeCue 专门用来把你从琐碎的手动回复里解放出来：</p><p class="sub">- 告别繁琐手动回复，24 小时在线接住消息：开会、专注工作、休息或同时接待多位客户时，把指定私聊或群聊交给 WeCue，收到消息立即自动理解并回复，不再漏回或来不及回。 - 配置专属知识库，按你的资料准确回答：导入报价单、产品说明、交付条款、FAQ 或工作手记后，AI 每次回复前都会先查证知识库，准确解答客户和好友的问题，不乱报价、不乱承诺。 - 自然像你本人，告别生硬“机器人味”：支持提炼你自己的表达风格（或用「我的数字分身」复刻全量历史语感），自动合并对方连发消息、像真人一样多气泡分段回复并搭配合适表情，而不是每次甩一大段客服模板。 - 记得每个人的习惯与前因后果：自动沉淀联系人长期记忆、偏好与过往约定，支持可视化关系画布与关联会话只读参考，下次聊天不用翻半天历史记录。 - 看懂图片、听懂语音、读懂群聊：对方发来截图、语音、视频或表情包同样能理解再回复；群聊支持「仅 @ 我时 / 全部群消息 / 指定群成员」三档触发，精准答疑绝不刷屏。 - 稳定送达且数据完全留在本机：直接复用你电脑上已登录的「官方原版微信」，走原生发送队列并核验回执（不靠脆弱的模拟鼠标点击）；聊天记录、知识库与 API Key 全程本地加密存储，锁屏、切号或重启自动复位权限，安全边界清晰可控。</p><p class="sub">想深入了解每一项参数的细节、工作流和适用场景？请查阅完整文档：WeCue 全功能深度指南。</p><p class="sub">- 按聊天显式托管、随时一键暂停：围绕单个联系人或群聊独立开关自动回复，不开启绝不擅自发出一字；活跃托管会话自动置顶，状态实时可见（值守中 / 思考中 / 发送中 / 核对回执 / 待确认）。 - 四套开箱即用场景预设 + 自由定制： - 日常自然接话：顺着聊天气氛自然接话，涉及承诺、日程或金钱安排自动缓冲交由本人确认。 - 开会 / 忙碌代回：礼貌告知暂离并接住对方重点，紧急事项及时安抚并记录。 - 商务询价与协作：核实规格、数量、报价与交期，严守内部底线绝不越权答应。 - 温和防冷场值守：</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/Lay-quq--WeCue-WeChat-AI-Auto-Reply.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/cosmosomo--WebAI2PC.html">
+  <span class="name"><span class="owner">cosmosomo/</span>WebAI2PC</span>
+  <p>Open-source self-hosted remote MCP server connecting Gemini Web, Tasks &amp; ChatGPT to your local Windows, macOS &amp; Linux PC for local files, shell, Python &amp; Office automation over Streamable HTTP OAuth 2</p>
+  <span class="meta"><span>⭐ 49</span><span>Python</span></span>
+</a><a class="card" href="/s/SysikNagibator--AiPC.html">
+  <span class="name"><span class="owner">SysikNagibator/</span>AiPC</span>
+  <p>Give the agent &quot;this&quot; and he gets a real PC.</p>
+  <span class="meta"><span>⭐ 29</span><span>Python</span></span>
+</a><a class="card" href="/s/nettanvirdev--inertia.html">
+  <span class="name"><span class="owner">nettanvirdev/</span>inertia</span>
+  <p>inertia-ai: a desktop workspace for AI agents. Chat, built-in tools, MCP and OpenAPI integrations, Docker/Daytona sandboxes with a live desktop, routines and memory. Bring your own model and keys.</p>
+  <span class="meta"><span>⭐ 7</span><span>Rust</span></span>
+</a><a class="card" href="/s/chuccp--NestSpace.html">
+  <span class="name"><span class="owner">chuccp/</span>NestSpace</span>
+  <p>Android app-level virtual space with multi-instance isolation, AI assistant, MCP control and optional root host control. 在 Android 上运行虚拟应用空间，支持多开、数据隔离、AI 助手与 MCP，可选 Root 宿主控制。</p>
+  <span class="meta"><span>⭐ 4</span><span>Kotlin</span></span>
+</a><a class="card" href="/s/bookwjitchieni1986--blender-ai-mcp-addon.html">
+  <span class="name"><span class="owner">bookwjitchieni1986/</span>blender-ai-mcp-addon</span>
+  <p>AI assistant and MCP server for Blender: visual chat, scene tools, multi-agent workflows. Works with ChatGPT/GPT, Claude, Gemini, Ollama, OpenCode. Blender AI addon, copilot for 3D, bpy Python scripti</p>
+  <span class="meta"><span>⭐ 2760</span><span></span></span>
+</a><a class="card" href="/s/hitkeeen--blender-ai-mcp-addon.html">
+  <span class="name"><span class="owner">hitkeeen/</span>blender-ai-mcp-addon</span>
+  <p>AI assistant and MCP server for Blender: visual chat, scene tools, multi-agent workflows. Works with ChatGPT/GPT, Claude, Gemini, Ollama, OpenCode. Blender AI addon, copilot for 3D, bpy Python scripti</p>
+  <span class="meta"><span>⭐ 2369</span><span></span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

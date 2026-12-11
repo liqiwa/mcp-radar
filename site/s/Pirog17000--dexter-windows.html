@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pirog17000/dexter-windows — MCP Server | MCP Radar</title>
+<meta name="description" content="Run the Dexter-1 0.8B computer-use model on Windows: one-command install, MCP server for Claude Code, fast model load, a Triton-free attention kernel  — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/Pirog17000--dexter-windows.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="Pirog17000/dexter-windows — MCP Server | MCP Radar">
+<meta property="og:description" content="Run the Dexter-1 0.8B computer-use model on Windows: one-command install, MCP server for Claude Code, fast model load, a Triton-free attention kernel  — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Pirog17000/dexter-windows", "description": "Run the Dexter-1 0.8B computer-use model on Windows: one-command install, MCP server for Claude Code, fast model load, a Triton-free attention kernel and a 4 KB assembly launcher", "codeRepository": "https://github.com/Pirog17000/dexter-windows", "programmingLanguage": "Python", "url": "https://mcp.liqiwa.com/s/Pirog17000--dexter-windows.html", "dateCreated": "2026-12-10"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">Pirog17000/</span>dexter-windows</h1>
+<p class="sub">Run the Dexter-1 0.8B computer-use model on Windows: one-command install, MCP server for Claude Code, fast model load, a Triton-free attention kernel and a 4 KB assembly launcher</p>
+<div class="chips">
+  <div class="chip">⭐ <b>24</b> stars</div>
+  <div class="chip">⑂ <b>1</b> forks</div>
+  <a class="chip" href="/lang/python.html"><span class="lang-dot" style="--lang:#3572A5"></span><b>Python</b></a>
+  <div class="chip">momentum <b>▲ 242.0</b></div>
+  <div class="chip">created <b>2026-12-10</b></div>
+  <div class="chip">on radar since <b>2026-12-11</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/claude-code.html">claude-code</a><a class="topic" href="/topic/computer-use.html">computer-use</a><span class="topic">masm</span><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/pytorch.html">pytorch</a><span class="topic">vla</span><a class="topic" href="/topic/windows.html">windows</a></div>
+<a class="btn" href="https://github.com/Pirog17000/dexter-windows" rel="noopener">View on GitHub ↗</a>
+<h2>About dexter-windows</h2><p class="sub">Run Dexter-1 0.8B on Windows, locally, on your own GPU, and hand it to Claude Code (or any MCP client) as a tool.</p><p class="sub">Dexter-1 is not a chat model. It is a small vision-language-action model for computer use: it looks at the screen and moves the mouse, clicks, drags, scrolls and types. Its publisher, Steelman Labs, ships the server for Linux and macOS and the client and MCP for macOS only. This repository adds what Windows needs.</p><p class="sub">Unofficial. Not affiliated with Steelman Labs. Early: so far it has been run on one PC (Windows 10, RTX 3090).</p><p class="sub">- A Windows client and MCP server. Screen capture, mouse, keyboard, the window list and detection of your own hand on the mouse, all through WinAPI. Key combinations and typed text work whatever keyboard layout is active. Upstream&#x27;s sources are fetched at a pinned commit and are not modified. - A faster start. Upstream&#x27;s loader spends over a minute drawing random weights that the checkpoint then overwrites. Skipping that takes the model load from 77 s to 3.4 s, with every tensor bit-identical. - A replacement for the Triton kernels. Qwen 3.5&#x27;s linear attention is fast on Linux because of the Triton kernels of flash-linear-attention. Triton does not exist for Windows, and the fallback inside transformers walks every chunk row by row in Python. fastattention.py computes the same gated delta rule in plain PyTorch, with one batched triangular solve in place of that loop. A model step goes from 474 ms to 147 ms; the model&#x27;s outputs differ from the fallback by about 1e-4. - A launcher in bare assembly. dexter.exe is 4096 bytes of MASM x64. It imp</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/Pirog17000--dexter-windows.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/kanaworksai-hue--audio-studio-mcp.html">
+  <span class="name"><span class="owner">kanaworksai-hue/</span>audio-studio-mcp</span>
+  <p>Local AI BGM and sound effects for Claude Code and any MCP client. Stable Audio 3 on Apple Silicon (MLX) and Windows NVIDIA GPUs (PyTorch). No cloud, no API key.</p>
+  <span class="meta"><span>⭐ 465</span><span>Python</span></span>
+</a><a class="card" href="/s/Shpik-code--ai-screen.html">
+  <span class="name"><span class="owner">Shpik-code/</span>ai-screen</span>
+  <p>Let AI agents work in any open window on Windows and Linux: read it as text, click and type by labels, with one-time per-window consent. Claude Code skill, MCP server, CLI.</p>
+  <span class="meta"><span>⭐ 7</span><span>Python</span></span>
+</a><a class="card" href="/s/eddyhhlure1Eddy--win-cu.html">
+  <span class="name"><span class="owner">eddyhhlure1Eddy/</span>win-cu</span>
+  <p>WinCU / Windows Computer Use / Computer Action / Windows MCP: an MCP server that lets AI models operate a Windows PC with screenshots, mouse, keyboard, clipboard, window control and UI Automation. Wor</p>
+  <span class="meta"><span>⭐ 3</span><span>Python</span></span>
+</a><a class="card" href="/s/huuufu--deskuse.html">
+  <span class="name"><span class="owner">huuufu/</span>deskuse</span>
+  <p>Let Gemini, Claude, ChatGPT or any MCP client operate your Windows PC — web, phone or local. Native Rust .exe, zero Python/Node.</p>
+  <span class="meta"><span>⭐ 39</span><span>Rust</span></span>
+</a><a class="card" href="/s/AmirS2411--agentcut.html">
+  <span class="name"><span class="owner">AmirS2411/</span>agentcut</span>
+  <p>Screen recorder built for AI agents, for macOS and Windows. MCP server for Claude Code and any MCP client: auto-zoom, click effects, step captions. Get a demo video and a step-by-step guide from one t</p>
+  <span class="meta"><span>⭐ 9</span><span>Swift</span></span>
+</a><a class="card" href="/s/pironjulien--NexusWindows.html">
+  <span class="name"><span class="owner">pironjulien/</span>NexusWindows</span>
+  <p>NexusWindows: Windows computer use in the background for Claude, Codex and Antigravity. One common C# engine, three profiles, every action read back.</p>
+  <span class="meta"><span>⭐ 4</span><span>C#</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

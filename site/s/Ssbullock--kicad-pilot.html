@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ssbullock/kicad-pilot — MCP Server | MCP Radar</title>
+<meta name="description" content="99-tool KiCad 9/10 MCP engineering harness + native docked AI Chat plugin for PCB &amp; Schematic editors — Plan Mode floorplanning, Rust A* &amp; diff-pair r — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/Ssbullock--kicad-pilot.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="Ssbullock/kicad-pilot — MCP Server | MCP Radar">
+<meta property="og:description" content="99-tool KiCad 9/10 MCP engineering harness + native docked AI Chat plugin for PCB &amp; Schematic editors — Plan Mode floorplanning, Rust A* &amp; diff-pair r — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Ssbullock/kicad-pilot", "description": "99-tool KiCad 9/10 MCP engineering harness + native docked AI Chat plugin for PCB & Schematic editors — Plan Mode floorplanning, Rust A* & diff-pair routing, datasheet-first MCU pin swapping, and Curs", "codeRepository": "https://github.com/Ssbullock/kicad-pilot", "programmingLanguage": "Python", "url": "https://mcp.liqiwa.com/s/Ssbullock--kicad-pilot.html", "dateCreated": "2026-12-08"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">Ssbullock/</span>kicad-pilot</h1>
+<p class="sub">99-tool KiCad 9/10 MCP engineering harness + native docked AI Chat plugin for PCB &amp; Schematic editors — Plan Mode floorplanning, Rust A* &amp; diff-pair routing, datasheet-first MCU pin swapping, and Curs</p>
+<div class="chips">
+  <div class="chip">⭐ <b>53</b> stars</div>
+  <div class="chip">⑂ <b>8</b> forks</div>
+  <a class="chip" href="/lang/python.html"><span class="lang-dot" style="--lang:#3572A5"></span><b>Python</b></a>
+  <div class="chip">momentum <b>▲ 192.7</b></div>
+  <div class="chip">created <b>2026-12-08</b></div>
+  <div class="chip">on radar since <b>2026-12-11</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/ai-agent.html">ai-agent</a><span class="topic">autorouter</span><a class="topic" href="/topic/claude-code.html">claude-code</a><a class="topic" href="/topic/cursor.html">cursor</a><a class="topic" href="/topic/eda.html">eda</a><a class="topic" href="/topic/hardware-engineering.html">hardware-engineering</a><a class="topic" href="/topic/kicad.html">kicad</a><span class="topic">kicad-ipc</span><span class="topic">kicad-plugin</span><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/pcb-design.html">pcb-design</a><span class="topic">pcb-layout</span></div>
+<a class="btn" href="https://github.com/Ssbullock/kicad-pilot" rel="noopener">View on GitHub ↗</a>
+<h2>About kicad-pilot</h2><p class="sub">A 99-tool KiCad 9/10 MCP Engineering Harness + Native Docked AI Chat Plugin for PCB &amp; Schematic Editors.</p><p class="sub">Plug KiCad directly into Claude Code, Cursor, OpenAI Codex, Antigravity, or any MCP-compatible AI workflow — or use the built-in native docked AI Chat panel right inside KiCad&#x27;s PCB Editor and Schematic Editor with Cursor-style Accept / Reject review diffs.</p><p class="sub">Docked AI Chat in KiCad PCB Editor (Live Diff &amp; Review Changes) Move component clusters, preserve trace widths &amp; differential pairs, and accept or revert individual copper/placement edits live in RAM:</p><p class="sub">Docked AI Chat in KiCad Schematic Editor (Cross-Probed Pin Swaps &amp; Diffs) The same shared conversation auto-docks inside Schematic Editor with live selection sync, cross-probing highlights, and per-change Accept/Reject:</p><p class="sub">Color-Coded Pin-Swap Crossing Diff &amp; Staged Schematic SVG Preview (Dark &amp; Light Themes) Inspect before/after pin assignments with an interactive color-coded signal crossing map (left) and a tightly cropped vector schematic SVG preview with highlighted diff boxes before committing edits to .kicadsch (right):</p><p class="sub">Multi-Channel Copper Replication (replicatechannel) Select a routed channel and replicate its exact placement, trace widths, layers, and vias across identical channels with live DRC delta reporting:</p><p class="sub">Interactive Plan Mode &amp; Whole-Board Floorplanning (saveboardplan + renderfloorplanplan) Before moving a single footprint or laying copper, Plan Mode analyzes schematic connectivity and board geometry to produce a feasibility-checked floorplan with color-coded functional zones, RF/isolation keepout moa</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/Ssbullock--kicad-pilot.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/claynicholson--copper-kicad-mcp.html">
+  <span class="name"><span class="owner">claynicholson/</span>copper-kicad-mcp</span>
+  <p>MCP server that lets any AI app design real, orderable KiCad boards: schematic, LCSC parts, PCB routing, ERC/DRC, JLCPCB fab files.</p>
+  <span class="meta"><span>⭐ 110</span><span>Python</span></span>
+</a><a class="card" href="/s/HappyZK--boomflow-cadence-mcp.html">
+  <span class="name"><span class="owner">HappyZK/</span>boomflow-cadence-mcp</span>
+  <p>Universal zero-dependency MCP Server for Cadence OrCAD Capture CIS (Tcl/DBO) &amp; Allegro PCB Editor (SKILL) — let AI agents inspect, automate, and edit live schematics &amp; PCBs.</p>
+  <span class="meta"><span>⭐ 4</span><span>Go</span></span>
+</a><a class="card" href="/s/maojueshi008-cyber--maojueshi-relationship-mcp.html">
+  <span class="name"><span class="owner">maojueshi008-cyber/</span>maojueshi-relationship-mcp</span>
+  <p>怎么回女生消息、看透关系、人际关系分析与识人侧写 MCP Server &amp; Claude Code Skill｜AI 恋爱军师与情感咨询（AI Dating, Texting Advice &amp; Relationship Psychology MCP for Claude / Cursor / Codex）</p>
+  <span class="meta"><span>⭐ 9</span><span>Python</span></span>
+</a><a class="card" href="/s/CacheCarti--dmoera-mcp.html">
+  <span class="name"><span class="owner">CacheCarti/</span>dmoera-mcp</span>
+  <p>dMoERA Creator Studio MCP Server: build, backtest, and deploy crypto trading strategies via AI agents</p>
+  <span class="meta"><span>⭐ 8</span><span>Python</span></span>
+</a><a class="card" href="/s/dzenlotus--worklife-agent.html">
+  <span class="name"><span class="owner">dzenlotus/</span>worklife-agent</span>
+  <p>MCP server for AI job search, resume matching, application tracking, and shared employer knowledge.</p>
+  <span class="meta"><span>⭐ 3</span><span>Python</span></span>
+</a><a class="card" href="/s/daugf2527--maiyulao-cad.html">
+  <span class="name"><span class="owner">daugf2527/</span>maiyulao-cad</span>
+  <p>CAD DWG/DXF Viewer, BOM Takeoff &amp; Audit (Maiyulao CAD / 卖鱼佬看图王) — Zero-AutoCAD/ODA ~21MB Pure-Rust MCP Server &amp; CLI for Claude Code/Cursor/Codex/Gemini. Exact area, catch faked dims, vector PDF, diff,</p>
+  <span class="meta"><span>⭐ 47</span><span>Rust</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>
