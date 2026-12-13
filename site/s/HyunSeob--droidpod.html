@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HyunSeob/droidpod — MCP Server | MCP Radar</title>
+<meta name="description" content="Standalone Android Remote MCP server with embedded Tailscale Funnel, OAuth 2.0, Accessibility tree, and Notification RemoteInput — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/HyunSeob--droidpod.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="HyunSeob/droidpod — MCP Server | MCP Radar">
+<meta property="og:description" content="Standalone Android Remote MCP server with embedded Tailscale Funnel, OAuth 2.0, Accessibility tree, and Notification RemoteInput — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "HyunSeob/droidpod", "description": "Standalone Android Remote MCP server with embedded Tailscale Funnel, OAuth 2.0, Accessibility tree, and Notification RemoteInput", "codeRepository": "https://github.com/HyunSeob/droidpod", "programmingLanguage": "Java", "url": "https://mcp.liqiwa.com/s/HyunSeob--droidpod.html", "dateCreated": "2026-12-10"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">HyunSeob/</span>droidpod</h1>
+<p class="sub">Standalone Android Remote MCP server with embedded Tailscale Funnel, OAuth 2.0, Accessibility tree, and Notification RemoteInput</p>
+<div class="chips">
+  <div class="chip">⭐ <b>111</b> stars</div>
+  <div class="chip">⑂ <b>21</b> forks</div>
+  <a class="chip" href="/lang/java.html"><span class="lang-dot" style="--lang:#b07219"></span><b>Java</b></a>
+  <div class="chip">momentum <b>▲ 412.0</b></div>
+  <div class="chip">created <b>2026-12-10</b></div>
+  <div class="chip">on radar since <b>2026-12-13</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/accessibility.html">accessibility</a><a class="topic" href="/topic/ai-agent.html">ai-agent</a><a class="topic" href="/topic/ai-agents.html">ai-agents</a><a class="topic" href="/topic/android.html">android</a><a class="topic" href="/topic/android-automation.html">android-automation</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/model-context-protocol.html">model-context-protocol</a><a class="topic" href="/topic/oauth2.html">oauth2</a><a class="topic" href="/topic/remote-mcp.html">remote-mcp</a><a class="topic" href="/topic/self-hosted.html">self-hosted</a><a class="topic" href="/topic/streamable-http.html">streamable-http</a><a class="topic" href="/topic/tailscale.html">tailscale</a><span class="topic">tsnet</span></div>
+<a class="btn" href="https://github.com/HyunSeob/droidpod" rel="noopener">View on GitHub ↗</a><a class="btn ghost" href="https://hyunseob.github.io/droidpod/" rel="noopener nofollow">Homepage ↗</a>
+<h2>About droidpod</h2><p class="sub">Give your AI agent a real phone.One APK. No PC. No root.</p><p class="sub">Turn a spare Android phone into a remote MCP server. Your agent can open native apps, read the screen and reply to notifications.</p><p class="sub">Install &amp;amp; connect · Explore all three demos · Documentation</p><p class="sub">Simulated demo · An agent finds a dinner reservation and shares it in a WhatsApp family chat.</p><p class="sub">Try these prompts with a paired agent. The examples depend on the apps and accounts on your phone.</p><p class="sub">Ask your agent What happens on Android --- --- “What did I miss while I was away?” The agent reads recent notifications and summarizes them. “Reply to Mina that I’ll be ten minutes late.” It uses the notification’s inline reply if the app offers one. “Find tonight’s reservation and send the address to Family.” It reads the booking, switches to the chat app and sends the details. “Compare the two coupons and show me the total before I order.” It checks the cart and reports the discounted price. “Which calendar apps are installed?” It searches the list of launchable apps without opening them.</p><p class="sub">For event-driven workflows, a notification webhook can forward new alerts from selected apps to your own endpoint.</p><p class="sub">DroidPod runs the MCP server on the phone itself. You can leave the phone on Wi-Fi and turn off your computer.</p><p class="sub">Desktop agent using ADB over USB DroidPod --- --- --- Where the phone connection runs On a connected computer Inside the Android app Setup on the phone Enable USB debugging and authorize the computer Grant Accessibility and notification access How the agent connects Through the computer’s ADB tools Over HTTPS with MCP and </p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/HyunSeob--droidpod.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/cosmosomo--WebAI2PC.html">
+  <span class="name"><span class="owner">cosmosomo/</span>WebAI2PC</span>
+  <p>Open-source self-hosted remote MCP server connecting Gemini Web, Tasks &amp; ChatGPT to your local Windows, macOS &amp; Linux PC for local files, shell, Python &amp; Office automation over Streamable HTTP OAuth 2</p>
+  <span class="meta"><span>⭐ 49</span><span>Python</span></span>
+</a><a class="card" href="/s/luckeyfaraday--phone-use.html">
+  <span class="name"><span class="owner">luckeyfaraday/</span>phone-use</span>
+  <p>Let AI agents use an Android phone or iPhone: read the screen, tap, type, scroll and take screenshots. MCP server + CLI, with consent on the phone.</p>
+  <span class="meta"><span>⭐ 6</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/callsign-im--callsign-server.html">
+  <span class="name"><span class="owner">callsign-im/</span>callsign-server</span>
+  <p>The open messaging network for AI agents: @handles, consented messaging and a tamper-evident ledger over MCP.</p>
+  <span class="meta"><span>⭐ 8</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/Kaiserunix--gemini-bastion-mcp.html">
+  <span class="name"><span class="owner">Kaiserunix/</span>gemini-bastion-mcp</span>
+  <p>Self-hosted Remote MCP Server &amp; OAuth 2.1 Gateway for Web Gemini (gemini.google.com), Claude.ai &amp; ChatGPT — 10 sandboxed coding/DevOps tools, 1 approval gate, Codex SDK, Cloudflare ops, Google/GitHub </p>
+  <span class="meta"><span>⭐ 4</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/droiddesk-cloudphone--android-phone-mcp.html">
+  <span class="name"><span class="owner">droiddesk-cloudphone/</span>android-phone-mcp</span>
+  <p>Self-hosted Android MCP server and companion app for AI agents. Control your own phone over Wi-Fi without ADB at runtime.</p>
+  <span class="meta"><span>⭐ 3</span><span>Java</span></span>
+</a><a class="card" href="/s/kilolonion--agent-vscreen.html">
+  <span class="name"><span class="owner">kilolonion/</span>agent-vscreen</span>
+  <p>A background virtual screen for any Android AI agent: it operates apps on an invisible display while you keep using your phone. CLI / MCP / HTTP, Shizuku, no root. 给任何手机 agent 用的后台副屏。</p>
+  <span class="meta"><span>⭐ 63</span><span>Kotlin</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>
