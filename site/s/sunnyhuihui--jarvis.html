@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>sunnyhuihui/jarvis — MCP Server | MCP Radar</title>
+<meta name="description" content="Local-first Markdown memory for you and your AI agents. Explore a knowledge graph, trace answers to notes, and share context across Codex, Claude and  — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/sunnyhuihui--jarvis.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="sunnyhuihui/jarvis — MCP Server | MCP Radar">
+<meta property="og:description" content="Local-first Markdown memory for you and your AI agents. Explore a knowledge graph, trace answers to notes, and share context across Codex, Claude and  — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "sunnyhuihui/jarvis", "description": "Local-first Markdown memory for you and your AI agents. Explore a knowledge graph, trace answers to notes, and share context across Codex, Claude and WorkBuddy over MCP. 本地知识库与跨助手长期记忆。", "codeRepository": "https://github.com/sunnyhuihui/jarvis", "programmingLanguage": "Python", "url": "https://mcp.liqiwa.com/s/sunnyhuihui--jarvis.html", "dateCreated": "2026-12-13"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">sunnyhuihui/</span>jarvis</h1>
+<p class="sub">Local-first Markdown memory for you and your AI agents. Explore a knowledge graph, trace answers to notes, and share context across Codex, Claude and WorkBuddy over MCP. 本地知识库与跨助手长期记忆。</p>
+<div class="chips">
+  <div class="chip">⭐ <b>53</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/python.html"><span class="lang-dot" style="--lang:#3572A5"></span><b>Python</b></a>
+  <div class="chip">momentum <b>▲ 530.0</b></div>
+  <div class="chip">created <b>2026-12-13</b></div>
+  <div class="chip">on radar since <b>2026-12-14</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/agent-memory.html">agent-memory</a><a class="topic" href="/topic/ai-agents.html">ai-agents</a><a class="topic" href="/topic/claude-code.html">claude-code</a><a class="topic" href="/topic/codex.html">codex</a><a class="topic" href="/topic/knowledge-graph.html">knowledge-graph</a><a class="topic" href="/topic/local-first.html">local-first</a><a class="topic" href="/topic/markdown.html">markdown</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/personal-knowledge-management.html">personal-knowledge-management</a><a class="topic" href="/topic/python.html">python</a><a class="topic" href="/topic/react.html">react</a><a class="topic" href="/topic/workbuddy.html">workbuddy</a></div>
+<a class="btn" href="https://github.com/sunnyhuihui/jarvis" rel="noopener">View on GitHub ↗</a>
+<h2>About jarvis</h2><p class="sub">快速开始 · 接入 Agent · 试用演示库 · 使用手册 · English</p><p class="sub">看《钢铁侠》时，我特羡慕托尼。随口叫一声「贾维斯」，就能接着昨天的事往下干。轮到我用 AI，最怕昨天刚把事情讲明白，今天换个对话，又得从「事情是这样的……」开始。</p><p class="sub">我试过 Obsidian，喜欢它的双链和图谱，但自己一直用不惯。刚解决一个问题，我只想顺口说一句「帮我记下来」，然后赶紧下班。</p><p class="sub">于是我给自己写了个本地个人知识库，取名 Jarvis（贾维斯）。你可以把它理解成我心里那个顺手的 Obsidian + LLM。电影里最让我眼馋的那份默契，算是实现了一点。</p><p class="sub">今天在 Codex 里说「帮我记住」，明天换到 WorkBuddy，也能问「上次怎么搞定的？」</p><p class="sub">拿 Jarvis 自己的一个 Bug 举例。演示端口被占用时，浏览器竟然打开了另一个知识库。修好后，我可以直接跟 Codex 说这句话。</p><p class="sub">把这次出错的原因、最后管用的修法和验证步骤，整理成一条 Jarvis 笔记，先给我确认。</p><p class="sub">我在 Jarvis 里核对后保存。哪怕过了两周，换到 WorkBuddy 碰到类似的问题，也可以这样问。</p><p class="sub">帮我从 Jarvis 翻一下，上次这个项目端口被占用，为什么会打开别的知识库？后来是怎么修的？把原文也找出来。</p><p class="sub">这就是我说的「懂我」。我只要记得当时遇到了什么，文件名、存在哪儿、那天跟哪个 AI 聊的，都可以忘掉。</p><p class="sub">两个助手要接上同一个库。默认只读，想让助手交草稿就选「可提交建议」。你也可以直接在 Jarvis 网页里记、搜、问，完全不用装 AI 助手。</p><p class="sub">你在忙什么 随手留下什么 下次可以怎么问 --- --- --- 日常生活 旅行攻略、家长会通知、做饭时改过的配方 「上次那份六寸蛋糕，糖减到了多少克？」 会计、财务 脱敏的月结清单、报销流程、常见退单原因 「上个月关账前，有哪几张表要再核对？」 金融研究 公开研报摘录、访谈要点、自己写的研究笔记 「上次做这份分析，用了哪几个假设？出处呢？」 自由职业、独立创作 报价说明、需求变更、每轮修改意见 「客户最后拍板的是哪一版？还差什么没交？」 写代码 排错记录、SQL、上线和回滚步骤 「上次踩过这个坑，最后是哪一步解决的？」</p><p class="sub">1. 随手收。 在网页里拖入 PDF、Word、Excel、PPT、Markdown 或代码文件，也能用命令行导入。Jarvis 会留好原件，从支持的文档里提取文字和摘要。支持的格式 2. 文件改了，自动收新版本。 开启自动收件后，服务运行期间，把文件放进指定文件夹就行。同样的内容会去重，改过的文件另存一版，旧资料依然能翻出来。 3. 把长文变短。 打开「资料库」，点提炼笔记。一份几千字的会议纪要，可以先挑出决定、适用条件和待确认事项。你对照原文看一眼，保存后就能用来问答。 4. 问一句，拿回原文。 默认在本机查找相关段落，点引用就能看出处。想让 AI 帮你把几篇笔记提取成清单，可以选择问答模型，也可以直接让接入的 Agent 来做。 5. 让助手定期整理。 在 Codex 或 WorkBuddy 里设好每日整理，助手就能把最近 24 小时的笔记变化整理成一份小结，等你核对。</p><p class="sub">想立刻试试？ 演示库里有两条互相打架的评审时间。问「原型评审什么时候？」亲手核对一次，再问一遍，就知道 Jarvis 是怎么记住新决定的。</p><p class="sub">Jarvis 支持 macOS 和 Linux，界面为简体中文。搜索、图谱和原文问答可以离线用，无需注册、API Key 或下载模型。</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/sunnyhuihui--jarvis.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/2672243194--agentbrain.html">
+  <span class="name"><span class="owner">2672243194/</span>agentbrain</span>
+  <p>Local-first long-term memory for AI agents - plain Markdown vault + thin MCP server. CJK-aware BM25, token-efficient by design.</p>
+  <span class="meta"><span>⭐ 5</span><span>Python</span></span>
+</a><a class="card" href="/s/Afloat16--AI-Memory-Book.html">
+  <span class="name"><span class="owner">Afloat16/</span>AI-Memory-Book</span>
+  <p>Local AI conversation memory: projects as books, tasks as chapters, and cited evidence pages. Python + SQLite, adaptive pagination, MCP, and reproducible benchmarks.</p>
+  <span class="meta"><span>⭐ 3</span><span>Python</span></span>
+</a><a class="card" href="/s/anshulyadav1976--synapse.html">
+  <span class="name"><span class="owner">anshulyadav1976/</span>synapse</span>
+  <p>Private local memory for any AI agent: Markdown database, SQLite search, MCP, zero runtime dependencies.</p>
+  <span class="meta"><span>⭐ 3</span><span>Python</span></span>
+</a><a class="card" href="/s/Graphicle-AI--graphicle.html">
+  <span class="name"><span class="owner">Graphicle-AI/</span>graphicle</span>
+  <p>Code graph and memory for your coding agents, in one Rust program. For Claude Code, Codex, Cursor and any MCP client.</p>
+  <span class="meta"><span>⭐ 325</span><span>Rust</span></span>
+</a><a class="card" href="/s/bybit-exchange--kaas.html">
+  <span class="name"><span class="owner">bybit-exchange/</span>kaas</span>
+  <p>Turn scattered notes, docs and transcripts into a queryable Markdown wiki — an LLM knowledge-base compiler with MCP access, no embeddings, self-hosted.</p>
+  <span class="meta"><span>⭐ 82</span><span>Python</span></span>
+</a><a class="card" href="/s/0xTaoZ--brain-recall.html">
+  <span class="name"><span class="owner">0xTaoZ/</span>brain-recall</span>
+  <p>Raw-RAG memory framework for coding agents. Your agents forget; brain-recall remembers for all of them: Claude Code, Codex, Gemini CLI, OpenCode, Cursor. Any past answer in &lt;1 ms with ~2k tokens inste</p>
+  <span class="meta"><span>⭐ 39</span><span>Python</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

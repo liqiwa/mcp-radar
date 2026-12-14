@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>bazl-E/boardapp — MCP Server | MCP Radar</title>
+<meta name="description" content="Boards, backlogs, sprints and reports on top of GitHub issues and Projects. Free, open source, runs on Cloudflare. With an MCP server for AI assistant — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/bazl-E--boardapp.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="bazl-E/boardapp — MCP Server | MCP Radar">
+<meta property="og:description" content="Boards, backlogs, sprints and reports on top of GitHub issues and Projects. Free, open source, runs on Cloudflare. With an MCP server for AI assistant — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "bazl-E/boardapp", "description": "Boards, backlogs, sprints and reports on top of GitHub issues and Projects. Free, open source, runs on Cloudflare. With an MCP server for AI assistants.", "codeRepository": "https://github.com/bazl-E/boardapp", "programmingLanguage": "TypeScript", "url": "https://mcp.liqiwa.com/s/bazl-E--boardapp.html", "dateCreated": "2026-12-10"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">bazl-E/</span>boardapp</h1>
+<p class="sub">Boards, backlogs, sprints and reports on top of GitHub issues and Projects. Free, open source, runs on Cloudflare. With an MCP server for AI assistants.</p>
+<div class="chips">
+  <div class="chip">⭐ <b>3</b> stars</div>
+  <div class="chip">⑂ <b>2</b> forks</div>
+  <a class="chip" href="/lang/typescript.html"><span class="lang-dot" style="--lang:#3178c6"></span><b>TypeScript</b></a>
+  <div class="chip">momentum <b>▲ 11.5</b></div>
+  <div class="chip">created <b>2026-12-10</b></div>
+  <div class="chip">on radar since <b>2026-12-14</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/cloudflare-workers.html">cloudflare-workers</a><span class="topic">github-issues</span><a class="topic" href="/topic/kanban.html">kanban</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/open-source.html">open-source</a><a class="topic" href="/topic/project-management.html">project-management</a><span class="topic">scrum</span><a class="topic" href="/topic/sveltekit.html">sveltekit</a></div>
+<a class="btn" href="https://github.com/bazl-E/boardapp" rel="noopener">View on GitHub ↗</a><a class="btn ghost" href="https://boardapp.alcovetasks.com" rel="noopener nofollow">Homepage ↗</a>
+<h2>About boardapp</h2><p class="sub">Plan on a board. Keep everything in GitHub. Boards, backlogs, sprints and reports for your GitHub issues. Free, open source, and it runs on Cloudflare&#x27;s free plan.</p><p class="sub">Try it free &amp;nbsp;&amp;middot;&amp;nbsp; Website &amp;nbsp;&amp;middot;&amp;nbsp; Compare &amp;nbsp;&amp;middot;&amp;nbsp; Help desk &amp;nbsp;&amp;middot;&amp;nbsp; Host your own</p><p class="sub">boardapp is a free, open-source tracker for software teams: boards, a backlog, sprints, reports and an inbox, built on top of GitHub. Every ticket is a GitHub issue, and every board field (status, priority, sprint, story points, dates) is a field on a GitHub Project, so your work never leaves GitHub and there is no second database to trust. Use the copy we host, or run your own on Cloudflare&#x27;s free plan.</p><p class="sub">- GitHub holds the work. Issues, labels, milestones, sub-issues and dependencies live in your repositories. A space is a GitHub Project (Projects v2) linked to one or more repositories; its settings (workflow, boards, sprint goals, rules) live in a marked block in the Project README. - Permissions follow GitHub. Every GitHub call uses the signed-in person&#x27;s own token, so nobody sees or changes more in boardapp than they can on GitHub. Tokens are encrypted on the server and never reach the browser. - One Cloudflare Worker runs it. A SvelteKit single-page app served as static assets, a Hono API under /api, D1 for what GitHub cannot hold (sessions, notifications, saved filters, stars, MCP grants), a Durable Object per board for live updates, KV for the MCP OAuth server, and cron triggers for digests and cleanup. - AI assistants welcome. boardapp is an MCP server with OAuth 2.1: c</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/bazl-E--boardapp.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/emersonjds--santi.html">
+  <span class="name"><span class="owner">emersonjds/</span>santi</span>
+  <p>santi — free, open-source, self-hosted project management and issue tracker for agile teams. Scrum and Kanban boards, backlog, sprint planning, epics, drag and drop, CSV import, REST API, CLI and MCP </p>
+  <span class="meta"><span>⭐ 15</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/herry2059--project-os-for-codex.html">
+  <span class="name"><span class="owner">herry2059/</span>project-os-for-codex</span>
+  <p>Open-source control plane for Codex projects: Git-backed context, visible agent progress, scoped MCP access, resumable work, and safe handoffs.</p>
+  <span class="meta"><span>⭐ 104</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/rizalahmaddd--desk.html">
+  <span class="name"><span class="owner">rizalahmaddd/</span>desk</span>
+  <p>Portal project untuk freelancer: kelola milestone, pembayaran, file &amp; diskusi, lalu bagikan ke client lewat satu link. Next.js di Cloudflare Workers + D1 + R2.</p>
+  <span class="meta"><span>⭐ 5</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/Abhishek-B-R--social0-oss.html">
+  <span class="name"><span class="owner">Abhishek-B-R/</span>social0-oss</span>
+  <p>Open-source multi-platform social media scheduler — compose once and publish to 9 networks in parallel, with live analytics, a unified inbox, and a REST API, CLI and MCP server for AI agents. Powers s</p>
+  <span class="meta"><span>⭐ 3</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/agentfirsthq--sendmcp.html">
+  <span class="name"><span class="owner">agentfirsthq/</span>sendmcp</span>
+  <p>Free, open source email API and MCP server on your own Cloudflare. Resend-compatible, unlimited domains.</p>
+  <span class="meta"><span>⭐ 3</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/emanuele-em--kanzo.html">
+  <span class="name"><span class="owner">emanuele-em/</span>kanzo</span>
+  <p>Self-hosted kanban for humans and agents. One 4 MB binary, starts in 2 ms, zero setup.</p>
+  <span class="meta"><span>⭐ 198</span><span>Rust</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>
