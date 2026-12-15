@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dsk-Milk/code-to-video — MCP Server | MCP Radar</title>
+<meta name="description" content="用代码制作动效短片的 MiniMax Code 插件与本地 MCP 服务。18 种风格、37 份参考和 13 个工具，支持逐帧渲染、镜头预览、版本对比与音画检查。 — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/Dsk-Milk--code-to-video.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="Dsk-Milk/code-to-video — MCP Server | MCP Radar">
+<meta property="og:description" content="用代码制作动效短片的 MiniMax Code 插件与本地 MCP 服务。18 种风格、37 份参考和 13 个工具，支持逐帧渲染、镜头预览、版本对比与音画检查。 — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Dsk-Milk/code-to-video", "description": "用代码制作动效短片的 MiniMax Code 插件与本地 MCP 服务。18 种风格、37 份参考和 13 个工具，支持逐帧渲染、镜头预览、版本对比与音画检查。", "codeRepository": "https://github.com/Dsk-Milk/code-to-video", "programmingLanguage": "Python", "url": "https://mcp.liqiwa.com/s/Dsk-Milk--code-to-video.html", "dateCreated": "2026-12-13"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">Dsk-Milk/</span>code-to-video</h1>
+<p class="sub">用代码制作动效短片的 MiniMax Code 插件与本地 MCP 服务。18 种风格、37 份参考和 13 个工具，支持逐帧渲染、镜头预览、版本对比与音画检查。</p>
+<div class="chips">
+  <div class="chip">⭐ <b>3</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/python.html"><span class="lang-dot" style="--lang:#3572A5"></span><b>Python</b></a>
+  <div class="chip">momentum <b>▲ 15.0</b></div>
+  <div class="chip">created <b>2026-12-13</b></div>
+  <div class="chip">on radar since <b>2026-12-15</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/mcp-server.html">mcp-server</a><span class="topic">minimax-code</span><a class="topic" href="/topic/motion-graphics.html">motion-graphics</a><a class="topic" href="/topic/video-rendering.html">video-rendering</a></div>
+<a class="btn" href="https://github.com/Dsk-Milk/code-to-video" rel="noopener">View on GitHub ↗</a>
+<h2>About code-to-video</h2><p class="sub">用代码制作动效短片的 MiniMax Code 本地插件。你描述镜头和节奏，智能体编写可编辑的动画页面，插件用浏览器逐帧渲染，再用 FFmpeg 输出 MP4。你可以先看几张静帧，单独预览一段动作，满意后再导出全片。</p><p class="sub">下载 v1.0.0 安装包 · 安装说明 · 试做一条短片 · 13 个工具 · 验证记录</p><p class="sub">1. 准备 Node.js 22.12 或更高版本。渲染视频还需要 Chrome 或兼容的 Chromium 浏览器，以及能从命令行调用的 ffmpeg 和 ffprobe。MCP 服务只用 Node.js 内置模块，无需运行 npm install。 2. 下载并解压安装包，把整个 code-to-video 文件夹放进 MiniMax Code 当前数据目录下的 plugins/。保留隐藏目录 .minimax-plugin。例如，数据目录为 ~/.minimax 时，清单应位于 ~/.minimax/plugins/code-to-video/.minimax-plugin/plugin.json。若已有同名插件，先备份旧目录。 3. 在 MiniMax Code 的插件列表中确认 code-to-video 已启用。新建对话，发送下面这句话。工具返回的版本应为 1.0.0，包含 13 个工具、18 种风格和 37 份参考。</p><p class="sub">请用 code-to-video 的 envcheck 检查环境，告诉我服务版本、工具数量，以及 Chrome、FFmpeg 和 ffprobe 是否可用。</p><p class="sub">解压安装包，把下方 args 中的示例路径替换为本机 server.js 的绝对路径，再把服务合并进客户端的 MCP 配置。服务沿用 mg-styles-15 这个名称。单独接入 MCP 时可直接调用工具，创作步骤见 Skill 入口。</p><p class="sub">用 code-to-video 做一条 8 秒的有声短片。深蓝色信封从画面左侧滑进来，打开后飞出一只折纸鸟。纸鸟展开翅膀时响起一声清脆的纸响。先给我看展翅前后的连续帧，再输出 1920×1080、24 fps 的 MP4，保留可编辑的页面和音轨。</p><p class="sub">想先看动作时，可以指定“只预览第 3 到第 5 秒”。想比较两版时，分别保留两个输出目录，再请智能体把同一时刻的画面并排展示。只渲染自己信任的页面，浏览器会执行页面里的 JavaScript。</p><p class="sub">可以从零构思，也可以从 18 种风格 中挑选技法。风格目录由 MCP 按需读取，插件只注册一个创作入口。用 liststyles 取得准确的 slug。除了上游的 15 种风格，这里还包括机能风图文 OP、产品发布和屏幕镜头特写。</p><p class="sub">getstyle 的 section 读取的文件 何时取用 --------- principles SKILL.md 新入口显式传这个值。只看视觉原理与适用条件 techniques techniques.md 查实现、参数调节与失败表现 examples examples.md 主动查看具体案例。新增分镜构思单独标明尚未制作 full 或省略 full.md 兼容 0.6.0 全文请求。原文件含署名，接口与旧版一样去掉 frontmatter</p><p class="sub">getreference({}) 列出 37 份文档，含 shared/upstream/ 下的 4 份原件。按名称一次取一份，如 getreference({name:&quot;camera-motion&quot;})。新增的 16 份按问题分组。</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/Dsk-Milk--code-to-video.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/alireza12t--foldline.html">
+  <span class="name"><span class="owner">alireza12t/</span>foldline</span>
+  <p>Render HTML canvas animations to MP4 fast on a Mac, with WebCodecs hardware H.264 in headless Chrome (8.4 min 1080p60 in 161 s instead of 426 s). MCP server for Claude Code, Codex and Cursor. Ships 66</p>
+  <span class="meta"><span>⭐ 7</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/ultrafastmov--ultrafast.html">
+  <span class="name"><span class="owner">ultrafastmov/</span>ultrafast</span>
+  <p>Shot on the GPU. Shaders, 3D, motion type and camera optics, written by your agent and rendered on the GPU. Open source.</p>
+  <span class="meta"><span>⭐ 4</span><span>Rust</span></span>
+</a><a class="card" href="/s/FavioVazquez--showtime.html">
+  <span class="name"><span class="owner">FavioVazquez/</span>showtime</span>
+  <p>A local video studio for your coding agent. Describe a video in one sentence: your agent directs, your machine renders. Claude Code, Codex, Cursor, Devin and more. No API keys, no uploads.</p>
+  <span class="meta"><span>⭐ 55</span><span>Python</span></span>
+</a><a class="card" href="/s/kaomei--explainer-video.html">
+  <span class="name"><span class="owner">kaomei/</span>explainer-video</span>
+  <p>Turn one prompt into 1080p 3D launch videos &amp; faceless YouTube explainers at $0 API cost — 100 pure-code styles (Three.js, WebGL, Canvas) for Claude Code, Codex, Antigravity &amp; Cursor.</p>
+  <span class="meta"><span>⭐ 294</span><span>HTML</span></span>
+</a><a class="card" href="/s/Ebony-Vinyl--EAC-design-world.html">
+  <span class="name"><span class="owner">Ebony-Vinyl/</span>EAC-design-world</span>
+  <p>DeepSeek Harness 本地视频制作与设计插件：多轨剪辑、模板与设计体系、原生预览画布和真实文件导出</p>
+  <span class="meta"><span>⭐ 126</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/OpenVFXStudio--Open-VFX-Studio.html">
+  <span class="name"><span class="owner">OpenVFXStudio/</span>Open-VFX-Studio</span>
+  <p>Make AI videos for free and edit them with your own agent. Open-source Hugging Face models for video, image, music and voice run on your PC, with no nodes, and your AI agent (Claude Code, Codex, Gemin</p>
+  <span class="meta"><span>⭐ 35</span><span>Rust</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

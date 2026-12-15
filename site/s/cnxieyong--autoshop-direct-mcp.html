@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>cnxieyong/autoshop-direct-mcp — MCP Server | MCP Radar</title>
+<meta name="description" content="MCP server for Inovance AutoShop V4.12 (Easy/H5U PLC): text ladder -&gt; native .LD, compile-only, works with text-only LLMs like DeepSeek — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/cnxieyong--autoshop-direct-mcp.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="cnxieyong/autoshop-direct-mcp — MCP Server | MCP Radar">
+<meta property="og:description" content="MCP server for Inovance AutoShop V4.12 (Easy/H5U PLC): text ladder -&gt; native .LD, compile-only, works with text-only LLMs like DeepSeek — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "cnxieyong/autoshop-direct-mcp", "description": "MCP server for Inovance AutoShop V4.12 (Easy/H5U PLC): text ladder -> native .LD, compile-only, works with text-only LLMs like DeepSeek", "codeRepository": "https://github.com/cnxieyong/autoshop-direct-mcp", "programmingLanguage": "Python", "url": "https://mcp.liqiwa.com/s/cnxieyong--autoshop-direct-mcp.html", "dateCreated": "2026-12-12"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">cnxieyong/</span>autoshop-direct-mcp</h1>
+<p class="sub">MCP server for Inovance AutoShop V4.12 (Easy/H5U PLC): text ladder -&gt; native .LD, compile-only, works with text-only LLMs like DeepSeek</p>
+<div class="chips">
+  <div class="chip">⭐ <b>3</b> stars</div>
+  <div class="chip">⑂ <b>1</b> forks</div>
+  <a class="chip" href="/lang/python.html"><span class="lang-dot" style="--lang:#3572A5"></span><b>Python</b></a>
+  <div class="chip">momentum <b>▲ 12.0</b></div>
+  <div class="chip">created <b>2026-12-12</b></div>
+  <div class="chip">on radar since <b>2026-12-15</b></div>
+  
+</div>
+<div class="topics"><span class="topic">autoshop</span><a class="topic" href="/topic/claude.html">claude</a><a class="topic" href="/topic/deepseek.html">deepseek</a><span class="topic">inovance</span><a class="topic" href="/topic/ladder-logic.html">ladder-logic</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/plc.html">plc</a></div>
+<a class="btn" href="https://github.com/cnxieyong/autoshop-direct-mcp" rel="noopener">View on GitHub ↗</a>
+<h2>About autoshop-direct-mcp</h2><p class="sub">让大模型（Claude、DeepSeek、GPT 等任何支持 MCP 的客户端）直接给 汇川 AutoShop V4.12（Easy 系列 / H5U）写程序的 MCP 服务器。</p><p class="sub">- 梯形图用文字写：X1 &amp; (X2 !X3) → Y0; MOV K5 D0，工具把它编码成 AutoShop 自己的 .LD 二进制文件。 - 变量表、软元件注释、结构体、枚举、梯形图功能块的接口和程序体，都是直接读写文件。 - 新建程序块、功能块实例、ST 编辑、编译，通过控制 AutoShop 界面完成。 - 编译结果直接读 AutoShop 内存里的日志原文，返回 JSON：{ok, errors, steps, errorlines, logtext}。 - 不需要模型有视觉能力。 所有工具都返回文字；只有一个可选的截图工具（默认隐藏）。DeepSeek 这类纯文本模型可以完整使用。 - 只编译，不下载。 没有任何下载到 PLC / 在线写入的工具，以后也不应该加。</p><p class="sub">本项目与汇川技术无关，不是官方工具。文件格式是通过对比 AutoShop 自己保存的文件分析出来的，每种写法都经过&quot;AutoShop 打开 → 编译 0 错误 → 重新保存字节一致&quot;验证。请只在工程副本上使用。</p><p class="sub">项目 要求 --- --- 系统 Windows 10 / 11（需要 Windows PowerShell 5.1，系统自带） AutoShop V4.12（在 4.12.0.2 上验证）。默认路径 C:\AutoShop\AutoShop.exe Python 3.10 或更新 显示缩放 建议 125%（只有&quot;添加功能块实例&quot;一步按表格位置点击，坐标按 125% 标定） 中文 OCR 可选。编译日志读不到原文时的兜底，需在 Windows 语言设置里装中文 OCR</p><p class="sub">手动安装：python -m pip install -r requirements.txt</p><p class="sub">离线自检（不需要 AutoShop，退出码 0 = 全过）：python -X utf8 tests\offlinecheck.py</p><p class="sub">装好后在客户端里让模型先调用 healthcheck：AutoShop 路径、显示缩放、工程树、锁、备份目录逐项给出 ✅/❌ 和处理建议。</p><p class="sub">服务器是 stdio 类型：命令 python，参数是 server\autoshopdirectmcp.py 的完整路径。</p><p class="sub">Cherry Studio / Cursor / Cline / 其它 JSON 配置的客户端（DeepSeek 等模型都可以）</p><p class="sub">变量 默认值 作用 --- --- --- AUTOSHOPEXE C:\AutoShop\AutoShop.exe AutoShop 程序位置 AUTOSHOPPROTECT 空 只读目录，多个用 ; 分隔。把原始工程放进来，工具拒绝写入 AUTOSHOPWORK 桌面\AutoShop工作副本 projectcopy 建副本的位置 AUTOSHOPDATA %USERPROFILE%\AutoShopMCP 锁文件、默认备份目录 AUTOSHOPBACKUP %AUTOSHOPDATA%\backups 每次写文件前的备份和撤销日志 AUTOSHOPMCPLEVEL basic full 额外开放 ldwrite（按坐标写）、fbinterfaceset、asscreenshot、asopennode</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/cnxieyong--autoshop-direct-mcp.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/insideapp-srl--talk2tia.html">
+  <span class="name"><span class="owner">insideapp-srl/</span>talk2tia</span>
+  <p>Open-source MCP server for Siemens TIA Portal V21: let Claude and other AI assistants edit SCL and LAD blocks, libraries and tags through Openness.</p>
+  <span class="meta"><span>⭐ 4</span><span>C#</span></span>
+</a><a class="card" href="/s/Wayan123--multi-plc-agent.html">
+  <span class="name"><span class="owner">Wayan123/</span>multi-plc-agent</span>
+  <p>One MCP server for AI-written ladder logic in 9 PLC tools: Mitsubishi GX Works2, Siemens TIA Portal, Omron CX-Programmer and Sysmac Studio, CODESYS, Schneider Machine Expert - Basic, Delta WPLSoft, Ou</p>
+  <span class="meta"><span>⭐ 11</span><span>Python</span></span>
+</a><a class="card" href="/s/Arienax--gxworks-agent.html">
+  <span class="name"><span class="owner">Arienax/</span>gxworks-agent</span>
+  <p>三菱 PLC 编程与工程助手。  MCP server and AI workbench for Mitsubishi PLC programming with GX Works2. Generate Ladder and Structured Text, edit native FBD, and review versioned projects with CPU-aware RAG and d</p>
+  <span class="meta"><span>⭐ 8</span><span>Python</span></span>
+</a><a class="card" href="/s/muaaz9329--cheap-ag.html">
+  <span class="name"><span class="owner">muaaz9329/</span>cheap-ag</span>
+  <p>50x your usage with cheap-ag. Opus/Astra plans, a dirt-cheap model writes every line, and tests decide what ships. Your $20 plan stops hitting limits. One MCP server for Claude Code &amp; Codex.</p>
+  <span class="meta"><span>⭐ 240</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/AstraxOf--web-mcp-bridge.html">
+  <span class="name"><span class="owner">AstraxOf/</span>web-mcp-bridge</span>
+  <p>Browser extension &amp; Python WebSocket bridge to connect web-based AI interfaces with local Model Context Protocol (MCP) servers.</p>
+  <span class="meta"><span>⭐ 9</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/sjh9714--dsh-movein.html">
+  <span class="name"><span class="owner">sjh9714/</span>dsh-movein</span>
+  <p>Migrate your whole Claude Code or Codex setup into DeepSeek Harness (DSH) with one command. Import skills, slash commands, MCP servers, hooks, subagents, permission rules. 一键迁移导入 Claude Code 配置，从 Clau</p>
+  <span class="meta"><span>⭐ 7</span><span>JavaScript</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

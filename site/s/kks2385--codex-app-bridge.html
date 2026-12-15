@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>kks2385/codex-app-bridge — MCP Server | MCP Radar</title>
+<meta name="description" content="Zero-dependency Antigravity plugin bridging local OpenAI Codex via official codex app-server — native background runs, Desktop App thread sync, auto f — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/kks2385--codex-app-bridge.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="kks2385/codex-app-bridge — MCP Server | MCP Radar">
+<meta property="og:description" content="Zero-dependency Antigravity plugin bridging local OpenAI Codex via official codex app-server — native background runs, Desktop App thread sync, auto f — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "kks2385/codex-app-bridge", "description": "Zero-dependency Antigravity plugin bridging local OpenAI Codex via official codex app-server — native background runs, Desktop App thread sync, auto fork-on-lock, and usage receipts.", "codeRepository": "https://github.com/kks2385/codex-app-bridge", "programmingLanguage": "JavaScript", "url": "https://mcp.liqiwa.com/s/kks2385--codex-app-bridge.html", "dateCreated": "2026-12-14"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">kks2385/</span>codex-app-bridge</h1>
+<p class="sub">Zero-dependency Antigravity plugin bridging local OpenAI Codex via official codex app-server — native background runs, Desktop App thread sync, auto fork-on-lock, and usage receipts.</p>
+<div class="chips">
+  <div class="chip">⭐ <b>3</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/javascript.html"><span class="lang-dot" style="--lang:#f1e05a"></span><b>JavaScript</b></a>
+  <div class="chip">momentum <b>▲ 30.0</b></div>
+  <div class="chip">created <b>2026-12-14</b></div>
+  <div class="chip">on radar since <b>2026-12-15</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/antigravity.html">antigravity</a><a class="topic" href="/topic/antigravity-plugin.html">antigravity-plugin</a><a class="topic" href="/topic/codex.html">codex</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/nodejs.html">nodejs</a><a class="topic" href="/topic/openai-codex.html">openai-codex</a></div>
+<a class="btn" href="https://github.com/kks2385/codex-app-bridge" rel="noopener">View on GitHub ↗</a><a class="btn ghost" href="https://github.com/kks2385/codex-app-bridge" rel="noopener nofollow">Homepage ↗</a>
+<h2>About codex-app-bridge</h2><p class="sub">A zero-dependency Antigravity plugin that bridges your local OpenAI Codex installation through the official codex app-server --listen stdio:// protocol — with native Antigravity background execution, live Codex Desktop App thread sync, automatic writer-lock forking, configurable first-use onboarding, and structured token/quota receipts.</p><p class="sub">Standard codex mcp-server sessions often hide threads from the Codex Desktop App sidebar, suffer from rigid timeout ceilings, and leave no built-in way to manage speed tiers, writer locks, or rate-limit visibility.</p><p class="sub">Codex App Bridge talks directly to codex app-server in a single zero-dependency Node.js ESM file (scripts/codex-app-mcp.mjs):</p><p class="sub">- Zero npm dependencies, single-file server: Uses only Node.js built-in modules. Automatically discovers Codex across npm, PATH, Homebrew, nvm, fnm, volta, mise, and asdf (launches node + codex.js directly on Windows to avoid stray cmd.exe wrappers). - Codex Desktop App native symbiosis: - Splits one-off lookups (ephemeral: true, keeps sidebar clean) from real persistent engineering threads (ephemeral: false, visible in Codex Desktop App with codex://threads/ deep links). - Handles Codex Desktop App writer-lock conflicts automatically via thread/fork, preserving full conversation context and safely archiving only bridge-owned superseded threads. - Native Antigravity background execution: - Configures codexappstart and codexappcontinue with background: &quot;always&quot; (timeoutSeconds: 43260) — no polling loops flooding your main chat. - Three-stage timeouts: startup handshake (120s), inactivity idle watchdog (60</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/kks2385--codex-app-bridge.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/AIFansX--Antigravity-Chrome.html">
+  <span class="name"><span class="owner">AIFansX/</span>Antigravity-Chrome</span>
+  <p>反重力Chrome轻量化自动化插件 · Zero-dependency (&lt;1MB), zero-debugger MV3 local MCP with ultra-low token workflows, 3-tab cap, background mode, allowlist/denylist &amp; payment guard</p>
+  <span class="meta"><span>⭐ 134</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/441777523--gemini-local-master-hub.html">
+  <span class="name"><span class="owner">441777523/</span>gemini-local-master-hub</span>
+  <p>Cross-platform (Win/macOS/Linux) MCP hub (48 tools): Tailscale Funnel &amp; Cloudflare Tunnel, SecretPath (1-click rotate) / OAuth 2.1 + PIN, Secret Shield, loopback Admin UI (:28791), pluggable multi-age</p>
+  <span class="meta"><span>⭐ 76</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/keli-wen--cospan.html">
+  <span class="name"><span class="owner">keli-wen/</span>cospan</span>
+  <p>Unified orchestration across coding agents — connect Antigravity, Codex, Claude Code, and DeepSeek Harness through one async delegation protocol.</p>
+  <span class="meta"><span>⭐ 42</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/ule0p--codex-antigravity-handoff.html">
+  <span class="name"><span class="owner">ule0p/</span>codex-antigravity-handoff</span>
+  <p>Bidirectional MCP bridge for OpenAI Codex and Google Antigravity. Delegate coding tasks in isolated Git worktrees, track progress, review diffs, and resume the same session for revisions.</p>
+  <span class="meta"><span>⭐ 4</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/zj895168-SHEEP--geminidock-win.html">
+  <span class="name"><span class="owner">zj895168-SHEEP/</span>geminidock-win</span>
+  <p>🚀 Windows版 GeminiDock | 把 Gemini Pro/Ultra (Neon/Deep Think) 网页版变成零依赖纯后台 MCP 子代理！不抢鼠标、不要隧道、不碰Cookie解密，支持多轮追问+网页生图高清原图导出，直连 Antigravity / Claude Code / Cursor / Codex，白嫖双倍额度 (2× Quota)</p>
+  <span class="meta"><span>⭐ 3</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/ChenXiangYpily1234--Codex-Antigravity-Bridge.html">
+  <span class="name"><span class="owner">ChenXiangYpily1234/</span>Codex-Antigravity-Bridge</span>
+  <p>Codex ↔ Antigravity via MCP. Plan in either chat, delegate edits and get test results back. 双向调度 · 订阅额度 · 第三方 API</p>
+  <span class="meta"><span>⭐ 3</span><span>Python</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

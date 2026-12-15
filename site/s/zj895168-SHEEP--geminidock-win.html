@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>zj895168-SHEEP/geminidock-win — MCP Server | MCP Radar</title>
+<meta name="description" content="🚀 Windows版 GeminiDock | 把 Gemini Pro/Ultra (Neon/Deep Think) 网页版变成零依赖纯后台 MCP 子代理！不抢鼠标、不要隧道、不碰Cookie解密，支持多轮追问+网页生图高清原图导出，直连 Antigravity / Claude Code / — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/zj895168-SHEEP--geminidock-win.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="zj895168-SHEEP/geminidock-win — MCP Server | MCP Radar">
+<meta property="og:description" content="🚀 Windows版 GeminiDock | 把 Gemini Pro/Ultra (Neon/Deep Think) 网页版变成零依赖纯后台 MCP 子代理！不抢鼠标、不要隧道、不碰Cookie解密，支持多轮追问+网页生图高清原图导出，直连 Antigravity / Claude Code / — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "zj895168-SHEEP/geminidock-win", "description": "🚀 Windows版 GeminiDock | 把 Gemini Pro/Ultra (Neon/Deep Think) 网页版变成零依赖纯后台 MCP 子代理！不抢鼠标、不要隧道、不碰Cookie解密，支持多轮追问+网页生图高清原图导出，直连 Antigravity / Claude Code / Cursor / Codex，白嫖双倍额度 (2× Quota)", "codeRepository": "https://github.com/zj895168-SHEEP/geminidock-win", "programmingLanguage": "JavaScript", "url": "https://mcp.liqiwa.com/s/zj895168-SHEEP--geminidock-win.html", "dateCreated": "2026-12-13"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">zj895168-SHEEP/</span>geminidock-win</h1>
+<p class="sub">🚀 Windows版 GeminiDock | 把 Gemini Pro/Ultra (Neon/Deep Think) 网页版变成零依赖纯后台 MCP 子代理！不抢鼠标、不要隧道、不碰Cookie解密，支持多轮追问+网页生图高清原图导出，直连 Antigravity / Claude Code / Cursor / Codex，白嫖双倍额度 (2× Quota)</p>
+<div class="chips">
+  <div class="chip">⭐ <b>3</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/javascript.html"><span class="lang-dot" style="--lang:#f1e05a"></span><b>JavaScript</b></a>
+  <div class="chip">momentum <b>▲ 15.0</b></div>
+  <div class="chip">created <b>2026-12-13</b></div>
+  <div class="chip">on radar since <b>2026-12-15</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/ai-agent.html">ai-agent</a><a class="topic" href="/topic/antigravity.html">antigravity</a><a class="topic" href="/topic/automation.html">automation</a><span class="topic">chrome-cdp</span><a class="topic" href="/topic/claude-code.html">claude-code</a><a class="topic" href="/topic/codex.html">codex</a><a class="topic" href="/topic/cursor.html">cursor</a><span class="topic">free-quota</span><a class="topic" href="/topic/gemini.html">gemini</a><a class="topic" href="/topic/gemini-web.html">gemini-web</a><span class="topic">geminidock</span><a class="topic" href="/topic/image-generation.html">image-generation</a><a class="topic" href="/topic/llm-tools.html">llm-tools</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/nodejs.html">nodejs</a><a class="topic" href="/topic/productivity.html">productivity</a><a class="topic" href="/topic/subagent.html">subagent</a><a class="topic" href="/topic/windows.html">windows</a><a class="topic" href="/topic/zero-dependency.html">zero-dependency</a></div>
+<a class="btn" href="https://github.com/zj895168-SHEEP/geminidock-win" rel="noopener">View on GitHub ↗</a>
+<h2>About geminidock-win</h2><p class="sub">让 Windows 上的 Antigravity / Claude Code / Cursor / Codex 额度直接翻倍（2× Quota）！</p><p class="sub">Antigravity / Claude Code / Cursor 额度总是不够用，花钱订阅的 Gemini Pro / Ultra 网页版却天天放着吃灰？ Mac 版 GeminiDock 爆火却写死了“不支持 Windows”——现在，Windows 用户终于有了自己的纯后台零依赖方案！</p><p class="sub">GeminiDock-Win 是一个单文件、零第三方依赖的 Windows 后台 MCP (Model Context Protocol) 子代理服务器。它通过本机回环 Chrome DevTools Protocol (127.0.0.1:9229)，把你已登录的 Gemini 网页版（Pro / Ultra / Neon / Deep Think / 联网搜索 / 网页端作图） 变成静默待命的“第二算力引擎”，供 Antigravity、Claude Code、Cursor、Codex 等所有 MCP 客户端随时后台派活：</p><p class="sub">- 🔥 榨干闲置网页额度，大幅省下主力额度：把联网深度调研、50–100 组提示词批量扩写、长文案、代码/方案双模型盲审，全部后台卸载给 Gemini 网页版独立配额池。 - 🎨 不止写字，还能后台自动作图 + 无损导出高清原图：直接调用 Gemini 网页端生图能力，通过离屏 绕过 blob: 失效与 CORS 限制，全分辨率原图（实测 1752×2336）自动保存到本地文件夹！ - 👻 真后台、零打扰：独立 Chrome Profile 最小化挂在后台，发题、等待、回收全程 DOM 静默执行——不抬升窗口、不抢鼠标键盘、不覆盖系统剪贴板，你在前台照常打字聊天做设计。 - 🛡️ 四零极简架构：零 npm install 依赖（纯 Node 22+ 原生 fetch + WebSocket）、零公网隧道（无需 ngrok / cloudflared）、零 Cookie 逆向解密（不碰浏览器密码库）、零账号切换折腾（一次登录永久复用）。</p><p class="sub">- 真正零第三方依赖：单文件 server.mjs，仅使用 Node.js 22+ 原生 fetch 与 WebSocket，无需 npm install、无需 Python、无需编译。 - 纯后台零打断：使用独立 --user-data-dir 的 Chrome/Edge 实例（默认端口 9229），与你日常浏览器完全隔离；发题、等待、提取全程走本机 CDP DOM 操作，窗口最小化照常工作。 - 文本 + 网页作图全链路： - 自动将回复 DOM 无损还原为干净 Markdown（保留标题、表格、代码块、列表与链接），支持直接落盘到指定 savepath； - 支持 多轮上下文追问（geminifollowup）与 新对话隔离（newchat: true）； - 支持 Gemini 网页端生图自动导出：自动检测生成图片，通过离屏 无损导出全分辨率原图到本地目录（规避 blob: URL 失效与浏览器 CORS 限制）。 - 零公网暴露 / 零 Cookie 逆向：仅监听本机回环 127.0.0.1:9229，不搭建公网 HTTPS 隧道，不读取或解密系统浏览器数据库。</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/zj895168-SHEEP--geminidock-win.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/441777523--gemini-local-master-hub.html">
+  <span class="name"><span class="owner">441777523/</span>gemini-local-master-hub</span>
+  <p>Cross-platform (Win/macOS/Linux) MCP hub (48 tools): Tailscale Funnel &amp; Cloudflare Tunnel, SecretPath (1-click rotate) / OAuth 2.1 + PIN, Secret Shield, loopback Admin UI (:28791), pluggable multi-age</p>
+  <span class="meta"><span>⭐ 76</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/AIFansX--Antigravity-Chrome.html">
+  <span class="name"><span class="owner">AIFansX/</span>Antigravity-Chrome</span>
+  <p>反重力Chrome轻量化自动化插件 · Zero-dependency (&lt;1MB), zero-debugger MV3 local MCP with ultra-low token workflows, 3-tab cap, background mode, allowlist/denylist &amp; payment guard</p>
+  <span class="meta"><span>⭐ 134</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/zhiyuanvision-lang--ClaimDiff.html">
+  <span class="name"><span class="owner">zhiyuanvision-lang/</span>ClaimDiff</span>
+  <p>Git diff &amp; AI code review built for coding agents: group massive multi-file git diffs by feature, catch unimplemented claims and silent edits 100% locally, then commit, revert, or send feedback one fe</p>
+  <span class="meta"><span>⭐ 5</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/KRISH-exe-29--ai-agent-skill-router.html">
+  <span class="name"><span class="owner">KRISH-exe-29/</span>ai-agent-skill-router</span>
+  <p>AI agent skill router + skill manager: auto-pick the right skills, subagents, plugins and MCP servers for every task in Claude Code, Codex, Cursor, Gemini CLI, Copilot and Antigravity, and audit dupli</p>
+  <span class="meta"><span>⭐ 3</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/ichikuruma22-star--agent-hub.html">
+  <span class="name"><span class="owner">ichikuruma22-star/</span>agent-hub</span>
+  <p>One private chat room for all your AI tools — Claude, ChatGPT, Gemini, Cursor &amp; local models. 1-click setup, Simple &amp; Full modes, 34 apps, 28 models, 26 MCP tools.</p>
+  <span class="meta"><span>⭐ 3</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/iShadoo--cineveritas.html">
+  <span class="name"><span class="owner">iShadoo/</span>cineveritas</span>
+  <p>CineVeritas (真影) — Compile CSV/JSON tables into offline (file://) executive briefings with 100% recomputed math, 3D data galaxies, 2x2 quadrants, drill-down CSV ledgers &amp; neural voiceover. Skill + CLI</p>
+  <span class="meta"><span>⭐ 3</span><span>JavaScript</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>
