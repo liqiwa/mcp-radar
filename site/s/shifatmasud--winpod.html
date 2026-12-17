@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>shifatmasud/winpod — MCP Server | MCP Radar</title>
+<meta name="description" content="WinPod — DroidPod for Windows: let your AI agent see and drive a spare Windows PC over MCP, with Tailscale Funnel + OAuth pairing. Single exe, no inst — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/shifatmasud--winpod.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="shifatmasud/winpod — MCP Server | MCP Radar">
+<meta property="og:description" content="WinPod — DroidPod for Windows: let your AI agent see and drive a spare Windows PC over MCP, with Tailscale Funnel + OAuth pairing. Single exe, no inst — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "shifatmasud/winpod", "description": "WinPod — DroidPod for Windows: let your AI agent see and drive a spare Windows PC over MCP, with Tailscale Funnel + OAuth pairing. Single exe, no install.", "codeRepository": "https://github.com/shifatmasud/winpod", "programmingLanguage": "Go", "url": "https://mcp.liqiwa.com/s/shifatmasud--winpod.html", "dateCreated": "2026-12-13"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">shifatmasud/</span>winpod</h1>
+<p class="sub">WinPod — DroidPod for Windows: let your AI agent see and drive a spare Windows PC over MCP, with Tailscale Funnel + OAuth pairing. Single exe, no install.</p>
+<div class="chips">
+  <div class="chip">⭐ <b>3</b> stars</div>
+  <div class="chip">⑂ <b>2</b> forks</div>
+  <a class="chip" href="/lang/go.html"><span class="lang-dot" style="--lang:#00ADD8"></span><b>Go</b></a>
+  <div class="chip">momentum <b>▲ 14.0</b></div>
+  <div class="chip">created <b>2026-12-13</b></div>
+  <div class="chip">on radar since <b>2026-12-17</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/ai-agents.html">ai-agents</a><a class="topic" href="/topic/automation.html">automation</a><a class="topic" href="/topic/claude.html">claude</a><a class="topic" href="/topic/computer-use.html">computer-use</a><a class="topic" href="/topic/desktop-automation.html">desktop-automation</a><a class="topic" href="/topic/golang.html">golang</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/model-context-protocol.html">model-context-protocol</a><a class="topic" href="/topic/oauth.html">oauth</a><a class="topic" href="/topic/remote-desktop.html">remote-desktop</a><a class="topic" href="/topic/tailscale.html">tailscale</a><a class="topic" href="/topic/windows.html">windows</a></div>
+<a class="btn" href="https://github.com/shifatmasud/winpod" rel="noopener">View on GitHub ↗</a>
+<h2>About winpod</h2><p class="sub">Your AI agent can now control your Windows PC. WinPod is an MCP server that lets an agent see and drive a spare Windows PC — screenshot, click, type, scroll, open apps, arrange and close windows — from a single .exe. No install, no admin.</p><p class="sub">https://github.com/user-attachments/assets/0bcb831d-5626-461a-9991-c3bdd7efa5ac</p><p class="sub">WinPod is a single Windows .exe that does for a PC what DroidPod does for an Android phone: it embeds Tailscale (tsnet), serves an MCP (Streamable HTTP) server over Tailscale Funnel, gates it with OAuth 2.0 (Device Flow RFC 8628 and authorization-code + PKCE S256, dynamic client registration), and lets a paired agent see and drive the desktop. The OAuth / MCP / Funnel / pairing machinery is DroidPod&#x27;s tsfunnel Go code, reused; the Android accessibility backend is replaced by an in-process Win32 backend, and the phone app UI by the console window.</p><p class="sub">Scopes are renamed for the PC: pc:read (screenshot, window list, status, wait) and pc:control (everything: click, type, keys, scroll, open apps/URLs, and whatever control tools are added later). Control includes reading. Clients that need less can request fine-grained capability scopes instead: pc:screen (see the screen and windows), pc:input (type, click, scroll, open apps), pc:windows, pc:files, pc:clipboard, pc:processes and pc:system as those tool families land. The scopes are independent of one another, enforced server-side at dispatch time, and the consent page spells out exactly what each grant allows. wait) and pc:control (click, type, keys, scroll, open apps/URLs, and window manipulation). Control includes </p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/shifatmasud--winpod.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/aksmfosef11--agent-seat.html">
+  <span class="name"><span class="owner">aksmfosef11/</span>agent-seat</span>
+  <p>Give your AI its own Windows desktop session while you keep using yours. Local viewer, CLI and MCP. Experimental preview for Windows 11.</p>
+  <span class="meta"><span>⭐ 3</span><span>C#</span></span>
+</a><a class="card" href="/s/layer8labs8--EYRA.html">
+  <span class="name"><span class="owner">layer8labs8/</span>EYRA</span>
+  <p>Eye + Ear + Action for AI agents on Windows. Single-binary Rust MCP server: sees any app as compact text (UI Automation + OCR) - Chrome, Edge, File Explorer, Office, Electron apps, games - hears syste</p>
+  <span class="meta"><span>⭐ 3</span><span>Rust</span></span>
+</a><a class="card" href="/s/Waddah0-0--gemini-pc-mcp.html">
+  <span class="name"><span class="owner">Waddah0-0/</span>gemini-pc-mcp</span>
+  <p>Single-binary Go MCP server giving the Gemini app (and any MCP client) full control over your Windows PC: shell, files, screen capture, mouse/keyboard, UI Automation, and window management.</p>
+  <span class="meta"><span>⭐ 18</span><span>Go</span></span>
+</a><a class="card" href="/s/huuufu--deskuse.html">
+  <span class="name"><span class="owner">huuufu/</span>deskuse</span>
+  <p>Let Gemini, Claude, ChatGPT or any MCP client operate your Windows PC — web, phone or local. Native Rust .exe, zero Python/Node.</p>
+  <span class="meta"><span>⭐ 59</span><span>Rust</span></span>
+</a><a class="card" href="/s/AmirS2411--agentcut.html">
+  <span class="name"><span class="owner">AmirS2411/</span>agentcut</span>
+  <p>Screen recorder built for AI agents, for macOS and Windows. MCP server for Claude Code and any MCP client: auto-zoom, click effects, step captions. Get a demo video and a step-by-step guide from one t</p>
+  <span class="meta"><span>⭐ 9</span><span>Swift</span></span>
+</a><a class="card" href="/s/JeanExtreme002--mcp-server-macos.html">
+  <span class="name"><span class="owner">JeanExtreme002/</span>mcp-server-macos</span>
+  <p> MCP server for automating and controlling macOS.</p>
+  <span class="meta"><span>⭐ 5</span><span>Python</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>theogchallenger/neuro — MCP Server | MCP Radar</title>
-<meta name="description" content="The Zero-Token MCP Memory Server for AI Agents. 0 LLM tokens for memory, 99.96% fewer prompt tokens, CPU-only. — stats, momentum and related MCP servers on MCP Radar.">
+<meta name="description" content="Local zero-LLM memory MCP server for AI agents. 99.97% fewer prompt tokens, 90% vs 43% BM25 on hard evals, CPU-only. — stats, momentum and related MCP servers on MCP Radar.">
 <link rel="canonical" href="https://mcp.liqiwa.com/s/theogchallenger--neuro.html">
 <link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
 <meta property="og:title" content="theogchallenger/neuro — MCP Server | MCP Radar">
-<meta property="og:description" content="The Zero-Token MCP Memory Server for AI Agents. 0 LLM tokens for memory, 99.96% fewer prompt tokens, CPU-only. — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:description" content="Local zero-LLM memory MCP server for AI agents. 99.97% fewer prompt tokens, 90% vs 43% BM25 on hard evals, CPU-only. — stats, momentum and related MCP servers on MCP Radar.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://mcp.liqiwa.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -73,7 +73,7 @@ border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none
 .subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
 padding:9px 18px;font-size:14px;cursor:pointer}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "theogchallenger/neuro", "description": "The Zero-Token MCP Memory Server for AI Agents. 0 LLM tokens for memory, 99.96% fewer prompt tokens, CPU-only.", "codeRepository": "https://github.com/theogchallenger/neuro", "programmingLanguage": "Python", "url": "https://mcp.liqiwa.com/s/theogchallenger--neuro.html", "dateCreated": "2026-12-14"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "theogchallenger/neuro", "description": "Local zero-LLM memory MCP server for AI agents. 99.97% fewer prompt tokens, 90% vs 43% BM25 on hard evals, CPU-only.", "codeRepository": "https://github.com/theogchallenger/neuro", "programmingLanguage": "Python", "url": "https://mcp.liqiwa.com/s/theogchallenger--neuro.html", "dateCreated": "2026-12-14"}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
@@ -87,18 +87,18 @@ padding:9px 18px;font-size:14px;cursor:pointer}
 </header>
 
 <h1><span class="owner">theogchallenger/</span>neuro</h1>
-<p class="sub">The Zero-Token MCP Memory Server for AI Agents. 0 LLM tokens for memory, 99.96% fewer prompt tokens, CPU-only.</p>
+<p class="sub">Local zero-LLM memory MCP server for AI agents. 99.97% fewer prompt tokens, 90% vs 43% BM25 on hard evals, CPU-only.</p>
 <div class="chips">
-  <div class="chip">⭐ <b>24</b> stars</div>
-  <div class="chip">⑂ <b>1</b> forks</div>
+  <div class="chip">⭐ <b>29</b> stars</div>
+  <div class="chip">⑂ <b>2</b> forks</div>
   <a class="chip" href="/lang/python.html"><span class="lang-dot" style="--lang:#3572A5"></span><b>Python</b></a>
-  <div class="chip">momentum <b>▲ 242.0</b></div>
+  <div class="chip">momentum <b>▲ 149.0</b></div>
   <div class="chip">created <b>2026-12-14</b></div>
   <div class="chip">on radar since <b>2026-12-15</b></div>
-  <div class="chip">star trend <b>7 → 24</b> since 2026-12-15</div>
+  <div class="chip">star trend <b>7 → 29</b> since 2026-12-15</div>
 </div>
 <div class="topics"><a class="topic" href="/topic/ai-agents.html">ai-agents</a><a class="topic" href="/topic/ai-memory.html">ai-memory</a><span class="topic">biophysical-ai</span><span class="topic">cpu-only</span><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/python.html">python</a><a class="topic" href="/topic/rag-alternative.html">rag-alternative</a><span class="topic">zero-llm</span></div>
-<a class="btn" href="https://github.com/theogchallenger/neuro" rel="noopener">View on GitHub ↗</a>
+<a class="btn" href="https://github.com/theogchallenger/neuro" rel="noopener">View on GitHub ↗</a><a class="btn ghost" href="https://pypi.org/project/neuro-agent-memory/" rel="noopener nofollow">Homepage ↗</a>
 <h2>About neuro</h2><p class="sub">Local memory for AI agents. Stores and retrieves facts on your CPU with 0 LLM calls, 1 dependency (numpy), and no embedding model to download.</p><p class="sub">- Updates contradictions for single-valued facts (e.g., changing team lead Kabir → Meera or city Delhi → Jaipur supersedes the old entry). - Skips unrelated &amp; missing-attribute queries locally on CPU before calling your LLM (entity + target-attribute gating). - File-locked persistence (fcntl.flock + reload-before-save + .corrupt backup) so multiple MCP clients don&#x27;t overwrite each other.</p><p class="sub">Run it yourself (benchmarks/tokenbenchmark.py, 100% CPU-only, 0 API keys):</p><p class="sub">Previously measured against sending the full history to gemini-flash-lite-latest:</p><p class="sub">Scale Gemini (Full History) Neuro MCP + Gemini Neuro CPU Recall Saved vs Full History :--- :--- :--- :--- :--- 10 Lines (Known) 216 in / 39 out (255 total) 82 in / 34 out (116 total) 5/5 in ~1 ms (0 tokens) 54.51% (139 saved) 10 Lines (Unknown) Full prompt call 0 total (LLM skipped) abstained in ~1 ms 100% 10,000 Lines (Known) 298,029 in / 39 out (298,068 total) 82 in / 35 out (117 total) 5/5 in ~60–125 ms (0 tokens) 99.96% (297,951 saved) 10,000 Lines (Unknown) Full prompt call 0 total (LLM skipped) abstained in ~50 ms 100%</p><p class="sub">Installation (Universal — Any MCP Client)</p><p class="sub">2. Connect to Your AI / MCP Client Add this to your AI app&#x27;s MCP configuration file, then restart the app:</p><p class="sub">If you used the 1-line installer (install.sh / install.ps1), use ~/.neuro/venv/bin/neuro-mcp (Mac/Linux) or %USERPROFILE%\.neuro\venv\Scripts\neuro-mcp.exe (Windows) as &quot;command&quot; (Claude Desktop and Cursor are configured a</p><p class="sub"><i>From the project README.</i></p>
 <h2>Maintaining this server?</h2>
 <p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>

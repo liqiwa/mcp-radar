@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>byte271/BlinkDive — MCP Server | MCP Radar</title>
+<meta name="description" content="A native macOS menu bar agent for typed and spoken commands. Preview clicks, run sequences and verify results in the front window. — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/byte271--BlinkDive.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="byte271/BlinkDive — MCP Server | MCP Radar">
+<meta property="og:description" content="A native macOS menu bar agent for typed and spoken commands. Preview clicks, run sequences and verify results in the front window. — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "byte271/BlinkDive", "description": "A native macOS menu bar agent for typed and spoken commands. Preview clicks, run sequences and verify results in the front window.", "codeRepository": "https://github.com/byte271/BlinkDive", "programmingLanguage": "Swift", "url": "https://mcp.liqiwa.com/s/byte271--BlinkDive.html", "dateCreated": "2026-12-15"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">byte271/</span>BlinkDive</h1>
+<p class="sub">A native macOS menu bar agent for typed and spoken commands. Preview clicks, run sequences and verify results in the front window.</p>
+<div class="chips">
+  <div class="chip">⭐ <b>11</b> stars</div>
+  <div class="chip">⑂ <b>6</b> forks</div>
+  <a class="chip" href="/lang/swift.html"><span class="lang-dot" style="--lang:#F05138"></span><b>Swift</b></a>
+  <div class="chip">momentum <b>▲ 67.0</b></div>
+  <div class="chip">created <b>2026-12-15</b></div>
+  <div class="chip">on radar since <b>2026-12-17</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/accessibility.html">accessibility</a><a class="topic" href="/topic/ai-agents.html">ai-agents</a><a class="topic" href="/topic/automation.html">automation</a><a class="topic" href="/topic/computer-use.html">computer-use</a><span class="topic">desktop-agent</span><a class="topic" href="/topic/ios.html">ios</a><a class="topic" href="/topic/macos.html">macos</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/menu-bar-app.html">menu-bar-app</a><a class="topic" href="/topic/ocr.html">ocr</a><span class="topic">open-skydive</span><span class="topic">openai-skydive</span><span class="topic">openai-skydive-alternative</span><span class="topic">skydive</span><span class="topic">skydive-alternative</span><a class="topic" href="/topic/swift.html">swift</a><a class="topic" href="/topic/voice-assistant.html">voice-assistant</a><a class="topic" href="/topic/voice-control.html">voice-control</a><a class="topic" href="/topic/windows.html">windows</a></div>
+<a class="btn" href="https://github.com/byte271/BlinkDive" rel="noopener">View on GitHub ↗</a>
+<h2>About BlinkDive</h2><p class="sub">Control your desktop with a sentence. Speak or type in English. Review the highlighted target and confirm.</p><p class="sub">Download&amp;nbsp;for&amp;nbsp;Mac &amp;ensp; Windows&amp;nbsp;preview &amp;ensp; iPhone&amp;nbsp;beta &amp;ensp; Build &amp;thinsp; Commands &amp;thinsp; Benchmarks &amp;thinsp; Models</p><p class="sub">BlinkDive runs in the macOS menu bar or the Windows system tray. It reads the front window and recognizes missing labels on device. Direct commands work offline. Connect a model for planning, questions and spoken replies.</p><p class="sub">The iPhone beta includes BlinkDive Live, on-device speech, Maps, Shortcuts, Reminders and a built-in browser. Pair with Windows for desktop tasks. Experimental cross-app control uses BlinkDive Runner and a developer-enabled, paired iPhone. See the device setup guide.</p><p class="sub">On Windows 10 (2004+) and Windows 11 x64, the Windows preview uses your local Codex CLI login for optional model features. It also accepts questions and desktop requests from a paired iPhone. The instructions below cover macOS 14 and later.</p><p class="sub">Download the Apple silicon preview, unzip it and move BlinkDive to Applications. This preview is ad hoc signed and has no Apple notarization. If macOS blocks it, build locally.</p><p class="sub">1. Launch BlinkDive and bring a window with a Settings button to the front. The Appearance example works in a browser after you download the source. 2. Choose Show BlinkDive from the bird icon in the menu bar. Type Find Settings and press Return. The pointer marks the match for five seconds. 3. Try Click Settings. Review the highlighted button and press Confirm, or edit the command to change the target.</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/byte271--BlinkDive.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/ailtonvivaz--trail.html">
+  <span class="name"><span class="owner">ailtonvivaz/</span>trail</span>
+  <p>Mac app, CLI and MCP server to see, drive and inspect iOS Simulators, Android emulators and real iPhones and Android phones, for you and your AI agent. Real VoiceOver and TalkBack.</p>
+  <span class="meta"><span>⭐ 23</span><span>Swift</span></span>
+</a><a class="card" href="/s/EschatiaLabs--localdive.html">
+  <span class="name"><span class="owner">EschatiaLabs/</span>localdive</span>
+  <p>The fully local, free and open source alternative to OpenAI Skydive: audio computer use for Mac, Windows and Linux, all on your machine. Talk to your computer. A decision model picks each action,Deixi</p>
+  <span class="meta"><span>⭐ 350</span><span>Python</span></span>
+</a><a class="card" href="/s/runelay--scrunny.html">
+  <span class="name"><span class="owner">runelay/</span>scrunny</span>
+  <p>Native macOS screenshots for you and your agents. ⌘⇧4 copies a framed capture, and AI agents take, find and organize screenshots over MCP. On-device, MIT.</p>
+  <span class="meta"><span>⭐ 9</span><span>Swift</span></span>
+</a><a class="card" href="/s/AmirS2411--agentcut.html">
+  <span class="name"><span class="owner">AmirS2411/</span>agentcut</span>
+  <p>Screen recorder built for AI agents, for macOS and Windows. MCP server for Claude Code and any MCP client: auto-zoom, click effects, step captions. Get a demo video and a step-by-step guide from one t</p>
+  <span class="meta"><span>⭐ 9</span><span>Swift</span></span>
+</a><a class="card" href="/s/gignit--leap-mcp.html">
+  <span class="name"><span class="owner">gignit/</span>leap-mcp</span>
+  <p>Leap gives any AI agent x-ray vision into desktop apps (native accessibility and screenshots) along with full mouse and keyboard control. It works in the background without taking over your screen, us</p>
+  <span class="meta"><span>⭐ 3</span><span>Swift</span></span>
+</a><a class="card" href="/s/aha-duoduoduo--UCU.html">
+  <span class="name"><span class="owner">aha-duoduoduo/</span>UCU</span>
+  <p>Background computer use for macOS, shared by every agent you use. An MCP server for Claude Code, Codex, Cursor, Pi and any MCP client.</p>
+  <span class="meta"><span>⭐ 18</span><span>Go</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

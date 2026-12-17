@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>qw1056511292-del/sms-hub — MCP Server | MCP Radar</title>
+<meta name="description" content="Self-hosted zero-dependency multi-channel SMS &amp; Team 2FA Hub with RBAC, Slack/Discord/Telegram/Feishu bots, Web UI, n8n template &amp; stdio MCP Server fo — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/qw1056511292-del--sms-hub.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="qw1056511292-del/sms-hub — MCP Server | MCP Radar">
+<meta property="og:description" content="Self-hosted zero-dependency multi-channel SMS &amp; Team 2FA Hub with RBAC, Slack/Discord/Telegram/Feishu bots, Web UI, n8n template &amp; stdio MCP Server fo — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "qw1056511292-del/sms-hub", "description": "Self-hosted zero-dependency multi-channel SMS & Team 2FA Hub with RBAC, Slack/Discord/Telegram/Feishu bots, Web UI, n8n template & stdio MCP Server for AI Agents & Playwright QA", "codeRepository": "https://github.com/qw1056511292-del/sms-hub", "programmingLanguage": "Python", "url": "https://mcp.liqiwa.com/s/qw1056511292-del--sms-hub.html", "dateCreated": "2026-12-16"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">qw1056511292-del/</span>sms-hub</h1>
+<p class="sub">Self-hosted zero-dependency multi-channel SMS &amp; Team 2FA Hub with RBAC, Slack/Discord/Telegram/Feishu bots, Web UI, n8n template &amp; stdio MCP Server for AI Agents &amp; Playwright QA</p>
+<div class="chips">
+  <div class="chip">⭐ <b>3</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/python.html"><span class="lang-dot" style="--lang:#3572A5"></span><b>Python</b></a>
+  <div class="chip">momentum <b>▲ 30.0</b></div>
+  <div class="chip">created <b>2026-12-16</b></div>
+  <div class="chip">on radar since <b>2026-12-17</b></div>
+  
+</div>
+<div class="topics"><span class="topic">2fa</span><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/n8n.html">n8n</a><a class="topic" href="/topic/playwright.html">playwright</a><a class="topic" href="/topic/python.html">python</a><a class="topic" href="/topic/self-hosted.html">self-hosted</a><span class="topic">sms-gateway</span><a class="topic" href="/topic/sqlite.html">sqlite</a><span class="topic">twilio-alternative</span><a class="topic" href="/topic/webhooks.html">webhooks</a></div>
+<a class="btn" href="https://github.com/qw1056511292-del/sms-hub" rel="noopener">View on GitHub ↗</a>
+<h2>About sms-hub</h2><p class="sub">Self-Hosted Multi-Channel SMS &amp; Team 2FA Hub — Zero-Dependency Python REST API, RBAC, Bot Forwarding, Web Console, and Built-in MCP Server for AI Agents &amp; Playwright QA.</p><p class="sub">Stop paying per-message Twilio bills or juggling fragile personal SMS forwarders across spare phones. SMS Hub routes every inbound SMS by phone number (not by vendor/channel) into one self-hosted SQLite inbox with multi-tenant RBAC, audit logs, team chat bots, blocking /wait OTP polling, and a native stdio MCP Server.</p><p class="sub">Pain Point Closed Cloud Relays / Basic Forwarders SMS Hub v1.0 --------- Privacy &amp; Trust Plaintext OTPs pass through third-party servers 100% Self-Hosted (docker compose up -d, SQLite on your disk, zero third-party deps) Team 2FA Sharing One person holds the phone; no permissions or trail RBAC Tokens (admin / member / ingest), per-phone &amp; sender allowlists, full Audit Log Missed Webhooks Push fails = OTP lost forever Persistent SQLite Inbox fallback + async push to Slack, Discord, Telegram (copytext button), Feishu, DingTalk, WeCom, HMAC Webhooks Android Friction Sideloading APKs or background kills Drop-in SmsForwarder webhook compatibility AND zero-APK ADB bridge (reads notifications/UI directly) Playwright / AI Agents / n8n One-way push only; awkward glue code Blocking GET /api/v1/phones/{phone}/wait + stdio MCP Server (sms-hub-mcp) + n8n template</p><p class="sub">Compliance Notice: SMS Hub is designed strictly for managing your own legally registered SIMs/numbers, internal team 2FA collaboration, personal backup-phone aggregation, and authorized QA / E2E automation testing. It is not intended for bulk a</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/qw1056511292-del--sms-hub.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/spcaeo--toadstone.html">
+  <span class="name"><span class="owner">spcaeo/</span>toadstone</span>
+  <p>A self-hosted alternative to Screaming Frog: your crawl, your machine, no per-URL pricing and no seats. 222 SEO checks — 180 of them proven to fire against a site built to be wrong. JS rendering, craw</p>
+  <span class="meta"><span>⭐ 8</span><span>Python</span></span>
+</a><a class="card" href="/s/agentfirsthq--jobsearchos.html">
+  <span class="name"><span class="owner">agentfirsthq/</span>jobsearchos</span>
+  <p>Open-source, self-hosted AI job search assistant and job application tracker. Finds jobs on 28 boards, scores fit with an LLM, tailors resumes, tracks applications, preps interviews. MCP server for Cl</p>
+  <span class="meta"><span>⭐ 4</span><span>Python</span></span>
+</a><a class="card" href="/s/codeclawd--tapedeck.html">
+  <span class="name"><span class="owner">codeclawd/</span>tapedeck</span>
+  <p>Self-hosted music backend: search YouTube Music and Spotify, stream ad-free, download into Navidrome. Web UI, HTTP API and MCP server. No Google or Spotify account.</p>
+  <span class="meta"><span>⭐ 3</span><span>Python</span></span>
+</a><a class="card" href="/s/agentfirsthq--jobtrawl.html">
+  <span class="name"><span class="owner">agentfirsthq/</span>jobtrawl</span>
+  <p>Self-hosted remote job aggregator and scraper: 28 job boards plus Greenhouse, Lever, Ashby, Workday and 7 more ATS career pages in one deduplicated SQLite table. Web UI, CLI, RSS, JSON API and MCP ser</p>
+  <span class="meta"><span>⭐ 3</span><span>Python</span></span>
+</a><a class="card" href="/s/SoftagonSistemas--whatsapp-gateway-relay-softagon.html">
+  <span class="name"><span class="owner">SoftagonSistemas/</span>whatsapp-gateway-relay-softagon</span>
+  <p>Connect your apps and local AI agents to WhatsApp without Chromium, Node.js, PostgreSQL, or Redis. Single ~55 MB Rust container with Web Console &amp; MCP Server.</p>
+  <span class="meta"><span>⭐ 3</span><span>Rust</span></span>
+</a><a class="card" href="/s/sosoj92--jarvis-assistant-vocal.html">
+  <span class="name"><span class="owner">sosoj92/</span>jarvis-assistant-vocal</span>
+  <p>Assistant vocal local en francais : Claude ou Ollama (offline), domotique Hue, OBS, agenda, navigateur, appels Twilio, serveur MCP. Python.</p>
+  <span class="meta"><span>⭐ 132</span><span>Python</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>
