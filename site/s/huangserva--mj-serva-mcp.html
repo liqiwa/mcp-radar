@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>huangserva/mj-serva-mcp — MCP Server | MCP Radar</title>
+<meta name="description" content="Safe macOS Accessibility MCP server for a single private Midjourney folder in Chromium browsers — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/huangserva--mj-serva-mcp.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="huangserva/mj-serva-mcp — MCP Server | MCP Radar">
+<meta property="og:description" content="Safe macOS Accessibility MCP server for a single private Midjourney folder in Chromium browsers — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "huangserva/mj-serva-mcp", "description": "Safe macOS Accessibility MCP server for a single private Midjourney folder in Chromium browsers", "codeRepository": "https://github.com/huangserva/mj-serva-mcp", "programmingLanguage": "Python", "url": "https://mcp.liqiwa.com/s/huangserva--mj-serva-mcp.html", "dateCreated": "2026-12-16"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">huangserva/</span>mj-serva-mcp</h1>
+<p class="sub">Safe macOS Accessibility MCP server for a single private Midjourney folder in Chromium browsers</p>
+<div class="chips">
+  <div class="chip">⭐ <b>13</b> stars</div>
+  <div class="chip">⑂ <b>3</b> forks</div>
+  <a class="chip" href="/lang/python.html"><span class="lang-dot" style="--lang:#3572A5"></span><b>Python</b></a>
+  <div class="chip">momentum <b>▲ 136.0</b></div>
+  <div class="chip">created <b>2026-12-16</b></div>
+  <div class="chip">on radar since <b>2026-12-18</b></div>
+  
+</div>
+
+<a class="btn" href="https://github.com/huangserva/mj-serva-mcp" rel="noopener">View on GitHub ↗</a>
+<h2>About mj-serva-mcp</h2><p class="sub">一个面向 macOS 的本地 stdio Model Context Protocol (MCP) 服务，通过 macOS 辅助功能 (Accessibility API) 与 AppleScript 操作你本机已登录的 Midjourney 网页，让 AI 编程助手（Codex、Claude Code、Antigravity、Gemini CLI 等）在严格护栏下安全地生成和下载图片。</p><p class="sub">Midjourney 官方 社区规则 (Community Guidelines) 限制共享账号及未经授权的自动化操作，使用本工具存在触发风控或 封号风险。本项目仅作为技术探索与个人本地辅助工具开源，不与 Midjourney 存在任何关联或背书。使用本工具产生的一切后果及账号风险由使用者自行承担。</p><p class="sub">大多数 Midjourney 自动化方案要么导出你的登录 Cookie / Token，要么开启浏览器的远程调试端口（CDP），这会带来明显的凭据泄露面和越权风险。mj-serva-mcp 采用相反的思路——零凭据接触 + 可见界面操作 + 强护栏：</p><p class="sub">安全维度 实现方式 --- --- 不碰凭据 不读取、不导出、不存储任何 Cookie、密码、Session Token 或验证码；不开启远程调试端口 只操作可见界面 通过 macOS Accessibility 树读取和点击已登录浏览器（原生支持 Safari / Safari Technology Preview 以及默认 Comet、Chrome 等 Chromium 系浏览器）中的可见控件 单目录强隔离 必须绑定一个指定的 Midjourney Private 目录（UUID + 目录名），页面 URL 偏离立即中止 实时所有者核验 每次敏感操作前打开目录的 Share 面板，核验标题 Share “”、成员列表精确为 [, &quot;you&quot;, &quot;Owner&quot;] 且访问权限为 GENERAL ACCESS Private，核验后立即关闭弹窗（失败也会关闭） 只用 Relax + Raw + 白名单参数 强制拼装 --ar --raw --relax，仅放行受控白名单参数（--p/--profile、--sref、--s/--stylize、--raw、--ar、--exp、--v 9/8.2、--relax）并逐项校验取值；一律拦截 --fast、--turbo、未知 -- 参数、{} 排列、URL、图片附件及控制字符 默认试填不提交 imagine 默认 submit=false：仅试填并校验页面解析出 Image · 、含 raw 与 Relax（且无 Fast/Turbo）的 Settings 以及干净 Attachments，随后自动清空提示词 保护用户草稿 若输入框非空，或已有附件/参考图/风格/个性化/Fast/Turbo 设置，立即中止且不写入任何内容 防重复出图 使用进程文件锁（session.lock）串行化调用，并用 requestid 本地账本记录摘要与状态：同 requestid 重试直接幂等返回，存在 pending 任务时禁止提交新任务 安全下载校验 download 仅允许下载本机账本已登记且当前目录可见的任务；校验下载文件属主前缀、PNG 文件头/尾（IEND）和最小体积，拒绝符号链接和覆盖不一致文件</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/huangserva--mj-serva-mcp.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/gary23w--f-ck_data_brokers.html">
+  <span class="name"><span class="owner">gary23w/</span>f-ck_data_brokers</span>
+  <p>f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.</p>
+  <span class="meta"><span>⭐ 3510</span><span>Python</span></span>
+</a><a class="card" href="/s/zhuyansen--new-term-radar.html">
+  <span class="name"><span class="owner">zhuyansen/</span>new-term-radar</span>
+  <p>Daily radar for new AI terms: names of new models, products and repos, caught on X, Hugging Face, GitHub and sitemaps before keyword tools list them.</p>
+  <span class="meta"><span>⭐ 1089</span><span>Python</span></span>
+</a><a class="card" href="/s/LiCinCan--blender-ai-mcp-addon.html">
+  <span class="name"><span class="owner">LiCinCan/</span>blender-ai-mcp-addon</span>
+  <p>AI assistant and MCP server for Blender: visual chat, scene tools, multi-agent workflows. Works with OpenAI, ChatGPT, Claude, Gemini, Ollama, OpenCode. Blender AI addon and plugin, copilot for 3D, bpy</p>
+  <span class="meta"><span>⭐ 953</span><span>Python</span></span>
+</a><a class="card" href="/s/2akouwu--reverify.html">
+  <span class="name"><span class="owner">2akouwu/</span>reverify</span>
+  <p>Stop your AI from making things up — it proposes, deterministic tools decide, every claim checked against ground truth with evidence. Grounded facts and context survive resets. Reverse engineering is </p>
+  <span class="meta"><span>⭐ 927</span><span>Python</span></span>
+</a><a class="card" href="/s/cranebeaker--coop-anything.html">
+  <span class="name"><span class="owner">cranebeaker/</span>coop-anything</span>
+  <p>Co-op Anything: point your AI agent at any single-player game and play it with friends (online and/or splitscreen!). MCP server and playbook to let you reverse engineer, fix, test, ship and share what</p>
+  <span class="meta"><span>⭐ 806</span><span>Python</span></span>
+</a><a class="card" href="/s/xsser--agx.html">
+  <span class="name"><span class="owner">xsser/</span>agx</span>
+  <p>2x your Antigravity &amp; Gemini quota — Bridge Gemini Web Agent (4 Carbon Deep Think) into Antigravity Subagents, Tailscale HTTPS MCP, Vertex AI SDK &amp; Terminal TUI.</p>
+  <span class="meta"><span>⭐ 743</span><span>Python</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

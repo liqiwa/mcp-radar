@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>kirinonakar/ocr-rs — MCP Server | MCP Radar</title>
+<meta name="description" content="ocr-rs — A local OCR app for Windows built with Rust and GPUI, with CLI and MCP server support. — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/kirinonakar--ocr-rs.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="kirinonakar/ocr-rs — MCP Server | MCP Radar">
+<meta property="og:description" content="ocr-rs — A local OCR app for Windows built with Rust and GPUI, with CLI and MCP server support. — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "kirinonakar/ocr-rs", "description": "ocr-rs — A local OCR app for Windows built with Rust and GPUI, with CLI and MCP server support.", "codeRepository": "https://github.com/kirinonakar/ocr-rs", "programmingLanguage": "Rust", "url": "https://mcp.liqiwa.com/s/kirinonakar--ocr-rs.html", "dateCreated": "2026-12-13"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">kirinonakar/</span>ocr-rs</h1>
+<p class="sub">ocr-rs — A local OCR app for Windows built with Rust and GPUI, with CLI and MCP server support.</p>
+<div class="chips">
+  <div class="chip">⭐ <b>4</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/rust.html"><span class="lang-dot" style="--lang:#dea584"></span><b>Rust</b></a>
+  <div class="chip">momentum <b>▲ 8.0</b></div>
+  <div class="chip">created <b>2026-12-13</b></div>
+  <div class="chip">on radar since <b>2026-12-18</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/cli.html">cli</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/ocr.html">ocr</a><span class="topic">paddleocr</span><a class="topic" href="/topic/rust.html">rust</a><a class="topic" href="/topic/windows.html">windows</a></div>
+<a class="btn" href="https://github.com/kirinonakar/ocr-rs" rel="noopener">View on GitHub ↗</a>
+<h2>About ocr-rs</h2><p class="sub">A local Windows OCR app built with Rust and GPUI. It combines PP-DocLayoutV4, PP-OCRv6 medium detection and PaddleOCR-VL 1.8 to recognize multilingual documents, including Korean text, vertical Japanese, mathematical expressions, tables and charts.</p><p class="sub">The desktop app, CLI and MCP server share the same inference and export code. Inference runs on this computer without Python or a separate model server. Optional translation uses the Hy-MT3 model and loads only when a translation is requested. The first model download requires an internet connection.</p><p class="sub">Install Rust with rustup, MSVC C++ build tools and a Windows SDK. The toolchain is pinned in rust-toolchain.toml.</p><p class="sub">For a smaller CLI without the desktop dependencies, run the following build. Its executable is in target\cli.</p><p class="sub">Keep ocr-rs.exe and ocr-rs-cli.exe together when distributing them. Install the x64 Visual C++ runtime if Windows reports a missing MSVC library. Vulkan acceleration requires a compatible GPU and driver.</p><p class="sub">1. Open Models and download the models: about 2.15 GB for OCR alone, or 4.06 GB including the optional Hy-MT3 translation model. Changing the folder leaves the old files in place. 2. Open PDFs, images or ZIP archives, drop files on the window, or add a folder and its subfolders. Ready appears when the installed models finish loading in the background. 3. Choose Auto layout for mixed content, or one recognition task for the whole page. Auto device selection tries Vulkan and falls back to CPU. 4. Run OCR and compare the original with HTML, rendered MD with LaTeX, or individual Blocks. Box options include lines,</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/kirinonakar--ocr-rs.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/rustyardorg--rustyard.html">
+  <span class="name"><span class="owner">rustyardorg/</span>rustyard</span>
+  <p>Free, open-source app store and package manager for Rust apps. Find Rust alternatives to programs you use (VS Code → Zed, grep → ripgrep) and install them on Windows, macOS and Linux. Includes an MCP </p>
+  <span class="meta"><span>⭐ 234</span><span>Rust</span></span>
+</a><a class="card" href="/s/Goldziher--sceptre.html">
+  <span class="name"><span class="owner">Goldziher/</span>sceptre</span>
+  <p>EasyOCR&#x27;s accuracy, Rust&#x27;s speed and footprint — CRAFT + gen2 CRNN OCR over ONNX, as a library, CLI, and MCP server.</p>
+  <span class="meta"><span>⭐ 8</span><span>Rust</span></span>
+</a><a class="card" href="/s/uttam-gelot--nodh.html">
+  <span class="name"><span class="owner">uttam-gelot/</span>nodh</span>
+  <p>Know what&#x27;s backed up, and where. Free, open-source backup for Mac, Windows and Linux. Copies folders to your drives as plain files, checks every copy, and finds files with the drive unplugged.</p>
+  <span class="meta"><span>⭐ 5</span><span>Rust</span></span>
+</a><a class="card" href="/s/worldwonderer--hibernut.html">
+  <span class="name"><span class="owner">worldwonderer/</span>hibernut</span>
+  <p>Let old AI coding sessions hibernate. Wake them anytime. Back up Claude Code, Codex and Antigravity sessions to your own drive, and clear out the old ones.</p>
+  <span class="meta"><span>⭐ 5</span><span>Rust</span></span>
+</a><a class="card" href="/s/hannyprastya--rehearse.html">
+  <span class="name"><span class="owner">hannyprastya/</span>rehearse</span>
+  <p>UI tests in YAML for desktop, mobile and web apps, that an AI agent can write by using the app. Drives any app through the platform&#x27;s accessibility, Flutter apps from inside, with an MCP server for ag</p>
+  <span class="meta"><span>⭐ 5</span><span>Rust</span></span>
+</a><a class="card" href="/s/impossibleG--impossible-ocr.html">
+  <span class="name"><span class="owner">impossibleG/</span>impossible-ocr</span>
+  <p>A self-hosted OCR server that turns PNG and JPEG images into structured text using local PP-OCRv5 models through HTTP, gRPC and MCP.</p>
+  <span class="meta"><span>⭐ 3</span><span>Rust</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

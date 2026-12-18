@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>xiaoguo123456/qc-meteo — MCP Server | MCP Radar</title>
+<meta name="description" content="免费中国城市天气(3577城)、全国中央气象台实时预警、ECMWF/GFS/GRAPES数值预报与ERA5历史API · 零依赖CLI(qc-meteo) / AI Skill / Remote MCP Server — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/xiaoguo123456--qc-meteo.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="xiaoguo123456/qc-meteo — MCP Server | MCP Radar">
+<meta property="og:description" content="免费中国城市天气(3577城)、全国中央气象台实时预警、ECMWF/GFS/GRAPES数值预报与ERA5历史API · 零依赖CLI(qc-meteo) / AI Skill / Remote MCP Server — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "xiaoguo123456/qc-meteo", "description": "免费中国城市天气(3577城)、全国中央气象台实时预警、ECMWF/GFS/GRAPES数值预报与ERA5历史API · 零依赖CLI(qc-meteo) / AI Skill / Remote MCP Server", "codeRepository": "https://github.com/xiaoguo123456/qc-meteo", "programmingLanguage": "Python", "url": "https://mcp.liqiwa.com/s/xiaoguo123456--qc-meteo.html", "dateCreated": "2026-12-14"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">xiaoguo123456/</span>qc-meteo</h1>
+<p class="sub">免费中国城市天气(3577城)、全国中央气象台实时预警、ECMWF/GFS/GRAPES数值预报与ERA5历史API · 零依赖CLI(qc-meteo) / AI Skill / Remote MCP Server</p>
+<div class="chips">
+  <div class="chip">⭐ <b>127</b> stars</div>
+  <div class="chip">⑂ <b>4</b> forks</div>
+  <a class="chip" href="/lang/python.html"><span class="lang-dot" style="--lang:#3572A5"></span><b>Python</b></a>
+  <div class="chip">momentum <b>▲ 431.3</b></div>
+  <div class="chip">created <b>2026-12-14</b></div>
+  <div class="chip">on radar since <b>2026-12-18</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/agent-skills.html">agent-skills</a><a class="topic" href="/topic/ai-agent.html">ai-agent</a><span class="topic">china-weather</span><a class="topic" href="/topic/claude-code.html">claude-code</a><a class="topic" href="/topic/cli.html">cli</a><a class="topic" href="/topic/cursor.html">cursor</a><span class="topic">ecmwf</span><span class="topic">era5</span><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><span class="topic">meteorology</span><span class="topic">nwp</span><span class="topic">open-meteo</span><a class="topic" href="/topic/python.html">python</a><span class="topic">weather-api</span><span class="topic">weather-warnings</span></div>
+<a class="btn" href="https://github.com/xiaoguo123456/qc-meteo" rel="noopener">View on GitHub ↗</a><a class="btn ghost" href="https://meteo.weishenai.cn/weather-api/" rel="noopener nofollow">Homepage ↗</a>
+<h2>About qc-meteo</h2><p class="sub">qc-meteo · 晴川观象免费开放气象 API / Agent Skill / Remote MCP</p><p class="sub">晴川观象（meteo.weishenai.cn） 是一套面向开发者、AI Agent 与气象/新能源场景的免费开放气象平台，一套 Token 同时提供 REST API、零依赖命令行 CLI（qc-meteo）、AI Agent SKILL.md 与 Remote MCP Server（7 个内置 Tool）：</p><p class="sub">- 商业级中国城市天气 API：内置全国 3,577 个省/市/区县 离线地理库，支持简称、省+市组合、拼音、6 位国标 adcode 与同名消歧（朝阳市 vs 朝阳区）；单次请求返回实况中文天气、Steadman 体感温度、中文风向与蒲福风力等级、7–14 天日预报（含日出/日落）、24–72 小时逐时预报、5 项生活指数，并自动附带当前生效预警。 - 全国实时气象灾害预警 API：每 5 分钟同步中央气象台（nmc.cn）全国 1,100+ 条省/市/县三级实时预警（WMO SWIC CMA CAP 自动容灾兜底），支持按城市、adcode、省份、预警等级（红/橙/黄/蓝）与灾种（暴雨、台风、寒潮、大风、大雾、道路结冰等）过滤，返回完整正文与防御指南。 - 4 大全球数值天气预报模型同台对比：ECMWF IFS（0.25°）、ECMWF AIFS AI 大模型（0.25°）、NOAA GFS（0.25°）、中国 CMA GRAPES（0.125°），涵盖 10m/80m/100m 风速、GHI/DNI/DHI 太阳辐射、高中低云量等 20+ 要素，最长 14–16 天逐时预报。 - ECMWF 51 成员集合预报（中国全境）：自主直读 ECMWF Open Data（CC-BY-4.0），直接返回 mean / p10 / p50 / p90 / min / max 分位数统计。 - ERA5 历史气象再分析：1940 年至今逐小时历史气象数据，国内直连无需 CDS 排队。 - AI 原生接入（CLI + SKILL.md + Remote MCP）：适配 Claude Code、Cursor、Antigravity、OpenClaw、Windsurf、Cline、Dify、Coze。</p><p class="sub">商业级城市天气 + 实时预警（3,577 城） 4 大数值天气预报模型同台对比 :---: :---:</p><p class="sub">ECMWF 51 成员集合预报（中国区） 一句话接入 AI 助手（CLI + SKILL.md + MCP） :---: :---:</p><p class="sub">1. 免费领取专属 API Token 访问 晴川观象 · AI 接入页，邮箱注册/登录后系统自动发放个人专属 Token（qclive...），免企业审核，即领即用。</p><p class="sub">3. 零安装 Remote MCP Server（Cursor / Claude Desktop / Dify / Coze）</p><p class="sub">内置 7 个 MCP Tools：searchchinacities、getcityweather、getweatherwarnings、getweatherforecast、comparenwpmodels、searchstation、listmeteocatalog。</p><p class="sub">4. Agent Skill（Claude Code / OpenClaw / Antigravity / Codex）</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/xiaoguo123456--qc-meteo.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/24KaratAu--openhub.html">
+  <span class="name"><span class="owner">24KaratAu/</span>openhub</span>
+  <p>Terminal discovery hub and package manager for AI coding tools, MCP servers, and agent skills. Built with Python &amp; Textual</p>
+  <span class="meta"><span>⭐ 20</span><span>Python</span></span>
+</a><a class="card" href="/s/warmsum--web2cli.html">
+  <span class="name"><span class="owner">warmsum/</span>web2cli</span>
+  <p>Record any website once and compile it into a local CLI and MCP server with 0 runtime LLM tokens. 录制一次网页操作，将任意网站编译为本地 CLI 与 MCP 工具。</p>
+  <span class="meta"><span>⭐ 60</span><span>Python</span></span>
+</a><a class="card" href="/s/yulongwu-x--BriefCheck.html">
+  <span class="name"><span class="owner">yulongwu-x/</span>BriefCheck</span>
+  <p>Catch hallucinated diff citations in any AI PR review — zero-dependency Python CLI, MCP server, Agent Skill, live playground, and GitHub Action.</p>
+  <span class="meta"><span>⭐ 20</span><span>Python</span></span>
+</a><a class="card" href="/s/00200200--usagetrim.html">
+  <span class="name"><span class="owner">00200200/</span>usagetrim</span>
+  <p>Keep the signal. Cut the noise. Local CLI + MCP — fold verbose tool output for Claude Code, Codex, Cursor &amp; Desktop.</p>
+  <span class="meta"><span>⭐ 11</span><span>Python</span></span>
+</a><a class="card" href="/s/00200200--tokencut.html">
+  <span class="name"><span class="owner">00200200/</span>tokencut</span>
+  <p>Keep the signal. Cut the noise. Local CLI + MCP — fold verbose tool output for Claude Code, Codex, Cursor &amp; Desktop.</p>
+  <span class="meta"><span>⭐ 10</span><span>Python</span></span>
+</a><a class="card" href="/s/CacheCarti--dmoera-mcp.html">
+  <span class="name"><span class="owner">CacheCarti/</span>dmoera-mcp</span>
+  <p>dMoERA Creator Studio MCP Server: build, backtest, and deploy crypto trading strategies via AI agents</p>
+  <span class="meta"><span>⭐ 8</span><span>Python</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

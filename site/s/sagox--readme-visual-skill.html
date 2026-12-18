@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>sagox/readme-visual-skill — MCP Server | MCP Radar</title>
+<meta name="description" content="Zero-dep Rust + WASM Agent Skill &amp; CLI generating dark/light SVG hero banners, system-flow diagrams, benchmark cards &amp; README anti-slop audits (CLI +  — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/sagox--readme-visual-skill.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="sagox/readme-visual-skill — MCP Server | MCP Radar">
+<meta property="og:description" content="Zero-dep Rust + WASM Agent Skill &amp; CLI generating dark/light SVG hero banners, system-flow diagrams, benchmark cards &amp; README anti-slop audits (CLI +  — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "sagox/readme-visual-skill", "description": "Zero-dep Rust + WASM Agent Skill & CLI generating dark/light SVG hero banners, system-flow diagrams, benchmark cards & README anti-slop audits (CLI + WASM + MCP + Action)", "codeRepository": "https://github.com/sagox/readme-visual-skill", "programmingLanguage": "Rust", "url": "https://mcp.liqiwa.com/s/sagox--readme-visual-skill.html", "dateCreated": "2026-12-17"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">sagox/</span>readme-visual-skill</h1>
+<p class="sub">Zero-dep Rust + WASM Agent Skill &amp; CLI generating dark/light SVG hero banners, system-flow diagrams, benchmark cards &amp; README anti-slop audits (CLI + WASM + MCP + Action)</p>
+<div class="chips">
+  <div class="chip">⭐ <b>3</b> stars</div>
+  <div class="chip">⑂ <b>1</b> forks</div>
+  <a class="chip" href="/lang/rust.html"><span class="lang-dot" style="--lang:#dea584"></span><b>Rust</b></a>
+  <div class="chip">momentum <b>▲ 32.0</b></div>
+  <div class="chip">created <b>2026-12-17</b></div>
+  <div class="chip">on radar since <b>2026-12-18</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/agent-skills.html">agent-skills</a><a class="topic" href="/topic/antigravity.html">antigravity</a><a class="topic" href="/topic/claude-code.html">claude-code</a><a class="topic" href="/topic/claude-skills.html">claude-skills</a><a class="topic" href="/topic/cli.html">cli</a><a class="topic" href="/topic/codex.html">codex</a><a class="topic" href="/topic/cursor.html">cursor</a><a class="topic" href="/topic/developer-tools.html">developer-tools</a><a class="topic" href="/topic/diagram.html">diagram</a><a class="topic" href="/topic/documentation.html">documentation</a><a class="topic" href="/topic/github-action.html">github-action</a><a class="topic" href="/topic/google-antigravity.html">google-antigravity</a><a class="topic" href="/topic/markdown.html">markdown</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/readme.html">readme</a><a class="topic" href="/topic/rust.html">rust</a><a class="topic" href="/topic/svg.html">svg</a><a class="topic" href="/topic/visualization.html">visualization</a><a class="topic" href="/topic/wasm.html">wasm</a></div>
+<a class="btn" href="https://github.com/sagox/readme-visual-skill" rel="noopener">View on GitHub ↗</a><a class="btn ghost" href="https://sagox.github.io/readme-visual-skill/" rel="noopener nofollow">Homepage ↗</a>
+<h2>About readme-visual-skill</h2><p class="sub">603 KB single-binary, zero-dependency README visual auditor (0-100 across 10 checks) and dark/light SVG kit — 12.6x faster than Python offline.</p><p class="sub">Live Rust-WASM Studio · Agent Skill · Benchmark Script</p><p class="sub">Visual Output Gallery (Generated Offline by readme-visual-skill)</p><p class="sub">Architecture Flow (readme-visual-skill flow) Benchmark Card (readme-visual-skill bench-card) ------</p><p class="sub">Measured Performance (./bench/runbench.sh)</p><p class="sub">Workload readme-visual-skill (602.7 KB binary) Throughput Python3 Stdlib Baseline External Deps ------:---:---:---: audit (414-line README + local link check) 3.12 ms 321 ops/s 39.24 ms (12.60x faster) 0 crates hero (1200x400 dark + light SVG pair) 2.65 ms 377 ops/s 36.22 ms (13.66x faster) 0 crates flow (multi-lane DAG SVG) 2.60 ms 384 ops/s 21.87 ms (8.40x faster) 0 crates bench-card (auto-scaled SVG bar card) 2.50 ms 400 ops/s — 0 crates</p><p class="sub">Methodology: Median of 15 runs on Linux x8664 (bench/runbench.sh). Note that readme-visual-skill performs full 10-check auditing, XML-escaped typography sizing, and curved DAG layout; the Python3 baseline only runs minimal regex/template emission.</p><p class="sub">1. visualabovefold — image, , or .svg reference in top 40 lines 2. adaptivepicture — with (prefers-color-scheme: dark) and (prefers-color-scheme: light) sources 3. onecommandinstall — 1-command install (npx, brew, curl, cargo, uvx, go install) in top 45 lines 4. metricledtitle — concrete size, latency, zero-dep, or measurable claim in top 15 lines 5. emojidiscipline — at most 2 emojis total and zero emoji-prefixed bullet lines 6. noasciiboxart — flags misaligned ASCII / Unicode box-drawin</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/sagox--readme-visual-skill.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/mcpgrader--mcpgrader.html">
+  <span class="name"><span class="owner">mcpgrader/</span>mcpgrader</span>
+  <p>Report cards for MCP servers and CLIs. One offline binary that grades MCP servers A–F on spec, tool quality, security and token cost, and command-line tools (experimental) on help and error convention</p>
+  <span class="meta"><span>⭐ 5</span><span>Rust</span></span>
+</a><a class="card" href="/s/Piyush01singh--skillpick.html">
+  <span class="name"><span class="owner">Piyush01singh/</span>skillpick</span>
+  <p>Search 1,200 agent skills locally from the CLI or MCP. Find and load guides for Claude Code, Codex, Cursor and more. No search API key required.</p>
+  <span class="meta"><span>⭐ 3</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/aryehlev--PeerHarness.html">
+  <span class="name"><span class="owner">aryehlev/</span>PeerHarness</span>
+  <p>Your team votes on how its AI coding agents behave. Correct Claude Code once, and PeerHarness turns it into a one-sentence rule (an Agent Skill) that a majority of your team votes in for every member&#x27;</p>
+  <span class="meta"><span>⭐ 33</span><span>Rust</span></span>
+</a><a class="card" href="/s/worldwonderer--hibernut.html">
+  <span class="name"><span class="owner">worldwonderer/</span>hibernut</span>
+  <p>Let old AI coding sessions hibernate. Wake them anytime. Back up Claude Code, Codex and Antigravity sessions to your own drive, and clear out the old ones.</p>
+  <span class="meta"><span>⭐ 5</span><span>Rust</span></span>
+</a><a class="card" href="/s/defmlr--acx.html">
+  <span class="name"><span class="owner">defmlr/</span>acx</span>
+  <p>In-memory local I/O (file, search, edit, exec) MCP server for coding agents.</p>
+  <span class="meta"><span>⭐ 4</span><span>Rust</span></span>
+</a><a class="card" href="/s/mprync--git-graft.html">
+  <span class="name"><span class="owner">mprync/</span>git-graft</span>
+  <p>Run hundreds of coding agents on one repository without filling your disk. A faster, lighter replacement for git worktree.</p>
+  <span class="meta"><span>⭐ 3</span><span>Rust</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>
