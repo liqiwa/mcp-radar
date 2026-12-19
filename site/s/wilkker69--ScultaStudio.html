@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>wilkker69/ScultaStudio — MCP Server | MCP Radar</title>
+<meta name="description" content="Native 3D editor for Windows built with Rust and wgpu. Modeling, UV editing, PBR materials, animation, real-time VFX and an optional MCP server. Sourc — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/wilkker69--ScultaStudio.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="wilkker69/ScultaStudio — MCP Server | MCP Radar">
+<meta property="og:description" content="Native 3D editor for Windows built with Rust and wgpu. Modeling, UV editing, PBR materials, animation, real-time VFX and an optional MCP server. Sourc — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "wilkker69/ScultaStudio", "description": "Native 3D editor for Windows built with Rust and wgpu. Modeling, UV editing, PBR materials, animation, real-time VFX and an optional MCP server. Source available.", "codeRepository": "https://github.com/wilkker69/ScultaStudio", "programmingLanguage": "Rust", "url": "https://mcp.liqiwa.com/s/wilkker69--ScultaStudio.html", "dateCreated": "2026-12-15"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">wilkker69/</span>ScultaStudio</h1>
+<p class="sub">Native 3D editor for Windows built with Rust and wgpu. Modeling, UV editing, PBR materials, animation, real-time VFX and an optional MCP server. Source available.</p>
+<div class="chips">
+  <div class="chip">⭐ <b>4</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/rust.html"><span class="lang-dot" style="--lang:#dea584"></span><b>Rust</b></a>
+  <div class="chip">momentum <b>▲ 13.3</b></div>
+  <div class="chip">created <b>2026-12-15</b></div>
+  <div class="chip">on radar since <b>2026-12-19</b></div>
+  
+</div>
+<div class="topics"><span class="topic">3d-editor</span><a class="topic" href="/topic/3d-modeling.html">3d-modeling</a><a class="topic" href="/topic/animation.html">animation</a><a class="topic" href="/topic/egui.html">egui</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/pbr.html">pbr</a><a class="topic" href="/topic/rust.html">rust</a><a class="topic" href="/topic/source-available.html">source-available</a><a class="topic" href="/topic/vfx.html">vfx</a><a class="topic" href="/topic/wgpu.html">wgpu</a><a class="topic" href="/topic/windows.html">windows</a></div>
+<a class="btn" href="https://github.com/wilkker69/ScultaStudio" rel="noopener">View on GitHub ↗</a>
+<h2>About ScultaStudio</h2><p class="sub">A native 3D editor for Windows. Inspect a mesh, export UV guides, animate a scene and preview particle effects in real time.</p><p class="sub">Download for Windows x64 · Quick start · Interface tour · Results · Recommended skills · Support · Português</p><p class="sub">Materials · Select a mesh in the Outliner, orbit the model and inspect its albedo, normal and packed ORM maps. The screenshots show the current Portuguese interface.</p><p class="sub">Scrub a clip and inspect a selected part as the assembly separates. Follow a particle from spawn to render while the effect runs in the viewport.</p><p class="sub">Download the 64-bit MSI · Release notes and checksum</p><p class="sub">Run the installer, then open Sculta Studio from the Start menu. Choose Sculta Studio - Lua de Iris for the animated demo. The installer runs per user and is currently unsigned, so Windows may show a warning. The optional MCP server, Forma runtime and FFmpeg are separate.</p><p class="sub">Build from source with Git, stable Rust, the Visual Studio C++ Build Tools and the Windows SDK. Use a graphics driver that supports DirectX 12 or Vulkan. Run these commands in PowerShell.</p><p class="sub">Try this first · In the VFX library, look under Na cena and click the eye beside Fogo lunar I. Watch the sparks disappear while the animated mesh keeps moving. Toggle the eye again to bring them back.</p><p class="sub">To open your own GLB, glTF or OBJ, run .\target\release\sculta-studio.exe --no-auto-load and choose Arquivo. Press Ctrl+K to find commands, F to frame a selection and Esc to clear it.</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/wilkker69--ScultaStudio.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/five-zombie--tessel.html">
+  <span class="name"><span class="owner">five-zombie/</span>tessel</span>
+  <p>Cross-platform Pure Rust desktop studio for Pixel, Voxel, Low-Poly &amp; Character creation with .glb export, Direct AI, and MCP support.</p>
+  <span class="meta"><span>⭐ 3</span><span>Rust</span></span>
+</a><a class="card" href="/s/leandrodaf--3d-new-era-ai.html">
+  <span class="name"><span class="owner">leandrodaf/</span>3d-new-era-ai</span>
+  <p>Open-source home design and floor plan editor in Rust (a Sweet Home 3D alternative) with a built-in MCP server: your AI agent draws walls, furnishes rooms, checks lighting and ergonomics, and renders </p>
+  <span class="meta"><span>⭐ 4</span><span>Rust</span></span>
+</a><a class="card" href="/s/OpenVFXStudio--Open-VFX-Studio.html">
+  <span class="name"><span class="owner">OpenVFXStudio/</span>Open-VFX-Studio</span>
+  <p>Make AI videos for free and edit them with your own agent. Open-source Hugging Face models for video, image, music and voice run on your PC, with no nodes, and your AI agent (Claude Code, Codex, Gemin</p>
+  <span class="meta"><span>⭐ 37</span><span>Rust</span></span>
+</a><a class="card" href="/s/sikandervsn--cuba.html">
+  <span class="name"><span class="owner">sikandervsn/</span>cuba</span>
+  <p>Extremely light, superfast parametric CAD. 26 MB, opens in under a second, runs on everyday laptops. Agent first (MCP) with a full GUI. Built in Rust.</p>
+  <span class="meta"><span>⭐ 33</span><span>Rust</span></span>
+</a><a class="card" href="/s/viczx1--viczx-sculpt.html">
+  <span class="name"><span class="owner">viczx1/</span>viczx-sculpt</span>
+  <p>Text-to-3D modelling engine for AI agents: scripts become textured, rigged glTF models. MCP server, no GPU, 5 MB, Rust.</p>
+  <span class="meta"><span>⭐ 21</span><span>Rust</span></span>
+</a><a class="card" href="/s/Namitjain07--Swift-Download-Manager.html">
+  <span class="name"><span class="owner">Namitjain07/</span>Swift-Download-Manager</span>
+  <p>Free, open-source download manager and accelerator for Windows, Linux and macOS: up to 32 connections per file, resume, queues, scheduler, browser add-on, web interface, Docker server, and Wi-Fi + Eth</p>
+  <span class="meta"><span>⭐ 15</span><span>Rust</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>geonodecom/antigravity-plugin — MCP Server | MCP Radar</title>
+<meta name="description" content="Geonode plugin for Google Antigravity: web search, page extraction, mapping and crawling through the hosted Geonode MCP server — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/geonodecom--antigravity-plugin.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="geonodecom/antigravity-plugin — MCP Server | MCP Radar">
+<meta property="og:description" content="Geonode plugin for Google Antigravity: web search, page extraction, mapping and crawling through the hosted Geonode MCP server — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "geonodecom/antigravity-plugin", "description": "Geonode plugin for Google Antigravity: web search, page extraction, mapping and crawling through the hosted Geonode MCP server", "codeRepository": "https://github.com/geonodecom/antigravity-plugin", "programmingLanguage": "Unknown", "url": "https://mcp.liqiwa.com/s/geonodecom--antigravity-plugin.html", "dateCreated": "2026-12-18"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">geonodecom/</span>antigravity-plugin</h1>
+<p class="sub">Geonode plugin for Google Antigravity: web search, page extraction, mapping and crawling through the hosted Geonode MCP server</p>
+<div class="chips">
+  <div class="chip">⭐ <b>5</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  
+  <div class="chip">momentum <b>▲ 50.0</b></div>
+  <div class="chip">created <b>2026-12-18</b></div>
+  <div class="chip">on radar since <b>2026-12-19</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/antigravity.html">antigravity</a><a class="topic" href="/topic/antigravity-plugin.html">antigravity-plugin</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/web-scraping.html">web-scraping</a></div>
+<a class="btn" href="https://github.com/geonodecom/antigravity-plugin" rel="noopener">View on GitHub ↗</a><a class="btn ghost" href="https://geonode.com/integrations/antigravity" rel="noopener nofollow">Homepage ↗</a>
+<h2>About antigravity-plugin</h2><p class="sub">Give Antigravity web search and content collection tools. Extract pages, discover URLs, crawl sites and run batches for research and downstream analysis. The plugin connects the Antigravity app, CLI and IDE to the hosted Geonode MCP server at https://mcp.geonode.com/mcp. It is a manifest and an MCP connection, with no local code, scripts or dependencies.</p><p class="sub">The plugin is enabled right after installation. Its server appears as geonodegeonode in /mcp.</p><p class="sub">- Without signing in, limited keyless page extraction works: the extract tool fetches one page at a time. - After you sign in with your Geonode account, every tool is available within your plan: search, extract, map, crawl, batch and their job tools, plus statistics for usage. Create a free Geonode account if you do not have one.</p><p class="sub">- CLI: run /plugin, expand geonode under Installed and choose Sign in, or run /mcp, select geonodegeonode, press Enter and choose Authenticate. Sign in to Geonode in the browser, then paste the authorization code into the terminal. - App and IDE: open Customizations, then Installed, and click Authenticate next to the Geonode server.</p><p class="sub">Antigravity stores the sign-in token and refreshes it. To disconnect, choose Sign Out in the same menu.</p><p class="sub">- &quot;Fetch https://example.com and summarize what is on the page.&quot; - &quot;Search the web for the latest Python release notes and give me the links.&quot; - &quot;Map https://docs.example.com and list the pages about authentication.&quot;</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/geonodecom--antigravity-plugin.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/zou172866--Antigravity-agy-dart.html">
+  <span class="name"><span class="owner">zou172866/</span>Antigravity-agy-dart</span>
+  <p>Google Antigravity plugin that improves cache hits, keeps cache warm automatically, protects context quota, shows live context usage, rescues crashed sessions, and saves tokens.</p>
+  <span class="meta"><span>⭐ 195</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/keli-wen--cospan.html">
+  <span class="name"><span class="owner">keli-wen/</span>cospan</span>
+  <p>Unified orchestration across coding agents — connect Antigravity, Codex, Claude Code, and DeepSeek Harness through one async delegation protocol.</p>
+  <span class="meta"><span>⭐ 42</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/YanisYK--foxswarm.html">
+  <span class="name"><span class="owner">YanisYK/</span>foxswarm</span>
+  <p>Reframe &amp; sharpen prompts, run 2 to 50+ parallel AI specialists, and ship verified output through an independent Jury for Antigravity.</p>
+  <span class="meta"><span>⭐ 24</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/Wlaeg--antigravity-pet.html">
+  <span class="name"><span class="owner">Wlaeg/</span>antigravity-pet</span>
+  <p>Native Windows &amp; macOS pixel-art desktop companion for Google Antigravity — 8+ pets, standalone 5-tab settings window, 11-locale i18n, live GitHub updates, 1-image custom pets &amp; zero runtime dependenc</p>
+  <span class="meta"><span>⭐ 9</span><span>HTML</span></span>
+</a><a class="card" href="/s/lowdevco--System-Operator.html">
+  <span class="name"><span class="owner">lowdevco/</span>System-Operator</span>
+  <p>System Operator - hybrid task routing with a local Windows UI Automation MCP server using CLI/files and browser tools first, and stepping in with background first desktop control</p>
+  <span class="meta"><span>⭐ 8</span><span>Python</span></span>
+</a><a class="card" href="/s/kks2385--antigravity-codex-pair.html">
+  <span class="name"><span class="owner">kks2385/</span>antigravity-codex-pair</span>
+  <p>Antigravity × Codex 搭档（双向协作）｜Bidirectional bridge between Antigravity (Gemini) and Codex (GPT) with live thread links, isolated Git drafts, code review, and a bilingual MCP App console.</p>
+  <span class="meta"><span>⭐ 5</span><span>JavaScript</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

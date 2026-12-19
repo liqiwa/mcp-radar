@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>byJoey/ghost-mac-mcp — MCP Server | MCP Radar</title>
+<meta name="description" content="macOS MCP server for background app control without stealing your mouse cursor or window focus — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/byJoey--ghost-mac-mcp.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="byJoey/ghost-mac-mcp — MCP Server | MCP Radar">
+<meta property="og:description" content="macOS MCP server for background app control without stealing your mouse cursor or window focus — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "byJoey/ghost-mac-mcp", "description": "macOS MCP server for background app control without stealing your mouse cursor or window focus", "codeRepository": "https://github.com/byJoey/ghost-mac-mcp", "programmingLanguage": "Swift", "url": "https://mcp.liqiwa.com/s/byJoey--ghost-mac-mcp.html", "dateCreated": "2026-12-18"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">byJoey/</span>ghost-mac-mcp</h1>
+<p class="sub">macOS MCP server for background app control without stealing your mouse cursor or window focus</p>
+<div class="chips">
+  <div class="chip">⭐ <b>5</b> stars</div>
+  <div class="chip">⑂ <b>1</b> forks</div>
+  <a class="chip" href="/lang/swift.html"><span class="lang-dot" style="--lang:#F05138"></span><b>Swift</b></a>
+  <div class="chip">momentum <b>▲ 52.0</b></div>
+  <div class="chip">created <b>2026-12-18</b></div>
+  <div class="chip">on radar since <b>2026-12-19</b></div>
+  
+</div>
+
+<a class="btn" href="https://github.com/byJoey/ghost-mac-mcp" rel="noopener">View on GitHub ↗</a>
+<h2>About ghost-mac-mcp</h2><p class="sub">你在 Mac 上写东西，AI 在另一个窗口填表。GhostMac 通过 MCP 把点击、输入和滚动送到指定窗口，默认不移动你的鼠标。想把工作窗口挪出视线，可以给它开一块虚拟副屏。</p><p class="sub">下面是 GhostMac 在副屏的测试窗口里输入行程清单时的画面。右上角会显示它正在做什么。</p><p class="sub">适用于 Apple 芯片的 Mac，macOS 14 或更高版本。把下面这段话发给能在本机执行命令的 AI：</p><p class="sub">已经让 AI 装好主程序？只操作桌面的话，到这里就可以用了。要操作浏览器，接着看安装 Chrome 扩展。</p><p class="sub">1. 从 GitHub Releases 下载 ghost-mac-mcp-macos-arm64.tar.gz 和 ghost-mac-mcp-macos-arm64.tar.gz.sha256。不要选 Source code。 2. 假设两个文件都在「下载」文件夹，首次安装在终端执行下面的命令。校验失败就停，不会解压。已有 GhostMac 目录时，先按升级说明备份。</p><p class="sub">3. 复制终端最后输出的路径，替换下面的 command。如果已有 mcpServers，只添加里面的 ghost-mac。</p><p class="sub">4. 重启 MCP 客户端，调用 checkpermissions。打开「系统设置」里的「隐私与安全性」，给启动 GhostMac 的客户端或终端授予所需权限。桌面操作用「辅助功能」，截图用「屏幕与系统录音」。</p><p class="sub">菜单栏、24 个工具的说明和报错跟随 macOS 首选语言。要指定中文，在 command 同级加上 &quot;env&quot;: {&quot;GHOSTMACLANG&quot;: &quot;zh&quot;}，英文用 en。Chrome 扩展跟随浏览器语言，支持简体中文、繁体中文和英文。</p><p class="sub">扩展已经放在发行包里，不用去商店搜索。需要 Google Chrome 120 或更高版本。只在你想让 MCP 客户端访问的 Chrome 用户配置里安装，一次连接一个配置。</p><p class="sub">看到「已安装」和一个以 com.ghostmac.bridge.json 结尾的路径，就可以去 Chrome 了。这个 JSON 文件不是下一步要选的扩展目录。</p><p class="sub">把 chrome://extensions 粘贴到 Chrome 地址栏，按回车。打开右上角的「开发者模式」，再点左上角的「加载未打包的扩展程序」。有些版本叫「加载已解压的扩展程序」。</p><p class="sub">在文件选择窗口按 Command + Shift + G，粘贴下面的路径，按回车，再点「选择」。如果你安装在别处，粘贴 AI 给出的实际路径。</p><p class="sub">选的是包含 manifest.json 的整个文件夹。不要选压缩包、上一级 GhostMac 目录或单个文件。安装成功后，扩展列表里会多出「GhostMac 桥接器」卡片。不要把这个文件夹移走。</p><p class="sub">点 Chrome 工具栏上的拼图图标，打开「GhostMac 桥接器」。右上角应显示绿色的「已连接」。下方暂无任务是正常的。</p><p class="sub">应该能读到 Example Domain，Chrome 里会多出「检查扩展」这一组。也可以调用 checkpermissions，确认 chromeextensionconnected 是 true。</p><p class="sub">连不上时，先等 30 秒，再点「重新连接」。如果还没连上，确认第 1 步运行的程序和 MCP 客户端的 command 指向同一份文件，然后在 chrome://extensions 点 GhostMac 卡片上的重新加载按钮。分别编译的程序即使版本号相同，签名哈希也可能不同。</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/byJoey--ghost-mac-mcp.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/JosssphZhou--poki.html">
+  <span class="name"><span class="owner">JosssphZhou/</span>poki</span>
+  <p>Let AI agents operate a real iPhone. Local MCP server and agent, no jailbreak, no extra hardware.</p>
+  <span class="meta"><span>⭐ 947</span><span>Swift</span></span>
+</a><a class="card" href="/s/missuo--tamio.html">
+  <span class="name"><span class="owner">missuo/</span>tamio</span>
+  <p>Native SSH client for macOS: Ghostty terminal, dual-pane SFTP, live server status, E2EE iCloud sync and an MCP server for agents.</p>
+  <span class="meta"><span>⭐ 97</span><span>Swift</span></span>
+</a><a class="card" href="/s/haplollc--Vesalius.html">
+  <span class="name"><span class="owner">haplollc/</span>Vesalius</span>
+  <p>A map of your codebase for Claude Code: an on-device code graph with an MCP server, a CLI, a Mac app and a VS Code extension.</p>
+  <span class="meta"><span>⭐ 79</span><span>Swift</span></span>
+</a><a class="card" href="/s/dongnguyenvie--BashCut.html">
+  <span class="name"><span class="owner">dongnguyenvie/</span>BashCut</span>
+  <p>Native macOS video editor that coding agents can drive: everything the UI does, Claude Code and Codex can do through the bashcut CLI or MCP server. Layered timeline, captions, voiceover, plugins.</p>
+  <span class="meta"><span>⭐ 55</span><span>Swift</span></span>
+</a><a class="card" href="/s/metedata--Remarc.html">
+  <span class="name"><span class="owner">metedata/</span>Remarc</span>
+  <p>Your feedback layer for AI collaboration. Point at anything on your Mac - text, screenshots, web elements, or voice - and your agent reads and resolves your comments over MCP.</p>
+  <span class="meta"><span>⭐ 48</span><span>Swift</span></span>
+</a><a class="card" href="/s/lcandy2--sim-agentation.html">
+  <span class="name"><span class="owner">lcandy2/</span>sim-agentation</span>
+  <p>Annotate a running iOS simulator in your browser, and hand the notes to your coding agent.</p>
+  <span class="meta"><span>⭐ 45</span><span>Swift</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

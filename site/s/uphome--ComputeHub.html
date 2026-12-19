@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>uphome/ComputeHub — MCP Server | MCP Radar</title>
+<meta name="description" content="A lightweight, self-hosted GPU dashboard for multiple servers. Monitor NVIDIA GPUs over SSH and let AI coding assistants discover available resources  — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/uphome--ComputeHub.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="uphome/ComputeHub — MCP Server | MCP Radar">
+<meta property="og:description" content="A lightweight, self-hosted GPU dashboard for multiple servers. Monitor NVIDIA GPUs over SSH and let AI coding assistants discover available resources  — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "uphome/ComputeHub", "description": "A lightweight, self-hosted GPU dashboard for multiple servers. Monitor NVIDIA GPUs over SSH and let AI coding assistants discover available resources via MCP. No server-side installation required.", "codeRepository": "https://github.com/uphome/ComputeHub", "programmingLanguage": "Go", "url": "https://mcp.liqiwa.com/s/uphome--ComputeHub.html", "dateCreated": "2026-12-18"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">uphome/</span>ComputeHub</h1>
+<p class="sub">A lightweight, self-hosted GPU dashboard for multiple servers. Monitor NVIDIA GPUs over SSH and let AI coding assistants discover available resources via MCP. No server-side installation required.</p>
+<div class="chips">
+  <div class="chip">⭐ <b>3</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/go.html"><span class="lang-dot" style="--lang:#00ADD8"></span><b>Go</b></a>
+  <div class="chip">momentum <b>▲ 30.0</b></div>
+  <div class="chip">created <b>2026-12-18</b></div>
+  <div class="chip">on radar since <b>2026-12-19</b></div>
+  
+</div>
+<div class="topics"><span class="topic">gpu-monitoring</span><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/nvidia.html">nvidia</a><a class="topic" href="/topic/ssh.html">ssh</a></div>
+<a class="btn" href="https://github.com/uphome/ComputeHub" rel="noopener">View on GitHub ↗</a>
+<h2>About ComputeHub</h2><p class="sub">One dashboard for your GPUs. One tool for your AI. 一个看板掌握所有 GPU，一个工具让 AI 感知算力。</p><p class="sub">ComputeHub 通过 SSH 把多台 Linux 服务器的 NVIDIA GPU 使用情况汇总到本地看板。你可以直接查看每张卡的负载和剩余显存，也可以在任意项目里通过只读 MCP 工具让 Codex 帮你选卡。</p><p class="sub">找一台有两张空闲 GPU 的服务器，每张至少剩 48 GiB 显存。优先选过去 5 分钟负载低的，给我机器名和卡号。</p><p class="sub">每台服务器只需一条 SSH 长连接。看板和所有 MCP 客户端共享最近 5 分钟的采样数据，多个项目同时查询也不会增加 SSH 连接。</p><p class="sub">快速体验 · 连接服务器 · 接入 Codex · 安全边界 · MIT 许可证 · English</p><p class="sub">在打开看板的电脑上下载对应的 Release。无需在 GPU 服务器上放置这些文件。</p><p class="sub">系统 Intel / AMD 64 位 ARM64 --- --- --- Windows Windows x64 Windows ARM64 Linux Linux x64 Linux ARM64 macOS Intel Mac Apple 芯片</p><p class="sub">- Windows 把下载的文件放在固定目录，双击运行。保留终端窗口，按 Ctrl+C 可停止服务。 - Linux / macOS 在下载目录执行 chmod +x ComputeHub-linux-amd64，然后执行 ./ComputeHub-linux-amd64。两条命令中的文件名都要换成你实际下载的版本。</p><p class="sub">程序会打开 本机看板。首次使用请连接服务器。重复启动同端口、同模式的程序会打开已有实例。使用 --no-open 可关闭自动打开浏览器。Release 附有 SHA-256 校验清单，当前发布文件未做平台代码签名。</p><p class="sub">只想看效果？ 在终端给程序加上 --mock --port 8731 参数。例如在 Windows 下载目录运行 .\ComputeHub-windows-amd64.exe --mock --port 8731。</p><p class="sub">在仓库根目录用 Go 1.26 或更高版本构建。网页、采集器和 MCP 客户端都打包在同一个可执行文件里，无需 Node.js、数据库或本机 GPU。</p><p class="sub">打开 演示看板，点击 atlas-01。详情页把空闲的 GPU 2 和 GPU 6 排在最前面。GPU 3 虽然也有超过 48 GiB 可用显存，但已有任务在运行，因此不满足上面的空闲条件。</p><p class="sub">演示模式不读取 SSH 配置，也不连接服务器。按 Ctrl+C 退出。需要同时运行真实看板时，保留演示端口 8731 即可。</p><p class="sub">本机需要系统 OpenSSH 才能导入配置或用密钥登录。远端需要 Linux、可读的 /proc、Python 3.6+ 标准库、NVIDIA 驱动以及 NVML 或 nvidia-smi。无需安装 Python 包、申请 sudo 权限或部署常驻服务。</p><p class="sub">1. 启动下载的程序或源码构建产物，打开 服务器页。使用链接中的 127.0.0.1。 2. 点击 导入 SSH 配置，从 ~/.ssh/config 勾选直连节点，或者点 添加服务器 手填地址、端口和用户名。首次管理时，在 Windows 系统弹窗或启动程序的终端核对网页上的六位编号。 3. 首次连接某台主机时，先在终端用 SSH 连接并向管理员核对主机指纹。确认后点击看板里的 连接，选择本机密钥、SSH 代理或账号密码。 4. 在 集群总览 查看所有节点，点开服务器检查显存和进程。我的任务 按各节点的登录账号筛选。</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/uphome--ComputeHub.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/minewefu--afterglow.html">
+  <span class="name"><span class="owner">minewefu/</span>afterglow</span>
+  <p>Open-source tuning and monitoring for NVIDIA RTX GPUs - overclocking, measured V/F curve undervolting, per-fan curves, RTSS-free FPS metrics, an error-checked stability lab, per-game profiles, and an </p>
+  <span class="meta"><span>⭐ 3</span><span>C#</span></span>
+</a><a class="card" href="/s/mikekosulin--kanareika.html">
+  <span class="name"><span class="owner">mikekosulin/</span>kanareika</span>
+  <p>A terminal UI (TUI) for agentless, read-only security audit of Linux servers over SSH: CVEs (Trivy, KEV, EPSS), SSH access, exposed ports, host health, ranked by what to patch first, with rollback-rea</p>
+  <span class="meta"><span>⭐ 6</span><span>Go</span></span>
+</a><a class="card" href="/s/omaekumiko2-create--kru.html">
+  <span class="name"><span class="owner">omaekumiko2-create/</span>kru</span>
+  <p>Local-first MCP password and credential manager for AI agents. Use passwords, API keys, SSH identities, and TOTP without exposing hidden plaintext to the model.</p>
+  <span class="meta"><span>⭐ 88</span><span>Rust</span></span>
+</a><a class="card" href="/s/pierlink--Pierlink.html">
+  <span class="name"><span class="owner">pierlink/</span>Pierlink</span>
+  <p>Windows workbench for remote development across many servers: terminals, file sync and AI (MCP) access · Windows 多服务器远程开发工作台</p>
+  <span class="meta"><span>⭐ 21</span><span>Rust</span></span>
+</a><a class="card" href="/s/termlet--termlet.html">
+  <span class="name"><span class="owner">termlet/</span>termlet</span>
+  <p>轻巧的 SSH 终端，AI 也能安全上手 · The lightweight SSH client your AI can safely use</p>
+  <span class="meta"><span>⭐ 21</span><span>Rust</span></span>
+</a><a class="card" href="/s/xtermium--xtermium.html">
+  <span class="name"><span class="owner">xtermium/</span>xtermium</span>
+  <p>Terminal and session manager for Windows, Linux and Mac: SSH, SFTP, RDP, VNC, telnet, serial, WinRM, BMC consoles and tunnels in tabs and split panes. Encrypted on disk, with an MCP server and CLI so </p>
+  <span class="meta"><span>⭐ 13</span><span>Rust</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

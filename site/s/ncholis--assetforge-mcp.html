@@ -97,7 +97,7 @@ padding:9px 18px;font-size:14px;cursor:pointer}
   <div class="chip">on radar since <b>2026-12-12</b></div>
   <div class="chip">star trend <b>3 → 4</b> since 2026-12-12</div>
 </div>
-<div class="topics"><a class="topic" href="/topic/3d.html">3d</a><a class="topic" href="/topic/ai-agents.html">ai-agents</a><a class="topic" href="/topic/cli.html">cli</a><span class="topic">glb</span><a class="topic" href="/topic/gltf.html">gltf</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><span class="topic">mesh-optimization</span><span class="topic">mesh-simplification</span><span class="topic">meshoptimizer</span><a class="topic" href="/topic/model-context-protocol.html">model-context-protocol</a><a class="topic" href="/topic/roblox.html">roblox</a><a class="topic" href="/topic/rust.html">rust</a></div>
+<div class="topics"><a class="topic" href="/topic/3d.html">3d</a><a class="topic" href="/topic/ai-agents.html">ai-agents</a><a class="topic" href="/topic/cli.html">cli</a><a class="topic" href="/topic/glb.html">glb</a><a class="topic" href="/topic/gltf.html">gltf</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><span class="topic">mesh-optimization</span><span class="topic">mesh-simplification</span><span class="topic">meshoptimizer</span><a class="topic" href="/topic/model-context-protocol.html">model-context-protocol</a><a class="topic" href="/topic/roblox.html">roblox</a><a class="topic" href="/topic/rust.html">rust</a></div>
 <a class="btn" href="https://github.com/ncholis/assetforge-mcp" rel="noopener">View on GitHub ↗</a><a class="btn ghost" href="https://crates.io/crates/assetforge-mcp" rel="noopener nofollow">Homepage ↗</a>
 <h2>About assetforge-mcp</h2><p class="sub">assetforge-mcp inspects, validates and simplifies .glb, .gltf and .obj files in milliseconds from a single native binary: no Blender, no GPU, no Python. Run it as a CLI in your build pipeline, or as an MCP server so an AI agent can check and fix 3D assets on its own.</p><p class="sub">Left: original. Right: assetforge-mcp optimize output, rendered in Blender with the same camera and lighting.</p><p class="sub">Model Triangles Size Command Visual result -----------------:-----:------------------------ ToyCar 108,936 → 12,337 5.2 → 2.2 MB --ratio 0.087 --max-texture 1024 Practically identical Rock cliff 194,080 → 9,703 8.0 → 2.8 MB --ratio 0.05 --max-texture 1024 Same with textures; fine cracks gone from the bare mesh Power poles 200,610 → 6,736 11.8 → 5.2 MB --ratio 0.05 --max-texture 1024 --aggressive Broken: thin poles disappear</p><p class="sub">The default mode protects the shape and may stop above the requested ratio (ToyCar was asked for 8.7% and kept 11.3%). --aggressive always pushes further and suits only objects seen from far away.</p><p class="sub">Across 648 real-world .glb/.gltf files, all 648 could be inspected.</p><p class="sub">Models: ToyCar from the Khronos glTF Sample Assets, the others from Poly Haven, all CC0.</p><p class="sub">- Inspect: vertices, triangles, meshes, materials, world-space bounding box in meters (node transforms applied), every texture with size and MIME type. - Detect anomalies: empty meshes, degenerate triangles, out-of-range indices, NaN positions, zero-volume bounds, unreadable textures. - Validate against Roblox, three.js or Unity budgets. Exit code 0 on pass, 1 on fail: drop it into CI. - Optimize: meshoptimizer simplification to a</p><p class="sub"><i>From the project README.</i></p>
 <h2>Maintaining this server?</h2>
@@ -110,8 +110,8 @@ padding:9px 18px;font-size:14px;cursor:pointer}
   <span class="meta"><span>⭐ 1106</span><span>Rust</span></span>
 </a><a class="card" href="/s/rustyardorg--rustyard.html">
   <span class="name"><span class="owner">rustyardorg/</span>rustyard</span>
-  <p>Free, open-source app store and package manager for Rust apps. Find Rust alternatives to programs you use (VS Code → Zed, grep → ripgrep) and install them on Windows, macOS and Linux. Includes an MCP </p>
-  <span class="meta"><span>⭐ 234</span><span>Rust</span></span>
+  <p>Free, open-source app store and package manager for Rust apps. Includes an MCP server for AI agents, a REST API and an open registry.</p>
+  <span class="meta"><span>⭐ 460</span><span>Rust</span></span>
 </a><a class="card" href="/s/emanuele-em--kanzo.html">
   <span class="name"><span class="owner">emanuele-em/</span>kanzo</span>
   <p>Self-hosted kanban for humans and agents. One 4 MB binary, starts in 2 ms, zero setup.</p>
@@ -120,14 +120,14 @@ padding:9px 18px;font-size:14px;cursor:pointer}
   <span class="name"><span class="owner">hridaya423/</span>phonedriver</span>
   <p>Open-source MCP server and CLI that lets AI agents like Claude Code see and control Android and iOS phones.</p>
   <span class="meta"><span>⭐ 48</span><span>Rust</span></span>
+</a><a class="card" href="/s/viczx1--viczx-sculpt.html">
+  <span class="name"><span class="owner">viczx1/</span>viczx-sculpt</span>
+  <p>Text-to-3D modelling engine for AI agents: scripts become textured, rigged glTF models. MCP server, no GPU, 5 MB, Rust.</p>
+  <span class="meta"><span>⭐ 21</span><span>Rust</span></span>
 </a><a class="card" href="/s/DesignWithTommy--6to5m.html">
   <span class="name"><span class="owner">DesignWithTommy/</span>6to5m</span>
   <p>GTA VI (Xbox Series X|S) to GTA V / FiveM converter: pure-Rust CLI + MCP server for RPF9, BCPack, ydr/ytd/ybn/ymap</p>
   <span class="meta"><span>⭐ 20</span><span>Rust</span></span>
-</a><a class="card" href="/s/viczx1--viczx-sculpt.html">
-  <span class="name"><span class="owner">viczx1/</span>viczx-sculpt</span>
-  <p>Text-to-3D modelling engine for AI agents: scripts become textured, rigged glTF models. MCP server, no GPU, 5 MB, Rust.</p>
-  <span class="meta"><span>⭐ 16</span><span>Rust</span></span>
 </a>
 
 
