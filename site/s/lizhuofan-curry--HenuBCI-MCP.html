@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>lizhuofan-curry/HenuBCI-MCP — MCP Server | MCP Radar</title>
+<meta name="description" content="🤖 面向 Codex 等 AI 客户端和终端的本地 MCP 服务。43 项基础工具可查课表、搜附件和写周报。任务模式共 54 项，支持布置、分工、提交、验收、完成和重新开启任务，由本人在网站逐项确认。 — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/lizhuofan-curry--HenuBCI-MCP.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="lizhuofan-curry/HenuBCI-MCP — MCP Server | MCP Radar">
+<meta property="og:description" content="🤖 面向 Codex 等 AI 客户端和终端的本地 MCP 服务。43 项基础工具可查课表、搜附件和写周报。任务模式共 54 项，支持布置、分工、提交、验收、完成和重新开启任务，由本人在网站逐项确认。 — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "lizhuofan-curry/HenuBCI-MCP", "description": "🤖 面向 Codex 等 AI 客户端和终端的本地 MCP 服务。43 项基础工具可查课表、搜附件和写周报。任务模式共 54 项，支持布置、分工、提交、验收、完成和重新开启任务，由本人在网站逐项确认。", "codeRepository": "https://github.com/lizhuofan-curry/HenuBCI-MCP", "programmingLanguage": "Python", "url": "https://mcp.liqiwa.com/s/lizhuofan-curry--HenuBCI-MCP.html", "dateCreated": "2026-12-19"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">lizhuofan-curry/</span>HenuBCI-MCP</h1>
+<p class="sub">🤖 面向 Codex 等 AI 客户端和终端的本地 MCP 服务。43 项基础工具可查课表、搜附件和写周报。任务模式共 54 项，支持布置、分工、提交、验收、完成和重新开启任务，由本人在网站逐项确认。</p>
+<div class="chips">
+  <div class="chip">⭐ <b>3</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/python.html"><span class="lang-dot" style="--lang:#3572A5"></span><b>Python</b></a>
+  <div class="chip">momentum <b>▲ 30.0</b></div>
+  <div class="chip">created <b>2026-12-19</b></div>
+  <div class="chip">on radar since <b>2026-12-20</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/ai-assistant.html">ai-assistant</a><a class="topic" href="/topic/cli.html">cli</a><a class="topic" href="/topic/codex.html">codex</a><span class="topic">daily-briefing</span><a class="topic" href="/topic/fastmcp.html">fastmcp</a><a class="topic" href="/topic/full-text-search.html">full-text-search</a><a class="topic" href="/topic/linux.html">linux</a><a class="topic" href="/topic/macos.html">macos</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/model-context-protocol.html">model-context-protocol</a><a class="topic" href="/topic/ocr.html">ocr</a><a class="topic" href="/topic/pdf.html">pdf</a><a class="topic" href="/topic/python.html">python</a><span class="topic">scheduling</span><a class="topic" href="/topic/stdio.html">stdio</a><a class="topic" href="/topic/task-management.html">task-management</a><a class="topic" href="/topic/terminal.html">terminal</a><span class="topic">weekly-report</span></div>
+<a class="btn" href="https://github.com/lizhuofan-curry/HenuBCI-MCP" rel="noopener">View on GitHub ↗</a>
+<h2>About HenuBCI-MCP</h2><p class="sub">macOS / Linux · Python 3.11+ · 本机 stdio 默认 43 项基础工具，任务模式共 54 项。</p><p class="sub">想做什么 可以这样说 --- --- 安排工作 查本周课表和待交任务，找两个连续 60 分钟的空档。 布置与分配 核对我选的两位成员，让他们分别整理记录和复核，生成明天 18 点截止的任务预览。 提交成果 把我刚上传的附件和这段说明放入本轮提交预览，告诉我将提交第几版。 验收与完成 列出我能验收的最新成果，检查通过后是否会自动完成。 重新开启 先核对我能否重开任务，预览新一轮执行名单、分工和截止时间，告诉我会通知几人。 跟进变化 搜索我指定的任务附件，标出来源和页码，再汇总本周提交与验收情况。</p><p class="sub">🔄 从 v0.7.0 升级 将客户端和登录程序一起切到新目录。使用工具白名单时加入 preparereopentask。站点需支持 canReopen。重开保留原轮历史，由本人确认后开启新一轮。查看重开步骤和支持范围</p><p class="sub">下载上方 ZIP 和校验文件，安装 uv。macOS 在下载目录执行以下命令，Linux 将第一行的 shasum -a 256 换成 sha256sum。校验成功后再解压到新目录。</p><p class="sub">无需账号即可体验模拟查询。按 b 看简报，w 看周报，8 查单项工具。从 v0.6.0 升级请手动下载，旧版更新器不识别新版分目录结构。保留旧目录和客户端配置，详见升级与回退。</p><p class="sub">1. 确认站点已支持任务预览。在项目目录运行 ./控制中心.command --tasks，按 1 核对地址并登录，保持窗口开启。 2. 终端按 t 输入 permissions，或在另一终端运行 ./henubci.command --help。AI 客户端用同一目录的 Python 启动 server.py --tasks，也可在 Mac 运行 ./Codex查询.command 选 3。 3. 查看预览后，本人在独立浏览器会话核对账号、名单、正文、版本及通知范围，选择确认或拒绝。只有回执为 done 才表示已执行。</p><p class="sub">预览会将草稿发送至网站，10 分钟内有效。附件由本人在浏览器选取并上传。禁止把凭据交给 AI 或让 AI 代为确认。普通登录与模拟模式不会启用任务操作。</p><p class="sub">任务工具与终端示例 · Codex 和 JSON 配置 · 43 项基础工具 · 图形中心 · 远程授权设计</p><p class="sub">位置 内容 --- --- 根目录 MCP 服务、登录、终端和桌面启动入口，依赖锁文件及双击脚本 tasks 任务预览、回执、关注与变化追踪 schedule 课表排期、周报及工作统计 attachments 附件预览、全文检索、OCR 与本机缓存 runtime · ui 版本更新、调用统计与可选桌面界面 macos · examples Apple Vision 和离线模拟数据 tests · docs 回归测试与使用文档</p><p class="sub">安装依赖后运行 .venv/bin/python -m unittest -v 和 .venv/bin/python console.py --demo。真实账号需要兼容的 HenuBCI 站点。测试使用模拟数据，不会操作正式任务。</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/lizhuofan-curry--HenuBCI-MCP.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/0PeterAdel--free-device-to-mcp.html">
+  <span class="name"><span class="owner">0PeterAdel/</span>free-device-to-mcp</span>
+  <p>Connect ChatGPT to your own computer with a self-hosted MCP bridge: terminal commands, project files, screenshots, workspaces and local approvals. No extra model API key.</p>
+  <span class="meta"><span>⭐ 3</span><span>Python</span></span>
+</a><a class="card" href="/s/00200200--usagetrim.html">
+  <span class="name"><span class="owner">00200200/</span>usagetrim</span>
+  <p>Keep the signal. Cut the noise. Local CLI + MCP — fold verbose tool output for Claude Code, Codex, Cursor &amp; Desktop.</p>
+  <span class="meta"><span>⭐ 11</span><span>Python</span></span>
+</a><a class="card" href="/s/iflytek--dolphin-mcp-pilot.html">
+  <span class="name"><span class="owner">iflytek/</span>dolphin-mcp-pilot</span>
+  <p>Production-ready MCP server that lets AI agents build, schedule, run and recover Apache DolphinScheduler data pipelines - 53+ tools, beyond read-only.</p>
+  <span class="meta"><span>⭐ 7</span><span>Python</span></span>
+</a><a class="card" href="/s/kdev1966--Handoff-CLI.html">
+  <span class="name"><span class="owner">kdev1966/</span>Handoff-CLI</span>
+  <p>Shared, persistent memory for your AI coding assistants (Claude Code, Copilot, Cursor, Gemini CLI, Codex…): a local MCP server and CLI that hand work over between tools automatically.</p>
+  <span class="meta"><span>⭐ 7</span><span>Python</span></span>
+</a><a class="card" href="/s/dontpayfull--AInotate.html">
+  <span class="name"><span class="owner">dontpayfull/</span>AInotate</span>
+  <p>Annotated screenshots for AI agents: Skitch-style arrows, numbered steps, boxes, labels, solid redaction</p>
+  <span class="meta"><span>⭐ 6</span><span>Python</span></span>
+</a><a class="card" href="/s/tsahospital-beep--wa-mcp.html">
+  <span class="name"><span class="owner">tsahospital-beep/</span>wa-mcp</span>
+  <p>WhatsApp MCP server for Claude, Cursor and other AI agents. Search, read and send WhatsApp messages, transcribe voice notes, read images and files. Local, encrypted, self-hosted.</p>
+  <span class="meta"><span>⭐ 5</span><span>Python</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

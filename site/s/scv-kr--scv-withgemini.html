@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>scv-kr/scv-withgemini — MCP Server | MCP Radar</title>
+<meta name="description" content="TypeScript MCP server bridging agy and Gemini Agent — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/scv-kr--scv-withgemini.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="scv-kr/scv-withgemini — MCP Server | MCP Radar">
+<meta property="og:description" content="TypeScript MCP server bridging agy and Gemini Agent — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "scv-kr/scv-withgemini", "description": "TypeScript MCP server bridging agy and Gemini Agent", "codeRepository": "https://github.com/scv-kr/scv-withgemini", "programmingLanguage": "TypeScript", "url": "https://mcp.liqiwa.com/s/scv-kr--scv-withgemini.html", "dateCreated": "2026-12-18"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">scv-kr/</span>scv-withgemini</h1>
+<p class="sub">TypeScript MCP server bridging agy and Gemini Agent</p>
+<div class="chips">
+  <div class="chip">⭐ <b>3</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/typescript.html"><span class="lang-dot" style="--lang:#3178c6"></span><b>TypeScript</b></a>
+  <div class="chip">momentum <b>▲ 30.0</b></div>
+  <div class="chip">created <b>2026-12-18</b></div>
+  <div class="chip">on radar since <b>2026-12-20</b></div>
+  
+</div>
+
+<a class="btn" href="https://github.com/scv-kr/scv-withgemini" rel="noopener">View on GitHub ↗</a>
+<h2>About scv-withgemini</h2><p class="sub">로컬 MCP 클라이언트와 Gemini Agent를 연결하는 TypeScript 서버입니다. 로컬은 stdio, Gemini는 OAuth PKCE와 Streamable HTTP를 사용합니다. 선택 사항인 Gmail 알림에는 고정된 제목과 안내문만 들어갑니다.</p><p class="sub">Linux에서 Node.js 22.13 이상, npm, Git이 필요합니다. 원활한 설치와 연결을 위해 사전에 cloudflared 설치 및 cloudflared tunnel login, Gmail 알림을 사용할 경우 gcloud CLI 설치 및 gcloud auth login을 완료해 두는 것을 권장합니다.</p><p class="sub">npx --allow-git=all -y github:scv-kr/scv-withgemini setup을 TTY 터미널에서 실행하면 Gmail 주소 입력, gcloud/cloudflared 상태 확인, 고정 도메인 설정, Gemini 에이전트 지시 문구 생성까지 대화형으로 안내합니다. 비대화형(파이프) 환경에서는 정적 가이드를 출력합니다.</p><p class="sub">agy에서는 다음 명령으로 등록합니다. 서버 인수에는 setup을 넣지 않습니다.</p><p class="sub">같은 사용자의 클라이언트는 HTTP 서버와 터널 하나를 공유합니다. 버전, 도구 리비전, 포트, 공개 주소, Gmail 수신 대상과 권한 설정이 일치해야 합니다. 수신 대상을 변경하거나 Gmail을 켜거나 끄면 모든 로컬 MCP 클라이언트를 종료한 뒤 재시작하세요. 마지막 연결이 종료되면 서버와 터널이 멈추고 connection.json과 service.sock이 삭제됩니다. 단발성 CLI 명령은 서버를 유지하지 않습니다.</p><p class="sub">1. 고정 도메인 사용(권장): cloudflared를 설치·로그인(cloudflared tunnel login)한 뒤 도메인의 HTTPS 요청을 http://127.0.0.1:18787로 전달하고 서버 환경에 GEMINIPUBLICORIGIN=https://gemini.example.com을 지정합니다. 주소에는 경로를 넣지 않습니다. GEMINILOCALPORT를 바꾸면 전달 포트도 맞춥니다. (차순위 테스트용) 1회성 Quick Tunnel(trycloudflare.com)은 GEMINIPUBLICORIGIN 없이 cloudflared만으로 실행되지만 재시작할 때마다 주소가 바뀝니다. 2. 로컬 클라이언트를 시작하고 ~/.scv-withgemini/connection.json에서 /mcp로 끝나는 전체 URL을 확인합니다. Gemini에서 맞춤설정 → 커넥터 → + 맞춤을 눌러 이 URL을 등록합니다. 승인 페이지와 콜백 호스트를 확인한 뒤 approvalKey를 입력합니다. 키를 채팅이나 메일에 공유하지 마세요. 3. Gemini에 gemini-workspace의 getassignment 호출을 요청합니다. 대기 작업이 없으면 {&quot;task&quot;:null}이 반환됩니다. Gmail 없이도 이 방식으로 작업을 받을 수 있습니다. 4. Quick Tunnel은 서비스가 재시작될 때 새 주소로 다시 연결합니다. 고정 주소는 OAuth 상태를 oauth.json에 보관합니다. 연결 후 GEMINILOCKREGISTRATION=1을 설정하고 재시작하면 추가 등록을 차단합니다. 새로 연결할 때는 잠금을 풀고 재시작합니다</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/scv-kr--scv-withgemini.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/XiaoDuoYa--codex-with-chatgpt.html">
+  <span class="name"><span class="owner">XiaoDuoYa/</span>codex-with-chatgpt</span>
+  <p>ChatGPT thinks. Codex works. Use ChatGPT as the planning brain while keeping the Codex harness.</p>
+  <span class="meta"><span>⭐ 2301</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/qybaihe--bla.html">
+  <span class="name"><span class="owner">qybaihe/</span>bla</span>
+  <p>🛡️ BLA (Blind LLM Agents) — Adversarial defense shield that protects binaries, Electron apps, JS bundles, Python, and WebAssembly against AI reverse-engineering agents like REA. Poison -&gt; Exhaust -&gt; H</p>
+  <span class="meta"><span>⭐ 1537</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/INK-Q--agy-fast.html">
+  <span class="name"><span class="owner">INK-Q/</span>agy-fast</span>
+  <p>Non-invasive MCP accelerator plugin for Google Antigravity (CLI/Desktop/IDE): cuts LLM turns (-34%), token quota (-31%), and upload traffic (-40%) without affecting native UI or diffs.</p>
+  <span class="meta"><span>⭐ 1411</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/shinthink--blitzstrike.html">
+  <span class="name"><span class="owner">shinthink/</span>blitzstrike</span>
+  <p>⚡ Blitz Strike — a universal MCP penetration-testing toolbelt. Structured methodology: reconnaissance &amp; attack-surface mapping, source-to-sink analysis, and live validation. 57 escalation chains, 130-</p>
+  <span class="meta"><span>⭐ 634</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/0xwilliamortiz--openclaude-improved.html">
+  <span class="name"><span class="owner">0xwilliamortiz/</span>openclaude-improved</span>
+  <p>runs anywhere. uses anything</p>
+  <span class="meta"><span>⭐ 563</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/sherwinvishesh--clara.html">
+  <span class="name"><span class="owner">sherwinvishesh/</span>clara</span>
+  <p>Project management for software teams that work with coding agents. The board is Markdown in your repo; people use a CLI and a web board, agents use MCP.</p>
+  <span class="meta"><span>⭐ 515</span><span>TypeScript</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>
