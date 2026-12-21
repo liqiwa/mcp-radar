@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>wonseokchoi0709/spring-dev-mcp — MCP Server | MCP Radar</title>
+<meta name="description" content="Local MCP server Spring Boot starter for real-time SQL/N+1 and property origin inspection (로컬 Spring Boot SQL/N+1 및 설정 출처 실시간 분석용 MCP 스타터) — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/wonseokchoi0709--spring-dev-mcp.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="wonseokchoi0709/spring-dev-mcp — MCP Server | MCP Radar">
+<meta property="og:description" content="Local MCP server Spring Boot starter for real-time SQL/N+1 and property origin inspection (로컬 Spring Boot SQL/N+1 및 설정 출처 실시간 분석용 MCP 스타터) — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "wonseokchoi0709/spring-dev-mcp", "description": "Local MCP server Spring Boot starter for real-time SQL/N+1 and property origin inspection (로컬 Spring Boot SQL/N+1 및 설정 출처 실시간 분석용 MCP 스타터)", "codeRepository": "https://github.com/wonseokchoi0709/spring-dev-mcp", "programmingLanguage": "Java", "url": "https://mcp.liqiwa.com/s/wonseokchoi0709--spring-dev-mcp.html", "dateCreated": "2026-12-15"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">wonseokchoi0709/</span>spring-dev-mcp</h1>
+<p class="sub">Local MCP server Spring Boot starter for real-time SQL/N+1 and property origin inspection (로컬 Spring Boot SQL/N+1 및 설정 출처 실시간 분석용 MCP 스타터)</p>
+<div class="chips">
+  <div class="chip">⭐ <b>3</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/java.html"><span class="lang-dot" style="--lang:#b07219"></span><b>Java</b></a>
+  <div class="chip">momentum <b>▲ 5.0</b></div>
+  <div class="chip">created <b>2026-12-15</b></div>
+  <div class="chip">on radar since <b>2026-12-21</b></div>
+  
+</div>
+
+<a class="btn" href="https://github.com/wonseokchoi0709/spring-dev-mcp" rel="noopener">View on GitHub ↗</a>
+<h2>About spring-dev-mcp</h2><p class="sub">로컬에서 실행 중인 Spring Boot 애플리케이션의 API별 SQL 실행 내역(N+1 의심 구간, 호출 자바 파일 및 줄 번호, 트랜잭션 활성 여부)과 프로퍼티 최종 적용 출처를 Claude Desktop, Gemini CLI 같은 로컬 MCP 클라이언트가 직접 조회해 원인과 수정 코드를 제시할 수 있도록 연결하는 개발 전용 Spring Boot Starter입니다.</p><p class="sub">- 콘솔 SQL 로그 추적 한계 해소: 단일 API 요청에서 수십 건의 쿼리가 발생할 때 반복 실행(N+1) 원인과 발생 지점을 로그만으로 찾기 어렵습니다. - 디버깅 컨텍스트 수동 복사 제거: SQL 로그와 해당 쿼리를 유발한 Java 클래스를 일일이 찾아 AI 클라이언트에 붙여넣는 반복 작업을 없앱니다. - 설정 덮어쓰기 원인 즉시 파악: application.yml, 프로필별 설정, 환경변수가 혼재할 때 특정 키가 어느 파일에서 최종 적용되었는지 한 번에 조회합니다. - 의존성 충돌 제로: Spring AI나 외부 MCP SDK를 포함하지 않고 순수 Spring Web 기반 JSON-RPC 2.0 엔드포인트로 구현해 기존 프로젝트의 라이브러리 버전을 건드리지 않습니다.</p><p class="sub">운영 빌드 산출물(JAR)에 포함되지 않도록 developmentOnly로 선언하는 것을 권장합니다.</p><p class="sub">developmentOnly는 Spring Boot Gradle 플러그인을 적용한 애플리케이션에서 사용할 수 있습니다. 해당 구성이 없다면 implementation을 사용하세요.</p><p class="sub">기본값은 비활성화(false)이므로 로컬 설정 파일에서 명시적으로 활성화해야 동작합니다.</p><p class="sub">주의: dev.mcp.enabled=true는 application-local.yml에만 설정하세요. 공통 application.yml이나 application-dev.yml, application-prod.yml에는 설정하지 마세요. 운영 환경에서 환경변수 등으로 활성화하거나 local 프로필을 켜지 않도록 주의하세요.</p><p class="sub">애플리케이션 실행(기본 8080 포트) 후 사용하는 MCP 클라이언트에 아래 설정을 추가합니다.</p><p class="sub">Claude Desktop (claudedesktopconfig.json)</p><p class="sub">내장된 sample-app(./gradlew :sample-app:bootRun)을 실행하고 MCP 클라이언트를 연결한 뒤, 실제로 API를 호출하고 질문한 결과입니다.</p><p class="sub">먼저 주문 목록 API를 한 번 호출합니다. 응답은 정상적으로 내려오지만 내부적으로 주문 5건에 대한 지연 로딩(N+1)이 발생합니다.</p><p class="sub">&quot;방금 호출한 API 중 N+1이 의심되는 트레이스를 상세 조회해 줘. 어떤 자바 파일 몇 번째 줄 때문에 쿼리가 반복됐는지 짚어주고, Fetch Join으로 개선한 코드까지 작성해 줘.&quot;</p><p class="sub">콘솔 SQL 로그를 복사해 붙여넣지 않아도, AI가 OrderService.java:24(주문 조회 1회)와 OrderService.java:26(orderitems 반복 조회 5회)을 정확히 짚어내고 Fetch Join 개선 코드까지 제시합니다.</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/wonseokchoi0709--spring-dev-mcp.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/HyunSeob--droidpod.html">
+  <span class="name"><span class="owner">HyunSeob/</span>droidpod</span>
+  <p>Give your AI agent a real phone. Turn a spare Android into a remote MCP server — one APK, no PC, no root.</p>
+  <span class="meta"><span>⭐ 428</span><span>Java</span></span>
+</a><a class="card" href="/s/shigella520--MindTrain.html">
+  <span class="name"><span class="owner">shigella520/</span>MindTrain</span>
+  <p>AI-driven knowledge training platform with pluggable schedulers, Codex Skill integration, and optional Anki/FSRS support.</p>
+  <span class="meta"><span>⭐ 73</span><span>Java</span></span>
+</a><a class="card" href="/s/2005selene2005-a11y--susu-phone-agent.html">
+  <span class="name"><span class="owner">2005selene2005-a11y/</span>susu-phone-agent</span>
+  <p>Android device bridge for Claude Code via MCP + Shizuku. No root, no model polling.</p>
+  <span class="meta"><span>⭐ 29</span><span>Java</span></span>
+</a><a class="card" href="/s/ghorbelhamdi--buddy-android.html">
+  <span class="name"><span class="owner">ghorbelhamdi/</span>buddy-android</span>
+  <p>A floating chat bubble that lets Claude Code, Codex or OpenCode use your Android phone. Runs inside the app on your own subscription or free models. No adb, no PC, no root.</p>
+  <span class="meta"><span>⭐ 27</span><span>Java</span></span>
+</a><a class="card" href="/s/jackandjac--token-saver-mcp-java.html">
+  <span class="name"><span class="owner">jackandjac/</span>token-saver-mcp-java</span>
+  <p>MCP server that delegates simple Claude Code / Codex / Wibey tasks to a local LLM via langchain4j and langgraph4j.</p>
+  <span class="meta"><span>⭐ 20</span><span>Java</span></span>
+</a><a class="card" href="/s/djjproject--a11ymcp.html">
+  <span class="name"><span class="owner">djjproject/</span>a11ymcp</span>
+  <p>android mcp server with shizuku &amp; tailscale funnel</p>
+  <span class="meta"><span>⭐ 14</span><span>Java</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

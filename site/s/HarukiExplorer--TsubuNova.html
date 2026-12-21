@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HarukiExplorer/TsubuNova — MCP Server | MCP Radar</title>
+<meta name="description" content="An open-source 3D VFX editor that runs offline in your browser. Combine particles and shaders, export to Unreal Engine, Unity, Godot or PNG flipbooks, — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/HarukiExplorer--TsubuNova.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="HarukiExplorer/TsubuNova — MCP Server | MCP Radar">
+<meta property="og:description" content="An open-source 3D VFX editor that runs offline in your browser. Combine particles and shaders, export to Unreal Engine, Unity, Godot or PNG flipbooks, — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "HarukiExplorer/TsubuNova", "description": "An open-source 3D VFX editor that runs offline in your browser. Combine particles and shaders, export to Unreal Engine, Unity, Godot or PNG flipbooks, and use AI optionally through MCP.", "codeRepository": "https://github.com/HarukiExplorer/TsubuNova", "programmingLanguage": "JavaScript", "url": "https://mcp.liqiwa.com/s/HarukiExplorer--TsubuNova.html", "dateCreated": "2026-12-15"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">HarukiExplorer/</span>TsubuNova</h1>
+<p class="sub">An open-source 3D VFX editor that runs offline in your browser. Combine particles and shaders, export to Unreal Engine, Unity, Godot or PNG flipbooks, and use AI optionally through MCP.</p>
+<div class="chips">
+  <div class="chip">⭐ <b>191</b> stars</div>
+  <div class="chip">⑂ <b>19</b> forks</div>
+  <a class="chip" href="/lang/javascript.html"><span class="lang-dot" style="--lang:#f1e05a"></span><b>JavaScript</b></a>
+  <div class="chip">momentum <b>▲ 420.0</b></div>
+  <div class="chip">created <b>2026-12-15</b></div>
+  <div class="chip">on radar since <b>2026-12-21</b></div>
+  
+</div>
+<div class="topics"><span class="topic">flipbook</span><a class="topic" href="/topic/game-development.html">game-development</a><a class="topic" href="/topic/godot.html">godot</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/model-context-protocol.html">model-context-protocol</a><span class="topic">particle-system</span><a class="topic" href="/topic/procedural-generation.html">procedural-generation</a><a class="topic" href="/topic/shaders.html">shaders</a><a class="topic" href="/topic/unity.html">unity</a><a class="topic" href="/topic/unreal-engine.html">unreal-engine</a><a class="topic" href="/topic/vfx.html">vfx</a><span class="topic">visual-effects</span><a class="topic" href="/topic/webassembly.html">webassembly</a><a class="topic" href="/topic/webgl.html">webgl</a><a class="topic" href="/topic/webgpu.html">webgpu</a></div>
+<a class="btn" href="https://github.com/HarukiExplorer/TsubuNova" rel="noopener">View on GitHub ↗</a>
+<h2>About TsubuNova</h2><p class="sub">Create 3D game effects in your browser. Combine sparks, smoke and animated shaders, orbit your effect, then export it to Unreal Engine, Unity, Godot or a transparent PNG sprite sheet.</p><p class="sub">Play Thunder Lance · Download for Windows x64 · macOS and Linux (Node.js) · All downloads</p><p class="sub">Five custom effects made in TsubuNova with shaders and particles. Scroll to Examples you can edit for downloadable projects.</p><p class="sub">Combine 256 parts or start from 88 combinations. Edit offline without an API key, Blender or a game engine.</p><p class="sub">Open the demo, drag to orbit and press Space to pause. Save a JSON file or editable PNG before switching devices. For engine packages, flipbooks, MCP and direct AI connections, use the download.</p><p class="sub">- Windows x64 — Extract the entire ZIP to a local folder. Double-click TsubuNova.cmd. The browser opens automatically. - macOS, Linux or a source checkout — Use Node.js 22.15 or later. Run node server.mjs in the extracted folder and open the local editor.</p><p class="sub">Use WebGL 2. Keep the terminal open and press Ctrl+C to stop.</p><p class="sub">Just want the assets? Preview all 88 combinations. The v5.0.0 archives contain 256 parts, 88 combinations and 10 playable skills with an offline index.html and 88 transparent PNG sheets with 64 frames each.</p><p class="sub">Try Simple → Browse combinations → Moon Garden. Change the petals, turn on SE and orbit the result.</p><p class="sub">Playtest · Choose a skill, hold to charge, aim and release. Try Guard or Ground, then Edit this skill to keep the layers and event routes. Sound starts muted.</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/HarukiExplorer--TsubuNova.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/HarukiExplorer--tsubunova.html">
+  <span class="name"><span class="owner">HarukiExplorer/</span>tsubunova</span>
+  <p>An open-source 3D VFX editor that runs offline in your browser. Combine particles and shaders, export to Unreal Engine, Unity, Godot or PNG flipbooks, and use AI optionally through MCP.</p>
+  <span class="meta"><span>⭐ 168</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/SamG-Coder--runeflora.html">
+  <span class="name"><span class="owner">SamG-Coder/</span>runeflora</span>
+  <p>Procedural vegetation editor in the browser — Rust/WASM core, Unity-style UI, Rune Block materials, and an in-browser MCP server for AI agents. Exports GLB/glTF/OBJ/PLY/STL + Unity/Godot material pack</p>
+  <span class="meta"><span>⭐ 8</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/Rijalmoneyfinder--mcp-game-asset-forge.html">
+  <span class="name"><span class="owner">Rijalmoneyfinder/</span>mcp-game-asset-forge</span>
+  <p>MCP: Python Tools for Turning AI Prompts into Game Assets</p>
+  <span class="meta"><span>⭐ 58</span><span>HTML</span></span>
+</a><a class="card" href="/s/ling-kong-ran--AssetStudio.html">
+  <span class="name"><span class="owner">ling-kong-ran/</span>AssetStudio</span>
+  <p>🎮 Open-source AI Agent studio for game assets — generate engine-ready 3D models, skeletal motion, real-time VFX, SFX &amp; UI via MCP for Unity, Godot, Unreal &amp; Blender.</p>
+  <span class="meta"><span>⭐ 15</span><span>Python</span></span>
+</a><a class="card" href="/s/SamG-Coder--ThreeBrowserStudio.html">
+  <span class="name"><span class="owner">SamG-Coder/</span>ThreeBrowserStudio</span>
+  <p>LLM-first Three.js WebGPU scene and animation authoring with a persistent native viewport and typed MCP editing</p>
+  <span class="meta"><span>⭐ 18</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/chaos-xxl--protocol-chaos.html">
+  <span class="name"><span class="owner">chaos-xxl/</span>protocol-chaos</span>
+  <p>OpenWorld: the things you tell your AI assistants grow into a small 3D world of your own. Built on Protocol Chaos, an open memory protocol and MCP server your assistants share, in a repository you own</p>
+  <span class="meta"><span>⭐ 13</span><span>JavaScript</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

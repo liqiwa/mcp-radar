@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rare-Works/game-assets — MCP Server | MCP Radar</title>
+<meta name="description" content="MCP server and Claude Code plugin: AI agents find, preview and place free game art that fits your game (CC0, and CC-BY with the credits written for yo — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/Rare-Works--game-assets.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="Rare-Works/game-assets — MCP Server | MCP Radar">
+<meta property="og:description" content="MCP server and Claude Code plugin: AI agents find, preview and place free game art that fits your game (CC0, and CC-BY with the credits written for yo — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Rare-Works/game-assets", "description": "MCP server and Claude Code plugin: AI agents find, preview and place free game art that fits your game (CC0, and CC-BY with the credits written for you), license checked and recorded", "codeRepository": "https://github.com/Rare-Works/game-assets", "programmingLanguage": "Python", "url": "https://mcp.liqiwa.com/s/Rare-Works--game-assets.html", "dateCreated": "2026-12-19"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">Rare-Works/</span>game-assets</h1>
+<p class="sub">MCP server and Claude Code plugin: AI agents find, preview and place free game art that fits your game (CC0, and CC-BY with the credits written for you), license checked and recorded</p>
+<div class="chips">
+  <div class="chip">⭐ <b>11</b> stars</div>
+  <div class="chip">⑂ <b>1</b> forks</div>
+  <a class="chip" href="/lang/python.html"><span class="lang-dot" style="--lang:#3572A5"></span><b>Python</b></a>
+  <div class="chip">momentum <b>▲ 112.0</b></div>
+  <div class="chip">created <b>2026-12-19</b></div>
+  <div class="chip">on radar since <b>2026-12-21</b></div>
+  
+</div>
+<div class="topics"><span class="topic">3d-models</span><a class="topic" href="/topic/ai-agents.html">ai-agents</a><span class="topic">cc-by</span><span class="topic">cc0</span><a class="topic" href="/topic/claude.html">claude</a><a class="topic" href="/topic/claude-code-plugin.html">claude-code-plugin</a><a class="topic" href="/topic/game-assets.html">game-assets</a><a class="topic" href="/topic/game-development.html">game-development</a><a class="topic" href="/topic/gamedev.html">gamedev</a><a class="topic" href="/topic/icons.html">icons</a><a class="topic" href="/topic/low-poly.html">low-poly</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/model-context-protocol.html">model-context-protocol</a><span class="topic">paintings</span><a class="topic" href="/topic/pixel-art.html">pixel-art</a><a class="topic" href="/topic/sound-effects.html">sound-effects</a><span class="topic">sprites</span><span class="topic">textures</span><span class="topic">tilesets</span></div>
+<a class="btn" href="https://github.com/Rare-Works/game-assets" rel="noopener">View on GitHub ↗</a><a class="btn ghost" href="https://rare-works.com" rel="noopener nofollow">Homepage ↗</a>
+<h2>About game-assets</h2><p class="sub">An MCP server that lets an AI agent (Claude, Codex, Cursor and others) find free game art that fits your game (CC0, and CC-BY when you agree to credit the makers), show it to you, and put it in the project as a placeholder. When the final art is ready it goes in at the same path, so no code changes. The license and source of every file are checked and written down.</p><p class="sub">No art to download first and no account needed: it searches online sources and fetches only the files you place.</p><p class="sub">Set up It&#x27;s on PyPI and in the official MCP Registry. Needs uv and Python 3.12 or newer (uv python install 3.12 if you have none). game-assets@latest checks for a new version each time your client starts it.</p><p class="sub">One click: Install in Cursor · Install in VS Code</p><p class="sub">Or as a plugin, which also asks for the optional Poly Pizza key:</p><p class="sub">Cursor, Claude Desktop and other MCP clients:</p><p class="sub">Optional: install Blender to get pictures of 3D models from sources that have none. Set GAMEASSETSBLENDER to its path if it isn&#x27;t found.</p><p class="sub">Try it before installing: its Glama listing shows every tool and its quality score, and you can run it online there with the MCP Inspector.</p><p class="sub">API keys Every source works without a key except one:</p><p class="sub">- Poly Pizza needs your own free key. Without it that source is off and everything else works. Get a key at poly.pizza/settings/api. - Smithsonian works without a key, for about 30 new searches an hour. A free key raises that.</p><p class="sub">Save a key safely. Don&#x27;t paste it into the chat and don&#x27;t put it in a project file.</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/Rare-Works--game-assets.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/Rijalmoneyfinder--mcp-game-asset-forge.html">
+  <span class="name"><span class="owner">Rijalmoneyfinder/</span>mcp-game-asset-forge</span>
+  <p>MCP: Python Tools for Turning AI Prompts into Game Assets</p>
+  <span class="meta"><span>⭐ 58</span><span>HTML</span></span>
+</a><a class="card" href="/s/HalberdLLC--dank-meme-sounds.html">
+  <span class="name"><span class="owner">HalberdLLC/</span>dank-meme-sounds</span>
+  <p>🔊 38,000+ meme sounds for your AI agent. MCP server for Claude, Cursor, Codex &amp; ChatGPT: find the perfect reaction sound for any moment, trending, play it out loud. Remote + npm, no API key.</p>
+  <span class="meta"><span>⭐ 4</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/sepehr071--awesome-iran-mcp.html">
+  <span class="name"><span class="owner">sepehr071/</span>awesome-iran-mcp</span>
+  <p>19 open-source MCP servers (308 tools) that give AI agents the Iranian web: Digikala, Snappfood, Jabama, MrBilit, Paziresh24, Taaghche and more. Prices in Toman.</p>
+  <span class="meta"><span>⭐ 110</span><span>Python</span></span>
+</a><a class="card" href="/s/Riztazz--claude-io-guard.html">
+  <span class="name"><span class="owner">Riztazz/</span>claude-io-guard</span>
+  <p>A Claude Code plugin that checks every file and shell call an AI agent makes, fixes what it safely can, and tells the agent how to fix the rest. Windows and macOS.</p>
+  <span class="meta"><span>⭐ 8</span><span>Python</span></span>
+</a><a class="card" href="/s/limoaCatherine--game-studio-harness.html">
+  <span class="name"><span class="owner">limoaCatherine/</span>game-studio-harness</span>
+  <p>Deployable Cursor game-studio harness: rules, skills, crafts, and MCP wiring. 可部署的游戏工作室 Harness：规则、技能、工艺与 MCP 接线。不含工作室数据、密钥或 DCC 程序。</p>
+  <span class="meta"><span>⭐ 4</span><span>Python</span></span>
+</a><a class="card" href="/s/Josue-rg--unity-agent-skills.html">
+  <span class="name"><span class="owner">Josue-rg/</span>unity-agent-skills</span>
+  <p>Agent skills that teach AI how to build Unity projects properly: project structure, C# conventions, MCP workflows, scene composition, debugging and performance.</p>
+  <span class="meta"><span>⭐ 4</span><span>Python</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>
