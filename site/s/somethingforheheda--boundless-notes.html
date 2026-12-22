@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>somethingforheheda/boundless-notes — MCP Server | MCP Radar</title>
+<meta name="description" content="无界笔记 · Boundless — An open-source, self-hosted Notion alternative with block editing, database views, large file uploads and a built-in MCP server. — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/somethingforheheda--boundless-notes.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="somethingforheheda/boundless-notes — MCP Server | MCP Radar">
+<meta property="og:description" content="无界笔记 · Boundless — An open-source, self-hosted Notion alternative with block editing, database views, large file uploads and a built-in MCP server. — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "somethingforheheda/boundless-notes", "description": "无界笔记 · Boundless — An open-source, self-hosted Notion alternative with block editing, database views, large file uploads and a built-in MCP server.", "codeRepository": "https://github.com/somethingforheheda/boundless-notes", "programmingLanguage": "JavaScript", "url": "https://mcp.liqiwa.com/s/somethingforheheda--boundless-notes.html", "dateCreated": "2026-12-20"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">somethingforheheda/</span>boundless-notes</h1>
+<p class="sub">无界笔记 · Boundless — An open-source, self-hosted Notion alternative with block editing, database views, large file uploads and a built-in MCP server.</p>
+<div class="chips">
+  <div class="chip">⭐ <b>4</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/javascript.html"><span class="lang-dot" style="--lang:#f1e05a"></span><b>JavaScript</b></a>
+  <div class="chip">momentum <b>▲ 40.0</b></div>
+  <div class="chip">created <b>2026-12-20</b></div>
+  <div class="chip">on radar since <b>2026-12-22</b></div>
+  
+</div>
+
+<a class="btn" href="https://github.com/somethingforheheda/boundless-notes" rel="noopener">View on GitHub ↗</a>
+<h2>About boundless-notes</h2><p class="sub">▶ 48 秒演示 · English · 使用指南 · 部署与备份 · AI 工具 · MIT 许可证</p><p class="sub">无界笔记是一个可以自己部署的开源 Notion 替代品，支持大文件上传和 MCP。页面由可以拖动的内容块组成。数据库中的每条记录也是一个页面，可以写长文、做清单、放图片和视频。</p><p class="sub">点击代码块右上角的复制按钮，把整段提示词发给能执行命令、能通过 SSH 连接服务器的 AI。不用把密码或私钥发给 AI。</p><p class="sub">有域名时，首次设置密码后就能通过 HTTPS 登录。没有域名时，使用笔记期间需要保持 SSH 转发连接。查看部署与备份指南</p><p class="sub">服务端使用 Python 标准库和 SQLite。前端使用原生 JavaScript、HTML 和 CSS。运行时不需要 npm、pip、外部数据库、账号或付费 API。</p><p class="sub">跟着虚构的「海岸手记」写待办、切换看板和画廊，再通过 MCP 把补录清单写进笔记。</p><p class="sub">https://github.com/user-attachments/assets/4c6359f5-b74e-4349-b694-646b334515a5</p><p class="sub">需要 Python 3.9 或更高版本，包含 SQLite 支持。下载源码后，在项目根目录运行以下命令。</p><p class="sub">打开 本机私有工作区。第一次进入会生成可编辑的示例。点击一条收藏的名称，试着修改阅读状态和正文。回到表格，切换到「待读」查看筛选效果。</p><p class="sub">在空行输入 / 插入内容块。按 ⌘ K 或 Ctrl K 搜索。点击左下角的工作区名称切换主题、语言或导出备份。</p><p class="sub">入口 数据位置 访问方式 适用场景 --- --- --- --- 私有工作区 服务器 data/ 内的 SQLite 数据库及独立附件目录 服务器本机、SSH 本地转发或可选的 HTTPS 密码入口 跨电脑使用同一套笔记、用 AI 读写 浏览器工作区 当前浏览器的 IndexedDB 直接打开网页 个人试用、提供一个每人独立使用的公共网页 单文件网页 当前浏览器的 IndexedDB 生成一个 HTML，放在静态网站上 无后端部署、离线携带代码</p><p class="sub">三种方式可以通过 .ink 备份迁移。浏览器存储按浏览器配置和站点来源隔离。更换域名、协议或端口前，请先导出备份。删除站点数据会删除浏览器保存的笔记。</p><p class="sub">从 1.0.x 升级私有工作区时，请先按升级与备份说明将旧库转换到新目录。1.1 版把图片、视频和其他附件分别存放在 data/images/、data/videos/ 和 data/files/。完整备份要保留数据库和附件目录。</p><p class="sub">私有服务仅监听 127.0.0.1。它没有账号权限系统。能在服务器或转发端电脑上访问此端口的进程可以读写工作区。请只在可信主机上运行。</p><p class="sub">默认部署目录为 /opt/boundless-notes。已有部署请先备份，核对服务指向原来的数据目录，再启动新版本。</p><p class="sub">在服务器上将源码解压到独立目录，进入该目录，执行 python3 -B server.py private。然后在自己的电脑另开终端建立转发。</p><p class="sub">打开 http://127.0.0.1:18644/。SSH 使用已有的登录方式。关闭转发后，已保存的数据留在服务器上。</p><p class="sub">项目也提供临时 systemd 服务、可选的常驻服务示例和 Linux Docker Compose 配置。使用前请查看部署说明。</p><p class="sub">将生成的 dist/boundless.html 放到静态站点并通过 HTTPS 访问。这个文件包含完整的浏览器版程序。笔记、图片和视频写入浏览器，不会写回 HTML 文件。要带走笔记，请导出 .ink。</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/somethingforheheda--boundless-notes.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/cinderline--northcinder.html">
+  <span class="name"><span class="owner">cinderline/</span>northcinder</span>
+  <p>Open-source MCP server for comparing products and asking the buyer before purchase.</p>
+  <span class="meta"><span>⭐ 1205</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/marclou--mailcheap.html">
+  <span class="name"><span class="owner">marclou/</span>mailcheap</span>
+  <p>Newsletters where you pay for the emails you send, not for dormant subscribers, at a fraction of the price of beehiiv and the like. Open source: self-host it, or use mailcheap.ai.</p>
+  <span class="meta"><span>⭐ 1078</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/mocasus--unprompted.html">
+  <span class="name"><span class="owner">mocasus/</span>unprompted</span>
+  <p>Art-directed web design engine &amp; anti-slop filter for AI coding agents: 6 WCAG archetypes, Tailwind v4 &amp; shadcn exporters, 25-rule CLI gate + auto-fixer, and 5-tool MCP server.</p>
+  <span class="meta"><span>⭐ 664</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/sv-number--mcp-server.html">
+  <span class="name"><span class="owner">sv-number/</span>mcp-server</span>
+  <p>MCP server for AI agents that need a phone number: order a private number in 200+ countries, read the SMS verification code, hand it back. The widest country coverage in the category, and you can chec</p>
+  <span class="meta"><span>⭐ 598</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/vibeinging--deepseek-harness-desktop-app.html">
+  <span class="name"><span class="owner">vibeinging/</span>deepseek-harness-desktop-app</span>
+  <p>DeepSeek Harness Desktop App: a local AI desktop workspace for DSH Sessions, projects, files, web research, plugins, and Office artifacts.</p>
+  <span class="meta"><span>⭐ 487</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/ZSeven-W--craft-flow.html">
+  <span class="name"><span class="owner">ZSeven-W/</span>craft-flow</span>
+  <p>AI-native creative studio for Google Antigravity. Use your Google Flow credits to generate images and videos without an API key or Chrome extension. Edit layers, SVG text and timelines locally. Lyria </p>
+  <span class="meta"><span>⭐ 417</span><span>JavaScript</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

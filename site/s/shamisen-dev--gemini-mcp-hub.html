@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>shamisen-dev/gemini-mcp-hub — MCP Server | MCP Radar</title>
+<meta name="description" content="零依赖 Go 单文件 Windows MCP Server (32 工具)：内核级零打扰隔离桌面 Computer Use、实时侧边栏监视接管与 Cloudflare 永久隧道 | Zero-dependency Go MCP Hub for Gemini Web with OS-isolated  — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/shamisen-dev--gemini-mcp-hub.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="shamisen-dev/gemini-mcp-hub — MCP Server | MCP Radar">
+<meta property="og:description" content="零依赖 Go 单文件 Windows MCP Server (32 工具)：内核级零打扰隔离桌面 Computer Use、实时侧边栏监视接管与 Cloudflare 永久隧道 | Zero-dependency Go MCP Hub for Gemini Web with OS-isolated  — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "shamisen-dev/gemini-mcp-hub", "description": "零依赖 Go 单文件 Windows MCP Server (32 工具)：内核级零打扰隔离桌面 Computer Use、实时侧边栏监视接管与 Cloudflare 永久隧道 | Zero-dependency Go MCP Hub for Gemini Web with OS-isolated virtual desktop & live Side Panel", "codeRepository": "https://github.com/shamisen-dev/gemini-mcp-hub", "programmingLanguage": "Go", "url": "https://mcp.liqiwa.com/s/shamisen-dev--gemini-mcp-hub.html", "dateCreated": "2026-12-19"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">shamisen-dev/</span>gemini-mcp-hub</h1>
+<p class="sub">零依赖 Go 单文件 Windows MCP Server (32 工具)：内核级零打扰隔离桌面 Computer Use、实时侧边栏监视接管与 Cloudflare 永久隧道 | Zero-dependency Go MCP Hub for Gemini Web with OS-isolated virtual desktop &amp; live Side Panel</p>
+<div class="chips">
+  <div class="chip">⭐ <b>3</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/go.html"><span class="lang-dot" style="--lang:#00ADD8"></span><b>Go</b></a>
+  <div class="chip">momentum <b>▲ 15.0</b></div>
+  <div class="chip">created <b>2026-12-19</b></div>
+  <div class="chip">on radar since <b>2026-12-22</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/automation.html">automation</a><a class="topic" href="/topic/cloudflare-workers.html">cloudflare-workers</a><a class="topic" href="/topic/computer-use.html">computer-use</a><a class="topic" href="/topic/devtools.html">devtools</a><a class="topic" href="/topic/gemini.html">gemini</a><a class="topic" href="/topic/golang.html">golang</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/model-context-protocol.html">model-context-protocol</a><a class="topic" href="/topic/windows.html">windows</a></div>
+<a class="btn" href="https://github.com/shamisen-dev/gemini-mcp-hub" rel="noopener">View on GitHub ↗</a>
+<h2>About gemini-mcp-hub</h2><p class="sub">零依赖 Go 原生单文件 · 让网页版 / 桌面端 / 手机端 Gemini 拥有本机全能开发与零打扰 Computer Use 能力</p><p class="sub">仅 ~9.7 MB 单文件 · 待机内存 &amp;lt; 2 MB · 内置免费永久 Cloudflare Workers 隧道 34+ 原生与自定义 MCP 工具 · 7 套明亮动效主题 · Gemini 网页悬浮项目工作区 + 实时任务进度与交互选择卡</p><p class="sub">Gemini 技能指令模板 · Cloudflare 永久隧道源码 · 下载 v2.0 最新版</p><p class="sub">仅监听本机回环地址 http://127.0.0.1:28791（单击任务栏托盘图标即开），内置 7 套零黑紫明亮风格主题（仲夏风铃 / 浮世晴川 / 白昼谐波 / 翡翠花窗 / 晴蓝漫画 / 弹珠汽水 / 碧海车站），并实时联动主控制台、后台画面与 Gemini 网页侧栏。</p><p class="sub">碧海车站主题 &amp; 永久隧道直达状态 Gemini 网页悬浮项目工作区 &amp; 实时任务进度卡 :---: :---:</p><p class="sub">按项目分类的媒体产物画廊（支持批量回收站 / 双图对比） 原生工具开关 &amp; 自定义 MCP 工具工作室 :---: :---:</p><p class="sub">- 7 套明亮风格与专属物理动效系统：彻底重构所有界面，提供「仲夏风铃 / 浮世晴川 / 白昼谐波 / 翡翠花窗 / 晴蓝漫画 / 弹珠汽水 / 碧海车站」7 套实时切换主题，附带主题专属过场幕布、顶部独立滑动指示条、60fps 低占用鼠标微交互画布与分主题删除退场动画。 - Gemini 网页悬浮胶囊项目工作区（chrome-extension/）：在 gemini.google.com 左侧自然悬浮，像 IDE 一样按本地项目文件夹归类历史对话；点 + 直接开启「任务」模式并自动归档；切换项目自动联动本地工作目录并可选写入锁定，防止 AI 误改其他项目文件。 - Antigravity 同款实时进度与交互选择卡 + 极速模式：内置 updateprogress（右下角实时可折叠任务进度清单）与 askuserchoice（可点击多选/单选决策卡片），支持 极速（Turbo）/ 平衡 / 确认 三档执行节奏与可选自动确认网页弹窗。 - 按项目分类的媒体产物画廊：自动按已绑定项目归类图片/视频/音频，支持批量多选删除（区分仅移出画廊 / 安全移入 Windows 回收站）、一键清理失效文件、原生前置资源管理器高亮定位文件、全屏滚轮缩放灯箱、一键复制图片与双图滑动对比。 - 原生工具开关 &amp; 自定义本机 MCP 工具：34 个内置原生工具均可按需一键启用/停用；更可直接可视化创建 PowerShell 脚本 / Windows CMD / 本机 HTTP 接口 自定义 MCP 工具，支持参数 Schema 定义与在线试运行，保存即对 Gemini 生效。 - 零打扰后台 Computer Use &amp; WebSocket 高清监视器（/live）：内核级隐藏桌面 WinSta0\GeminiSandbox + 无头/沙盒隔离浏览器，绝不抢占前台键鼠；/live 支持 WebSocket 高清推流、触屏点击/滑动接管、多标签停靠与置顶画中画。</p><p class="sub">特性 传统脚本 / Node 桥接方案 Gemini MCP Hub v2.0 (Go Native) :--- :--- :--- 部署体积 60–150 MB（含运行时、nodemodules、cloudflared） ~9.7 MB 单文件 .exe，零外部依赖 常驻进程 2–3 个进程，占用 40–150 MB 内存 1 个原生进程，待机 全程无需安装 Node.js / Go / Python，无需手动编辑 config.json！</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/shamisen-dev--gemini-mcp-hub.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/Waddah0-0--gemini-pc-mcp.html">
+  <span class="name"><span class="owner">Waddah0-0/</span>gemini-pc-mcp</span>
+  <p>Control your Windows or Linux PC from Gemini on your phone or browser. A single-binary Go MCP server with shell access, file management, screen capture, mouse and keyboard control, UI automation, and </p>
+  <span class="meta"><span>⭐ 58</span><span>Go</span></span>
+</a><a class="card" href="/s/shifatmasud--winpod.html">
+  <span class="name"><span class="owner">shifatmasud/</span>winpod</span>
+  <p>WinPod — DroidPod for Windows: let your AI agent see and drive a spare Windows PC over MCP, with Tailscale Funnel + OAuth pairing. Single exe, no install.</p>
+  <span class="meta"><span>⭐ 4</span><span>Go</span></span>
+</a><a class="card" href="/s/ooyyh--webegg.html">
+  <span class="name"><span class="owner">ooyyh/</span>webegg</span>
+  <p>Wails + Go + React 本地 AI 控制面：为 Gemini 提供 26 项真实编程工具、本地会话、审批与浏览器后台桥接。</p>
+  <span class="meta"><span>⭐ 5</span><span>Go</span></span>
+</a><a class="card" href="/s/huuufu--deskuse.html">
+  <span class="name"><span class="owner">huuufu/</span>deskuse</span>
+  <p>Let Gemini, Claude, ChatGPT or any MCP client operate your Windows PC — web, phone or local. Native Rust .exe, zero Python/Node.</p>
+  <span class="meta"><span>⭐ 59</span><span>Rust</span></span>
+</a><a class="card" href="/s/cosmosomo--WebAI2PC.html">
+  <span class="name"><span class="owner">cosmosomo/</span>WebAI2PC</span>
+  <p>Open-source self-hosted remote MCP server connecting Gemini Web, Tasks &amp; ChatGPT to your local Windows, macOS &amp; Linux PC for local files, shell, Python &amp; Office automation over Streamable HTTP OAuth 2</p>
+  <span class="meta"><span>⭐ 49</span><span>Python</span></span>
+</a><a class="card" href="/s/GamingBlazer--computer-use-rust.html">
+  <span class="name"><span class="owner">GamingBlazer/</span>computer-use-rust</span>
+  <p>Computer Use (Rust): a fast, safe MCP server that lets any AI client see and operate your Windows desktop. Native Rust, UI Automation + OCR, scripted batches, MCP 2026-07-28.</p>
+  <span class="meta"><span>⭐ 3</span><span>Rust</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

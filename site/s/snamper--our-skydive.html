@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>snamper/our-skydive — MCP Server | MCP Radar</title>
+<meta name="description" content="Our-Skydive: Cross-platform Headless Computer Use &amp; Desktop Control Gateway (Skydive / Open-Skydive / Freefall style, BYOM). HTTP/WS/gRPC/MCP for AI A — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/snamper--our-skydive.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="snamper/our-skydive — MCP Server | MCP Radar">
+<meta property="og:description" content="Our-Skydive: Cross-platform Headless Computer Use &amp; Desktop Control Gateway (Skydive / Open-Skydive / Freefall style, BYOM). HTTP/WS/gRPC/MCP for AI A — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "snamper/our-skydive", "description": "Our-Skydive: Cross-platform Headless Computer Use & Desktop Control Gateway (Skydive / Open-Skydive / Freefall style, BYOM). HTTP/WS/gRPC/MCP for AI Agents, IM automation, Remote Ops & family device g", "codeRepository": "https://github.com/snamper/our-skydive", "programmingLanguage": "PowerShell", "url": "https://mcp.liqiwa.com/s/snamper--our-skydive.html", "dateCreated": "2026-12-19"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">snamper/</span>our-skydive</h1>
+<p class="sub">Our-Skydive: Cross-platform Headless Computer Use &amp; Desktop Control Gateway (Skydive / Open-Skydive / Freefall style, BYOM). HTTP/WS/gRPC/MCP for AI Agents, IM automation, Remote Ops &amp; family device g</p>
+<div class="chips">
+  <div class="chip">⭐ <b>3</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/powershell.html"><span class="lang-dot" style="--lang:#8b949e"></span><b>PowerShell</b></a>
+  <div class="chip">momentum <b>▲ 15.0</b></div>
+  <div class="chip">created <b>2026-12-19</b></div>
+  <div class="chip">on radar since <b>2026-12-22</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/ai-agent.html">ai-agent</a><span class="topic">background-automation</span><span class="topic">bark</span><a class="topic" href="/topic/computer-use.html">computer-use</a><a class="topic" href="/topic/cross-platform.html">cross-platform</a><a class="topic" href="/topic/desktop-automation.html">desktop-automation</a><a class="topic" href="/topic/feishu.html">feishu</a><span class="topic">freefall</span><a class="topic" href="/topic/headless.html">headless</a><a class="topic" href="/topic/human-in-the-loop.html">human-in-the-loop</a><a class="topic" href="/topic/macos-automation.html">macos-automation</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/ocr.html">ocr</a><span class="topic">open-skydive</span><span class="topic">remote-ops</span><a class="topic" href="/topic/rpa.html">rpa</a><a class="topic" href="/topic/skydive.html">skydive</a><a class="topic" href="/topic/webhook.html">webhook</a><span class="topic">wecom</span><a class="topic" href="/topic/windows-automation.html">windows-automation</a></div>
+<a class="btn" href="https://github.com/snamper/our-skydive" rel="noopener">View on GitHub ↗</a>
+<h2>About our-skydive</h2><p class="sub">Headless Computer Use · Model-Agnostic (BYOM) · Background Desktop Control · HTTP / WebSocket / gRPC / MCP 四协议合一</p><p class="sub">定位亮点 · 典型场景 · 功能模块 · 版本下载 · curl 示例 · AI 提示词 · 更新日志 · 沟通群</p><p class="sub">Our-Skydive 是一款面向 AI Agent（Computer Use）、桌面自动化（RPA）、IM 客户端协同、日常与远程运维及家庭数字守护 的跨平台无头电脑控制执行服务（Headless Computer Use Gateway）。</p><p class="sub">受到 Skydive / Open-Skydive / Freefall 等新一代桌面智能操控理念启发，Our-Skydive 将「不抢人工鼠标的后台操控（Background Control）」「人工优先即时接管（Human-in-the-Loop Override）」「模型无关（BYOM / Model-Agnostic）」进一步演进为 零界面、极低占用、可被任意 AI 客户端与业务系统直接调用的跨平台执行服务。</p><p class="sub">说明：本仓库为对外公开分发仓库，仅提供 功能介绍、接口使用文档与预编译 Release 安装包。</p><p class="sub">维度 传统交互式桌面 Agent（如 Skydive / Open-Skydive / Freefall） Our-Skydive :--- :--- :--- 产品形态 面向单人交互的语音/界面客户端应用 无头服务化单文件（Headless Daemon），零界面干扰，如需前端可自由连接 接入方式与模型（BYOM） 多为内置交互面板，主要服务特定 AI 对话流 完全模型无关，同时提供 HTTP / WebSocket / SSE / MJPEG 实时流 / gRPC / MCP（26 工具），任意大模型（Claude / GPT / Gemini / DeepSeek / Ollama）与 Python / Go / Java / 网页 / curl 均可直连 人工优先与后台控制 支持人工打断与部分后台控制 优先无干扰后台交互与后台截屏，检测到人工移动鼠标或按键自动退让，支持幂等键防误重复点击 平台覆盖 多以 macOS 为主，部分依赖本地运行环境 全平台原生单文件覆盖 Windows（x64/ARM64）、macOS（Apple Silicon/Intel/Universal）、Linux（x64/ARM64） 运维与扩展生态 聚焦对话式桌面操作 内置 硬件/GPU/DNS/端口巡检、快速文件检索、日志读取、定时任务排程、找图/找色/文字识别、Bark/企微/飞书/Webhook 通知中心 一站式闭环</p><p class="sub">支持对 微信、企业微信、飞书、钉钉、QQ、Telegram、Slack 等主流桌面 IM 客户端进行窗口定位、界面交互、无干扰后台截屏、红点/异常弹窗监测与定时任务编排；检测到人工操作鼠标键盘时自动暂停避让，实现人机无冲突协作。</p><p class="sub">可直接对接企业现有运维平台、监控大盘、工单系统或跳板机，无需部署臃肿代理： - 统一采集 CPU、内存、显卡、磁盘、网卡、系统代理、监听端口与进程 状态； - 支持 一键刷新 DNS、TCP 连通性探测、查看大日志尾部、释放高占用进程内存、安全重启/结束异常进程、枚举系统服务； - 按安全级别受控执行日常排障命令，并支持定时自动巡检与异常告警通知。</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/snamper--our-skydive.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/abhinv98--blink.html">
+  <span class="name"><span class="owner">abhinv98/</span>blink</span>
+  <p>Blink for Mac: open-source computer-use agent and OpenAI Skydive alternative. Control your Mac by voice, run everyday commands without an LLM or API key, or connect Claude Desktop via MCP.</p>
+  <span class="meta"><span>⭐ 7</span><span>HTML</span></span>
+</a><a class="card" href="/s/be1st6666--guarded-computer-use-mcp.html">
+  <span class="name"><span class="owner">be1st6666/</span>guarded-computer-use-mcp</span>
+  <p>Windows computer-use MCP server (26 tools) with a human-in-the-loop approval gate: physical-input-only dialogs, signed guard switches, deny/launch lists, hash-chained audit log. 70+ unit tests, green </p>
+  <span class="meta"><span>⭐ 5</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/web-casa--divemakeup.html">
+  <span class="name"><span class="owner">web-casa/</span>divemakeup</span>
+  <p>Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows &amp; Linux — real-time voice, click-through screen annotation, read-only by default, BYOK (Qwen, Gemini Live, OpenAI, Ollama) &amp; </p>
+  <span class="meta"><span>⭐ 1318</span><span>Go</span></span>
+</a><a class="card" href="/s/ThinkFlowLab--openSkydive.html">
+  <span class="name"><span class="owner">ThinkFlowLab/</span>openSkydive</span>
+  <p>Open-source alternative to OpenAI Skydive. Control your desktop by voice, text or MCP with any model. macOS, Windows and Linux.</p>
+  <span class="meta"><span>⭐ 188</span><span>Python</span></span>
+</a><a class="card" href="/s/mrpulor-gh--nuphus-mcp.html">
+  <span class="name"><span class="owner">mrpulor-gh/</span>nuphus-mcp</span>
+  <p>Desktop automation MCP server — computer use for any AI agent: control screen, windows, mouse/keyboard, and Chrome via Model Context Protocol (stdio)</p>
+  <span class="meta"><span>⭐ 152</span><span>Rust</span></span>
+</a><a class="card" href="/s/elreco--opendive.html">
+  <span class="name"><span class="owner">elreco/</span>opendive</span>
+  <p>Open source alternative to OpenAI Skydive. Control Windows, macOS and Linux apps by voice or text with ChatGPT, Gemini Live or local models. Powered by Cua Driver.</p>
+  <span class="meta"><span>⭐ 122</span><span>JavaScript</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>
