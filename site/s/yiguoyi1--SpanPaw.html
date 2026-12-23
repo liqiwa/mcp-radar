@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>yiguoyi1/SpanPaw — MCP Server | MCP Radar</title>
+<meta name="description" content="Local file I/O for AI agents · Rust CLI + MCP server. Search PDF, DOCX, XLSX, PPTX, ZIP and logs together. Query CSV/JSON, preview images, use local O — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/yiguoyi1--SpanPaw.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="yiguoyi1/SpanPaw — MCP Server | MCP Radar">
+<meta property="og:description" content="Local file I/O for AI agents · Rust CLI + MCP server. Search PDF, DOCX, XLSX, PPTX, ZIP and logs together. Query CSV/JSON, preview images, use local O — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "yiguoyi1/SpanPaw", "description": "Local file I/O for AI agents · Rust CLI + MCP server. Search PDF, DOCX, XLSX, PPTX, ZIP and logs together. Query CSV/JSON, preview images, use local OCR and copy exact bytes with bounded replies. 面向智能", "codeRepository": "https://github.com/yiguoyi1/SpanPaw", "programmingLanguage": "Rust", "url": "https://mcp.liqiwa.com/s/yiguoyi1--SpanPaw.html", "dateCreated": "2026-12-23"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">yiguoyi1/</span>SpanPaw</h1>
+<p class="sub">Local file I/O for AI agents · Rust CLI + MCP server. Search PDF, DOCX, XLSX, PPTX, ZIP and logs together. Query CSV/JSON, preview images, use local OCR and copy exact bytes with bounded replies. 面向智能</p>
+<div class="chips">
+  <div class="chip">⭐ <b>12</b> stars</div>
+  <div class="chip">⑂ <b>1</b> forks</div>
+  <a class="chip" href="/lang/rust.html"><span class="lang-dot" style="--lang:#dea584"></span><b>Rust</b></a>
+  <div class="chip">momentum <b>▲ 122.0</b></div>
+  <div class="chip">created <b>2026-12-23</b></div>
+  <div class="chip">on radar since <b>2026-12-23</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/ai-agents.html">ai-agents</a><a class="topic" href="/topic/cli.html">cli</a><a class="topic" href="/topic/csv.html">csv</a><a class="topic" href="/topic/docx.html">docx</a><span class="topic">file-io</span><span class="topic">image-preview</span><span class="topic">jsonl</span><a class="topic" href="/topic/local-first.html">local-first</a><span class="topic">log-search</span><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/model-context-protocol.html">model-context-protocol</a><a class="topic" href="/topic/ocr.html">ocr</a><a class="topic" href="/topic/pdf.html">pdf</a><a class="topic" href="/topic/pptx.html">pptx</a><a class="topic" href="/topic/rust.html">rust</a><a class="topic" href="/topic/token-budget.html">token-budget</a><a class="topic" href="/topic/xlsx.html">xlsx</a><span class="topic">zip</span></div>
+<a class="btn" href="https://github.com/yiguoyi1/SpanPaw" rel="noopener">View on GitHub ↗</a>
+<h2>About SpanPaw</h2><p class="sub">Chiikawa © nagano. 本演示文稿中的相关角色插图由 AI 辅助生成，仅用于非商业开源项目展示，与原作及其版权方无关联。</p><p class="sub">让 AI 找到答案，也说得清出处。 SpanPaw 是智能体的本地文件工具。 跨格式检索，按需读完全文，原样保存。</p><p class="sub">v0.6.1 预览版 · Windows x64 ZIP · MCPB · 源码 · SHA-256</p><p class="sub">报告说网页请求失败了。请核对 Word、PDF、幻灯片、Excel 和原始日志。哪次请求出了错，依据在哪里？</p><p class="sub">按默认范围搜索 web，在五个文件中定位 13 处命中。Word 正文第 14 段提到服务名。再筛选 Excel Requests 表中的 5xx，请求 20，HTTP 503 是唯一符合的记录。PDF 第 2 页、幻灯片第 3 页、工作表第 22 行和日志第 21 行可以互相核对。</p><p class="sub">--locations 只返回命中位置及必要的文件信息，省去匹配的正文。下面两条命令先取出三列，再从 ZIP 里读到同一行，压缩包无需解压到磁盘。</p><p class="sub">上面摘录了查询返回的一项。合成样本和逐项核对结果随包提供。Windows 解压后双击 demo.cmd 可跑五步只读演示。打开 showcase.html 可离线查看图表，切换中英文，复制 CLI 命令或 MCP 参数。复制 MCP 参数前，选好授权目录。默认只需授权 examples。</p><p class="sub">同一条日志在 Excel 里位于第 22 行。工作表首行是表头，日志首行就是数据。</p><p class="sub">昨天让智能体找出失败请求，今天才批准保存。期间有人补了一条记录。旧的行号还可信吗？</p><p class="sub">我们复制了这份日志，在第 21 行前插入请求 99。它和原来的请求 20 一样长，都是合法 JSON。旧行号、旧字节范围、预期长度全部对得上，却指向另一个请求。</p><p class="sub">交给下一步的信息 实际发生了什么 --- --- 只给 1074, 1127) 和 --expect-bytes 53 长度校验通过，保存了请求 99。 再带上查询返回的 version --if-source-version 检测到变化，返回 VERSIONCONFLICT，没有新建错误副本。 拿旧书签接着读 返回 STALECURSOR，提示需要重新查询。 保留业务编号 request = 20 在第 22 行重新命中，范围 [1127, 1180)，副本与之前确认的 53 字节完全一致。</p><p class="sub">跨轮协作时，留下来源、版本、位置和业务编号。 位置用于直达，版本用于判断还能否沿用旧位置，编号用于重新查找。版本依据文件身份、大小和修改时间等信息，无法识别所有改动。需要证明字节一致时，另行保留并比对摘要。</p><p class="sub">按已审阅的版本保存。 下例从查询结果读取版本和位置，用相对路径保存。字节区间含起点，不含终点。</p><p class="sub">上面演示了正常保存。只在确认需要最新内容时重新按编号查询。若必须拿到当时那份原文，应保留当时的副本，旧版本标识无法恢复历史内容。运行 python -B tools/checkexamples.py .\spanpaw.exe 可以重现插行和拒写过程。脚本只改动临时副本。</p><p class="sub">找出失败的构建任务。告诉我任务名和错误码，完整记录另存一份，日志正文别贴进对话。</p><p class="sub">--report-fields 控制回执里的业务字段。它还会返回来源范围、版本、字节数和写入状态。落盘的是整条原始 CSV 记录，保留引号、中文和换行。回执精简，副本仍含全部字段。 分享副本前请检查内容。</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/yiguoyi1--SpanPaw.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/emanuele-em--kanzo.html">
+  <span class="name"><span class="owner">emanuele-em/</span>kanzo</span>
+  <p>Self-hosted kanban for humans and agents. One 4 MB binary, starts in 2 ms, zero setup.</p>
+  <span class="meta"><span>⭐ 198</span><span>Rust</span></span>
+</a><a class="card" href="/s/aeilot--sundancer.html">
+  <span class="name"><span class="owner">aeilot/</span>sundancer</span>
+  <p>Personal Computing Infrastructure + Distributed Harness. Bring your machines, data, and agents into one conversation.</p>
+  <span class="meta"><span>⭐ 5</span><span>Rust</span></span>
+</a><a class="card" href="/s/Aeron--memlite-mcp.html">
+  <span class="name"><span class="owner">Aeron/</span>memlite-mcp</span>
+  <p>Local-only MCP server and CLI for persistent, searchable agent memory.</p>
+  <span class="meta"><span>⭐ 4</span><span>Rust</span></span>
+</a><a class="card" href="/s/bitbytelabio--vexdom.html">
+  <span class="name"><span class="owner">bitbytelabio/</span>vexdom</span>
+  <p>Drive your real, signed-in browser from Claude Code, the vexdom CLI or any MCP client. Compact, ref-addressed page snapshots made for agents. Rust bridge + Chrome/Firefox extension; local only.</p>
+  <span class="meta"><span>⭐ 3</span><span>Rust</span></span>
+</a><a class="card" href="/s/on-munseo--on-munseo.github.io.html">
+  <span class="name"><span class="owner">on-munseo/</span>on-munseo.github.io</span>
+  <p>On 문서 — 한글(HWP·HWPX)·PDF·오피스 문서를 브라우저에서 열고 고치고, 공문서 꼴 한글을 만들고, 결재 전 점검까지. AI 채팅 MCP 연결 지원 · Korean HWP/HWPX viewer, editor &amp; document checker</p>
+  <span class="meta"><span>⭐ 3</span><span></span></span>
+</a><a class="card" href="/s/rustyardorg--rustyard.html">
+  <span class="name"><span class="owner">rustyardorg/</span>rustyard</span>
+  <p>Free, open-source app store and package manager for Rust apps. Includes an MCP server for AI agents, a REST API and an open registry.</p>
+  <span class="meta"><span>⭐ 731</span><span>Rust</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

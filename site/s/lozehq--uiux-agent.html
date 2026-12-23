@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>lozehq/uiux-agent — MCP Server | MCP Radar</title>
+<meta name="description" content="OCULI Studio &amp; UIUX-Agent — Open-source UI component hub, sandboxed live preview workbench, stateless MCP server &amp; dual-plane anti-leak AI UI synthesi — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/lozehq--uiux-agent.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="lozehq/uiux-agent — MCP Server | MCP Radar">
+<meta property="og:description" content="OCULI Studio &amp; UIUX-Agent — Open-source UI component hub, sandboxed live preview workbench, stateless MCP server &amp; dual-plane anti-leak AI UI synthesi — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "lozehq/uiux-agent", "description": "OCULI Studio & UIUX-Agent — Open-source UI component hub, sandboxed live preview workbench, stateless MCP server & dual-plane anti-leak AI UI synthesis engine.", "codeRepository": "https://github.com/lozehq/uiux-agent", "programmingLanguage": "TypeScript", "url": "https://mcp.liqiwa.com/s/lozehq--uiux-agent.html", "dateCreated": "2026-12-19"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">lozehq/</span>uiux-agent</h1>
+<p class="sub">OCULI Studio &amp; UIUX-Agent — Open-source UI component hub, sandboxed live preview workbench, stateless MCP server &amp; dual-plane anti-leak AI UI synthesis engine.</p>
+<div class="chips">
+  <div class="chip">⭐ <b>30</b> stars</div>
+  <div class="chip">⑂ <b>14</b> forks</div>
+  <a class="chip" href="/lang/typescript.html"><span class="lang-dot" style="--lang:#3178c6"></span><b>TypeScript</b></a>
+  <div class="chip">momentum <b>▲ 128.0</b></div>
+  <div class="chip">created <b>2026-12-19</b></div>
+  <div class="chip">on radar since <b>2026-12-23</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/ai-agents.html">ai-agents</a><a class="topic" href="/topic/design-system.html">design-system</a><a class="topic" href="/topic/hono.html">hono</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/react.html">react</a><a class="topic" href="/topic/sqlite.html">sqlite</a><a class="topic" href="/topic/tailwindcss.html">tailwindcss</a><a class="topic" href="/topic/typescript.html">typescript</a><a class="topic" href="/topic/ui-components.html">ui-components</a></div>
+<a class="btn" href="https://github.com/lozehq/uiux-agent" rel="noopener">View on GitHub ↗</a>
+<h2>About uiux-agent</h2><p class="sub">面向任意 AI Agent 与开发者的开源 UI 组件中枢、实时沙箱预览工作台（OCULI Studio）、无状态 MCP 服务与双平面防泄露 UI 合成平台。</p><p class="sub">完整目录收录 85 个开源组件库 / 20,749 条资产（画廊过滤字体/Hook/支持模块后展示 13,719 项）；v0.1.0 Release 宽松许可离线包提供 77 个库 / 17,946 条目。</p><p class="sub">瀑布流无限滚动 · 瑞士瓷白 双栏速览（Split View）· 深色 :---: :---:</p><p class="sub">1. OCULI Studio (@uiux-agent/studio)：可自托管的多框架（React / Vue / HTML+CSS）可视化组件画廊、隔离实时编译预览器、开放目录与完整取码 API（/api/v1/）、无状态 Streamable HTTP MCP 服务端（/mcp），以及免 Cookie 第一方流量统计后台（/admin/analytics）。 2. UIUX-Agent Cloud Platform (@uiux-agent/schema, core, ingest, composer, server, sdk)：严格四层解耦、双平面物理隔离（Plane A 零母源码检索 + Plane B 私密合成与质量门禁 G1/G2）的云端 UI 合成引擎、Hono 网关与零源码客户端 SDK。</p><p class="sub">OCULI Studio（可视化组件库 + API + MCP） - 无翻页连续浏览体验： - 瀑布流无限滚动：滚动到底部自动加载下一批，配合视口外 iframe 自动卸载回收，连续浏览不卡顿。 - 双栏速览（Split View）：左栏 0 iframe 极轻目录，右栏常驻交互大舞台，支持 ↑ / ↓（或 J / K）连续切换、「实时舞台 / 快速看码」切换、视口宽度预览（填满 / 平板 / 手机）与一键复制源码/编号。 - 3D 弧形画廊 &amp; 吸顶筛选条 &amp; 检视器连看：搜索、标签、分类、来源库筛选条常驻顶部；检视器弹窗支持 ← / → 连续浏览上/下一个组件。 - 沙箱隔离与极速渲染： - 预览 强制仅启用 sandbox=&quot;allow-scripts&quot;（严禁 allow-same-origin / allow-forms）。 - 编译时自动对静态 lucide-react 命名导入做 Tree-Shaking 按需内联，跳过 620 KB 全量图标包。 - 父页面单次强缓存 tailwindcss-browser.js?v=v5 并通过带源限定 CSP 的 srcdoc 注入，避免 Chrome 不透明源缓存分区导致同屏重复下载。 - 前端最多 3 路视口中心优先并发队列 + 服务端 esbuild 并发闸门与请求去重。 - 开放组件 API（/api/v1/）与无状态 MCP（/mcp）： - 每个组件分配唯一确定性编号（--，如 UI-SHADCN-0001）。 - 支持分类/标签总览、关键词/编号检索、单组件完整源码与依赖闭包拉取，以及带字节上限和事件循环让出的批量取码接口。 - 内置无状态 Streamable HTTP MCP 服务端，可直接接入 Claude Code、Cursor、Antigravity 等 MCP 客户端。 - 第一方隐私友好流量后台（/admin/analytics）：内置 SQLite 统计，无 Cookie，仅管理面鉴权可见。</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/lozehq--uiux-agent.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/DarkWorldCoder--arguseye.html">
+  <span class="name"><span class="owner">DarkWorldCoder/</span>arguseye</span>
+  <p>Preview React, browser-renderable Next.js and Vue components from source. UI edit evidence for coding agents and VS Code, without starting the app.</p>
+  <span class="meta"><span>⭐ 7</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/separecms--separe.html">
+  <span class="name"><span class="owner">separecms/</span>separe</span>
+  <p>The headless CMS for every editor, AI agent and developer. Self-hosted and works like Sanity: schema in code, a polished Studio, a built-in MCP server and an SDK for Next.js and other frameworks.</p>
+  <span class="meta"><span>⭐ 3</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/otal-labs--nexul.html">
+  <span class="name"><span class="owner">otal-labs/</span>nexul</span>
+  <p>Self-hosted platform for project management, docs, CI runners, and deployment to your own servers, with a first-class MCP server so coding agents work through the same tools people do.</p>
+  <span class="meta"><span>⭐ 3</span><span>Go</span></span>
+</a><a class="card" href="/s/mishafyi--OpenDesign-MCP.html">
+  <span class="name"><span class="owner">mishafyi/</span>OpenDesign-MCP</span>
+  <p>MCP server that searches every shadcn partner registry, the 21st.dev marketplace and UIverse.io for a UI component to install instead of writing one.</p>
+  <span class="meta"><span>⭐ 3</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/herry2059--project-os-for-codex.html">
+  <span class="name"><span class="owner">herry2059/</span>project-os-for-codex</span>
+  <p>Open-source control plane for Codex projects: Git-backed context, visible agent progress, scoped MCP access, resumable work, and safe handoffs.</p>
+  <span class="meta"><span>⭐ 104</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/hekaixin66-sketch--muse-studio.html">
+  <span class="name"><span class="owner">hekaixin66-sketch/</span>muse-studio</span>
+  <p>Local lightweight control plane, 60fps monochrome ACG office dashboard, AI orchestrator &amp; MCP server for managing 50+ Meta Muse (muse.ai) personal AI agents.</p>
+  <span class="meta"><span>⭐ 38</span><span>TypeScript</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>
