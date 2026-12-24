@@ -97,14 +97,18 @@ padding:9px 18px;font-size:14px;cursor:pointer}
   <div class="chip">on radar since <b>2026-11-07</b></div>
   
 </div>
-<div class="topics"><a class="topic" href="/topic/audio.html">audio</a><a class="topic" href="/topic/audio-analysis.html">audio-analysis</a><span class="topic">audio-plugin</span><a class="topic" href="/topic/audio-processing.html">audio-processing</a><span class="topic">audiounit-host</span><span class="topic">auv2</span><span class="topic">auv2-plugin</span><span class="topic">clap</span><span class="topic">clap-host</span><span class="topic">clap-plugin</span><a class="topic" href="/topic/daw.html">daw</a><span class="topic">daw-plugins</span><span class="topic">daw-software</span><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><span class="topic">plugin-host</span><span class="topic">vst</span><span class="topic">vst-plugin</span><span class="topic">vst3</span><span class="topic">vst3-plugin</span></div>
+<div class="topics"><a class="topic" href="/topic/audio.html">audio</a><a class="topic" href="/topic/audio-analysis.html">audio-analysis</a><span class="topic">audio-plugin</span><a class="topic" href="/topic/audio-processing.html">audio-processing</a><span class="topic">audiounit-host</span><span class="topic">auv2</span><span class="topic">auv2-plugin</span><span class="topic">clap</span><span class="topic">clap-host</span><span class="topic">clap-plugin</span><a class="topic" href="/topic/daw.html">daw</a><span class="topic">daw-plugins</span><span class="topic">daw-software</span><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><span class="topic">plugin-host</span><span class="topic">vst</span><span class="topic">vst-plugin</span><a class="topic" href="/topic/vst3.html">vst3</a><span class="topic">vst3-plugin</span></div>
 <a class="btn" href="https://github.com/cyrillsemenov/headless-plugin-host" rel="noopener">View on GitHub ↗</a>
 <h2>About headless-plugin-host</h2><p class="sub">[!IMPORTANT] Your vibecoded plugins probably suck - and you probably do not know it yet.</p><p class="sub">Maybe your filter or compressor sounds fine on a -12 dBFS test loop in your DAW, right up until: - Moving a knob triggers a hidden malloc or std::vector reallocation on the real-time audio thread. - A reverb tail decays into IEEE-754 subnormals (1e-40) and spikes your user&#x27;s CPU load by 40x. - Someone feeds it a hot +24 dBFS transient before a limiter and your DSP silently auto-mutes, latches onto a constant DC rail, or blows up into NaN/Inf. - Your saturator aliases harsh enharmonic spurs across the passband, or your lookahead limiter lies to the host about its PDC latency by 12 samples.</p><p class="sub">Even if you do know how to measure audio quality, you are stuck juggling three completely different format-specific validators-clap-validator for CLAP, pluginval for VST3, and auval for macOS Audio Units-and none of them actually measure what your DSP does to audio. They check whether your binary loads without segfaulting; they will not tell you your -3 dB cutoff frequency, unwrapped phase rotation, group delay, THD+N, two-tone intermodulation distortion, ISO 3382 Schroeder RT60 decay, or whether your GUI actually renders.</p><p class="sub">headless-plugin-host (hph) is a single, zero-DAW command-line tool, regression test runner, printable datasheet generator, and Model Context Protocol (MCP) server for CLAP (.clap), VST3 (.vst3), and Audio Unit v2 (.component) plugins.</p><p class="sub"><i>From the project README.</i></p>
 <h2>Maintaining this server?</h2>
 <p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
 <pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/cyrillsemenov--headless-plugin-host.html)</pre>
 <button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
-<h2>Related MCP servers</h2><a class="card" href="/s/kanaworksai-hue--sonicproof.html">
+<h2>Related MCP servers</h2><a class="card" href="/s/nafianjaaay--ultimate-ableton-mcp.html">
+  <span class="name"><span class="owner">nafianjaaay/</span>ultimate-ableton-mcp</span>
+  <p>Ableton Live 12 Suite MCP server with 5-layer audio perception, guarded MIDI concurrency, Windows WASAPI loopback capture, and offline .als tools</p>
+  <span class="meta"><span>⭐ 3</span><span>Python</span></span>
+</a><a class="card" href="/s/kanaworksai-hue--sonicproof.html">
   <span class="name"><span class="owner">kanaworksai-hue/</span>sonicproof</span>
   <p>Does your AI-generated sound match the prompt? Local QA for generative audio — check, rank, QC, picture-fit and library search with EmbeddingGemma 2. CLI, web workbench, MCP server.</p>
   <span class="meta"><span>⭐ 15</span><span>Python</span></span>
@@ -124,10 +128,6 @@ padding:9px 18px;font-size:14px;cursor:pointer}
   <span class="name"><span class="owner">ramigb/</span>ramiwebdaw</span>
   <p>A music studio where you explore instead of edit: keep every idea, go back in time, branch like code, and let an AI agent play along. Rust + Tauri, local first, MCP built in.</p>
   <span class="meta"><span>⭐ 6</span><span>Rust</span></span>
-</a><a class="card" href="/s/johannhartmann--cubase-mcp.html">
-  <span class="name"><span class="owner">johannhartmann/</span>cubase-mcp</span>
-  <p>MCP server that runs inside Cubase Pro 16 as an extension: read and write MIDI notes, edit tracks and time, render ranges to listen, undo – live in the open project.</p>
-  <span class="meta"><span>⭐ 5</span><span>C++</span></span>
 </a>
 
 

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BioPeach/LiteratureKing — MCP Server | MCP Radar</title>
+<meta name="description" content="我是文献大王 · Windows 本地文献库。用 Codex、ChatGPT Work 本地会话和 DeepSeek Harness 归档最终引用，保留检索足迹。支持双语智能检索、按章节定位原文、PDF 批注、Markdown 公式笔记、引文导出、WebDAV 同步与只读插件。可自定义主题色和阅读布 — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/BioPeach--LiteratureKing.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="BioPeach/LiteratureKing — MCP Server | MCP Radar">
+<meta property="og:description" content="我是文献大王 · Windows 本地文献库。用 Codex、ChatGPT Work 本地会话和 DeepSeek Harness 归档最终引用，保留检索足迹。支持双语智能检索、按章节定位原文、PDF 批注、Markdown 公式笔记、引文导出、WebDAV 同步与只读插件。可自定义主题色和阅读布 — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "BioPeach/LiteratureKing", "description": "我是文献大王 · Windows 本地文献库。用 Codex、ChatGPT Work 本地会话和 DeepSeek Harness 归档最终引用，保留检索足迹。支持双语智能检索、按章节定位原文、PDF 批注、Markdown 公式笔记、引文导出、WebDAV 同步与只读插件。可自定义主题色和阅读布局。", "codeRepository": "https://github.com/BioPeach/LiteratureKing", "programmingLanguage": "Python", "url": "https://mcp.liqiwa.com/s/BioPeach--LiteratureKing.html", "dateCreated": "2026-12-21"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">BioPeach/</span>LiteratureKing</h1>
+<p class="sub">我是文献大王 · Windows 本地文献库。用 Codex、ChatGPT Work 本地会话和 DeepSeek Harness 归档最终引用，保留检索足迹。支持双语智能检索、按章节定位原文、PDF 批注、Markdown 公式笔记、引文导出、WebDAV 同步与只读插件。可自定义主题色和阅读布局。</p>
+<div class="chips">
+  <div class="chip">⭐ <b>4</b> stars</div>
+  <div class="chip">⑂ <b>1</b> forks</div>
+  <a class="chip" href="/lang/python.html"><span class="lang-dot" style="--lang:#3572A5"></span><b>Python</b></a>
+  <div class="chip">momentum <b>▲ 22.0</b></div>
+  <div class="chip">created <b>2026-12-21</b></div>
+  <div class="chip">on radar since <b>2026-12-24</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/codex.html">codex</a><a class="topic" href="/topic/literature-review.html">literature-review</a><a class="topic" href="/topic/local-first.html">local-first</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/ocr.html">ocr</a><a class="topic" href="/topic/pdf-reader.html">pdf-reader</a><a class="topic" href="/topic/python.html">python</a><a class="topic" href="/topic/reference-manager.html">reference-manager</a><a class="topic" href="/topic/research-tools.html">research-tools</a><a class="topic" href="/topic/windows.html">windows</a></div>
+<a class="btn" href="https://github.com/BioPeach/LiteratureKing" rel="noopener">View on GitHub ↗</a>
+<h2>About LiteratureKing</h2><p class="sub">下载 Windows x64 · 2.5.1 安装与新功能 · 助手接入 · 34 页图文手册 · 隐私说明 · English</p><p class="sub">写综述时，有时只记得当初问过什么。打开检索足迹，找到那次回答，就能看到引用了哪些论文、各自用来说明什么。点击题名回到文献详情，打开 PDF 后还可以在“讨论”或“方法”里查找关键词，回到原文核对。</p><p class="sub">核心功能 在 2.5.1 里可以做什么 --- --- 自动入库与检索足迹 按需接入 Codex、ChatGPT Work 本地会话和 DeepSeek Harness。收录最终回答实际引用的论文，尝试补齐可获取的 PDF。一次回答记一条足迹，本地查阅不计 全文与章节检索 搜中英文题名、摘要、正文、笔记、附件和 PPT。限定章节，查看命中次数与上下文，点击正文命中跳转到所在页 PDF 阅读与笔记 跨页预览图表，划词高亮或批注。追加 Word 笔记和可编辑的单页 PPT，用 Markdown 写公式，实时预览 KaTeX 排版 智能检索与插件 用自己的模型生成双语检索词，确认后在本地查找。给插件单独授权一个科研项目，允许只读检索或读取题录 收录与整理 拖入 PDF 核对题录，按项目和对话归类。用收藏夹整理精读清单，跨项目共用原文，审核重复条目 引用与导出 单篇或批量导出，提供 9 种引文样式、10 种文件格式，含 GB/T 7714、AMA、NLM、NBIB 和 RIS 备份与多设备同步 在本机做完整快照，也可连接自己的 WebDAV 目录，检查差异后手动同步</p><p class="sub">基础阅读和检索可离线使用。助手接入、模型 API、插件和同步均可选。自动入库需要客户端提供相应工具或事件，建议核对入库回执。查看核验范围与限制</p><p class="sub">收录 · 智能检索与插件 · 检索 · 阅读 · 助手与足迹 · 备份 · 外观 · 安装 · 开发 · 致谢</p><p class="sub">把 PDF 拖到列表空白处可按项目导入。已有题录时，拖到那篇文献所在的行，核对题名、作者、DOI 和文件节选。若文件对应另一篇文章，可以改选已有文献或新建条目。补充材料请选择“已使用的补充文件”并写明用途。</p><p class="sub">入口 适合做什么 同一篇文章再次出现时 --- --- --- 科研项目 用 综述/筛选/方法 这样的路径分层管理 关联多个项目，项目目录用硬链接共享正文 对话附属项目 按引用时可读取的对话名追溯 同名对话末尾的 (2) 和 （3） 会合并分组 收藏夹 拖入“本周精读”等自定义多级目录 只增加关联，原项目与文件位置保持不变 个人标签 跨项目标记研究方法、阅读状态 与原始关键词、自动标签、对话标签分开 重复题录审核 查看同名候选，确认合并方向 仅允许共同标识明确且符合条件的副本合入主记录</p><p class="sub">在文献列表中可以逐篇勾选、全选本页或选中整个附属项目，批量调整归属或加入收藏夹。阅读 PDF 时右栏可以在笔记和详情之间切换。通过 设置 → 软件与钩子更新 检查正式版，自动安装和钩子跟随升级可单独选择。</p><p class="sub">还可以手工建立题录、编辑贡献者及扩展字段、批量管理标签、导入和导出 BibTeX。只拿到题录也可先记笔记，之后再补 PDF。</p><p class="sub">从一句自然语言问题开始，用兼容 Chat Completions 的模型生成检索词。你可以取消无关的扩展词，限定讨论、笔记或其他字段。密钥可选用 Windows 账户加密保存在本机。离线时直接使用本地关键词。</p><p class="sub">感谢 @zdWang04 在 7 提出统一路由和插件契约的建议。v1 仅提供只读入口，外部程序通过标准输入输出调用，用户可随时撤销。</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/BioPeach--LiteratureKing.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/NitcanKen--Codex-native-long-video-memory.html">
+  <span class="name"><span class="owner">NitcanKen/</span>Codex-native-long-video-memory</span>
+  <p>Local-first Codex plugin that indexes long videos with OCR/ASR and answers with timestamped, SHA-verified visual evidence.</p>
+  <span class="meta"><span>⭐ 4</span><span>Python</span></span>
+</a><a class="card" href="/s/sunnyhuihui--jarvis.html">
+  <span class="name"><span class="owner">sunnyhuihui/</span>jarvis</span>
+  <p>Local-first Markdown memory for you and your AI agents. Explore a knowledge graph, trace answers to notes, and share context across Codex, Claude and WorkBuddy over MCP. 本地知识库与跨助手长期记忆。</p>
+  <span class="meta"><span>⭐ 57</span><span>Python</span></span>
+</a><a class="card" href="/s/Krittof--SynapseVault.html">
+  <span class="name"><span class="owner">Krittof/</span>SynapseVault</span>
+  <p>Local-first, zero-dependency Python 3.11+ unified memory library for multi-Agent AI workflows (Cursor, Claude Code, Codex, Antigravity, DeepSeek Harness, MCP)</p>
+  <span class="meta"><span>⭐ 22</span><span>Python</span></span>
+</a><a class="card" href="/s/korovin-aa97--talkthrough-mcp.html">
+  <span class="name"><span class="owner">korovin-aa97/</span>talkthrough-mcp</span>
+  <p>MCP server: turn narrated screen recordings into agent-ready data — local Whisper transcript, scene keyframes, OCR, wall-clock anchoring. Record your screen, talk — your AI agent files the bugs.</p>
+  <span class="meta"><span>⭐ 12</span><span>Python</span></span>
+</a><a class="card" href="/s/vivian-labs--1point3acres-toolkit.html">
+  <span class="name"><span class="owner">vivian-labs/</span>1point3acres-toolkit</span>
+  <p>一亩三分地自动签到 + 每日答题：在你自己电脑的 Chrome 里、用你自己的登录完成，不经过第三方；也是给 Claude Code / Codex 用的 MCP 服务。1point3acres daily check-in &amp; quiz automation, local-only, plus an MCP server for AI assistants.</p>
+  <span class="meta"><span>⭐ 11</span><span>Python</span></span>
+</a><a class="card" href="/s/anshupriyan--enheduanna-meta-submission.html">
+  <span class="name"><span class="owner">anshupriyan/</span>enheduanna-meta-submission</span>
+  <p>Rewind your desktop. Ask what you were doing, circle what confuses you, approve what Enheduanna does. On-device screen memory, circle-to-ask vision, and governed actions, with no context-feeding by yo</p>
+  <span class="meta"><span>⭐ 7</span><span>Python</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

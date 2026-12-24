@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M0yuii/comfy-agent-canvas — MCP Server | MCP Radar</title>
+<meta name="description" content="Zero-dependency local ComfyUI minimalist WebUI + universal MCP Server + WhaleLife plugin + Agent Skill for AI companions &amp; owners — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/M0yuii--comfy-agent-canvas.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="M0yuii/comfy-agent-canvas — MCP Server | MCP Radar">
+<meta property="og:description" content="Zero-dependency local ComfyUI minimalist WebUI + universal MCP Server + WhaleLife plugin + Agent Skill for AI companions &amp; owners — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "M0yuii/comfy-agent-canvas", "description": "Zero-dependency local ComfyUI minimalist WebUI + universal MCP Server + WhaleLife plugin + Agent Skill for AI companions & owners", "codeRepository": "https://github.com/M0yuii/comfy-agent-canvas", "programmingLanguage": "Python", "url": "https://mcp.liqiwa.com/s/M0yuii--comfy-agent-canvas.html", "dateCreated": "2026-12-23"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">M0yuii/</span>comfy-agent-canvas</h1>
+<p class="sub">Zero-dependency local ComfyUI minimalist WebUI + universal MCP Server + WhaleLife plugin + Agent Skill for AI companions &amp; owners</p>
+<div class="chips">
+  <div class="chip">⭐ <b>3</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/python.html"><span class="lang-dot" style="--lang:#3572A5"></span><b>Python</b></a>
+  <div class="chip">momentum <b>▲ 30.0</b></div>
+  <div class="chip">created <b>2026-12-23</b></div>
+  <div class="chip">on radar since <b>2026-12-24</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/ai-agent.html">ai-agent</a><a class="topic" href="/topic/comfyui.html">comfyui</a><a class="topic" href="/topic/flux.html">flux</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/python.html">python</a><span class="topic">sdxl</span><span class="topic">webui</span><span class="topic">whalelife</span></div>
+<a class="btn" href="https://github.com/M0yuii/comfy-agent-canvas" rel="noopener">View on GitHub ↗</a>
+<h2>About comfy-agent-canvas</h2><p class="sub">既是一个开箱即用的高颜值极简本地网页画板（主人点点鼠标就能画图、叠 LoRA、改图、逛画廊），也是一个通用 MCP Server + WhaleLife 插件 + Agent Skill（兼容 Antigravity、Claude Desktop、Claude Code、Cursor、Trae、OpenClaw、Cherry Studio、WhaleLife 等几乎所有主流 AI 客户端）。</p><p class="sub">GitHub 上已有不少重型 ComfyUI MCP，适合折腾节点连线的高阶玩家；而 Comfy Agent Canvas 专注的是「零配置、轻量化、主人与 AI 共用同一块画板和画库」：</p><p class="sub">- 纯 Python 标准库零依赖：只需 Python 3.10+，无需 pip install 一堆包（装了 Pillow 会自动启用 WebP 缩略图加速，没装也能零报错优雅运行）。 - 主人也能玩的极简网页控制台：暗色星空玻璃界面，自动扫描你本地 ComfyUI 里已安装的 Checkpoint / UNET / LoRA，支持常用画幅一键切换、多 LoRA 滑块混搭、拖拽图生图、2K 放大精修与共享画廊参数一键复用。 - 内置一键生成各家 AI 接入配置：打开网页控制台「⚙ 设置与 AI 接入」，自动填好你的本机路径，复制粘贴就能把本地画板接进 Claude / Antigravity / Cursor / Trae / WhaleLife。 - ComfyUI 静默自动拉起：平时不画图时不用常驻占显存，配置一次 ComfyUI 根目录后，无论主人还是 AI 发来画图请求都会无黑框自动后台唤醒 ComfyUI。 - 三种工作流全兼容： 1. 通用 Checkpoint 模式：通吃 SDXL / Illustrious / Pony / NoobAI / SD1.5。 2. 分离式 UNET 模式：支持 Krea2 / Flux / Z-Image / Lumina 等 UNET + CLIP + VAE 架构。 3. 自定义 API 工作流导入（含视频工作流）：在 ComfyUI 点「导出 (API)」贴进网页端或放进 workflows/ 目录，自动识别生图与主流生视频节点（Wan 2.1/2.2、LTX-2、HunyuanVideo、Kijai WanVideoWrapper、SaveVideo / VHSVideoCombine），支持上传图生视频首帧参考图、保留工作流原设分辨率/步数/CFG，以及共享画廊直接循环播放与拖拽进度条。 - 多模态视觉验收与伙伴画库互看：AI 画完后可直接收到预览图自己检查构图；支持配置多个只读伙伴画库（例如让两只 AI 互相浏览对方画库里的作品）。</p><p class="sub">1. 确保电脑已安装 Python 3.10+ 与本地 ComfyUI（整合包或源码部署均可）。 2. Windows 用户直接双击 start-webui.bat（macOS/Linux 运行 ./start-webui.sh），浏览器会自动打开 http://127.0.0.1:7865。 3. 切换到 「⚙ 设置与 AI 接入」： - 确认 ComfyUI 地址（默认 http://127.0.0.1:8188）。 - 如果希望画图时自动静默唤醒 ComfyUI，勾选自动拉起并填入你的 ComfyUI 根目录。 - 选好你本地的默认模型（或直接导入自己的 ComfyUI API 工作流 JSON），点击保存即可回到画板开画！</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/M0yuii--comfy-agent-canvas.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/hujjun--mcd-saver-strategist.html">
+  <span class="name"><span class="owner">hujjun/</span>mcd-saver-strategist</span>
+  <p>麦当劳省钱点餐助手（麦门精算师）｜麦当劳优惠券组合优化 Skill：拉取麦当劳菜单与全部可用优惠券，算出最省的点餐组合，巨无霸套餐 ¥47 → ¥21.9（省 53%）。McDonalds MCP（麦当劳 MCP）coupon optimizer · McDonalds China MCP Server · Agent Skill for WorkBuddy · 麦当劳程序员创意开发大赛参赛作品</p>
+  <span class="meta"><span>⭐ 222</span><span>Python</span></span>
+</a><a class="card" href="/s/xiaoguo123456--qc-meteo.html">
+  <span class="name"><span class="owner">xiaoguo123456/</span>qc-meteo</span>
+  <p>免费中国城市天气(3577城)、全国中央气象台实时预警、ECMWF/GFS/GRAPES数值预报与ERA5历史API · 零依赖CLI(qc-meteo) / AI Skill / Remote MCP Server</p>
+  <span class="meta"><span>⭐ 183</span><span>Python</span></span>
+</a><a class="card" href="/s/lifan-builds--poe2brain.html">
+  <span class="name"><span class="owner">lifan-builds/</span>poe2brain</span>
+  <p>Agent-native Path of Exile 2 (0.5.5) intelligence engine &amp; live web workbench: headless LuaJIT PoB2 dewatering, 353 sleeper builds, Trade2 upgrades, crafting EV &amp; 2AM filters (45 CLI+MCP tools, GPL-3.</p>
+  <span class="meta"><span>⭐ 162</span><span>Python</span></span>
+</a><a class="card" href="/s/xiaozhangup--Oh-My-McDonald.html">
+  <span class="name"><span class="owner">xiaozhangup/</span>Oh-My-McDonald</span>
+  <p>基于麦当劳官方 MCP 的对话式 AI Skill，支持餐品推荐、门店比价、优惠查询、营养计算和探索记录，并通过 Python 生成体素风格分享图片。</p>
+  <span class="meta"><span>⭐ 122</span><span>Python</span></span>
+</a><a class="card" href="/s/wahaha-potato--mcd-coupon-xray.html">
+  <span class="name"><span class="owner">wahaha-potato/</span>mcd-coupon-xray</span>
+  <p>麦麦省的券谁都能领，但领了不等于楼下那家店认。一键领全后逐家门店校验哪张券真的能核销，并算出券后实付，直接回答「去哪家店、用哪张券、省多少钱」。基于麦当劳 MCP。</p>
+  <span class="meta"><span>⭐ 117</span><span>Python</span></span>
+</a><a class="card" href="/s/postory-io--postory.html">
+  <span class="name"><span class="owner">postory-io/</span>postory</span>
+  <p>Open-source AI social media scheduler and AI content creator: posts, Shorts, images and carousels for TikTok, Instagram, YouTube, X, LinkedIn and more. Self-host with your own keys, or run it on your </p>
+  <span class="meta"><span>⭐ 93</span><span>Python</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>
