@@ -97,7 +97,7 @@ padding:9px 18px;font-size:14px;cursor:pointer}
   <div class="chip">on radar since <b>2026-10-22</b></div>
   <div class="chip">star trend <b>3 → 5</b> since 2026-10-22</div>
 </div>
-<div class="topics"><a class="topic" href="/topic/automation.html">automation</a><span class="topic">kde</span><span class="topic">konsole</span><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/screenshot.html">screenshot</a><a class="topic" href="/topic/terminal.html">terminal</a><a class="topic" href="/topic/wayland.html">wayland</a></div>
+<div class="topics"><a class="topic" href="/topic/automation.html">automation</a><a class="topic" href="/topic/kde.html">kde</a><span class="topic">konsole</span><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/screenshot.html">screenshot</a><a class="topic" href="/topic/terminal.html">terminal</a><a class="topic" href="/topic/wayland.html">wayland</a></div>
 <a class="btn" href="https://github.com/Bra1nZ/screenshot-mcp" rel="noopener">View on GitHub ↗</a><a class="btn ghost" href="https://github.com/Bra1nZ/screenshot-mcp" rel="noopener nofollow">Homepage ↗</a>
 <h2>About screenshot-mcp</h2><p class="sub">MCP-сервер, который даёт агенту настоящее окно консоли на рабочем столе и снимки экрана штатным средством системы.</p><p class="sub">Ключевая сложность в том, что под Wayland не работают привычные приёмы автоматизации терминала: xdotool не вводит текст в нативные Wayland-приложения, wmctrl не существует, а tmux умеет управлять сессией, но не окном на экране. Здесь ввод идёт прямо в псевдотерминал, поэтому терминал показывает его так же, как ввод с клавиатуры, — без эмуляции клавиш и без каких-либо следов в интерфейсе.</p><p class="sub">новое отдельное окно консоли с твоим ~/.bashrc — твой промпт, цвета, алиасы; ввод команд и чтение вывода с кодом возврата; интерактивные программы: ввод, Ctrl+C, Ctrl+D, стрелки, история команд; снимок всего рабочего стола с поднятием окна консоли на передний план; снимок возвращается агенту прямо в ответе (картинкой), так что он может сам оценить, что попало в кадр.</p><p class="sub">Настоящий bash работает внутри окна терминала и подхватывает пользовательский .bashrc. Заголовок окна при этом неотличим от обычного ( : bash — Konsole). Агент пишет байтами прямо в pty. Их обрабатывает tty-драйвер (отражение ввода) и readline — то есть это буквально тот же путь, что и при наборе с клавиатуры. Никакой эмуляции клавиш, поэтому в терминале не остаётся следов автоматизации. Код возврата берётся через хук PROMPTCOMMAND, который пишет маркер в служебный файл: на экране ничего не появляется.</p><p class="sub">Платформенные различия вынесены в бэкенды, ядро от них не зависит:</p><p class="sub"><i>From the project README.</i></p>
 <h2>Maintaining this server?</h2>
@@ -108,6 +108,10 @@ padding:9px 18px;font-size:14px;cursor:pointer}
   <span class="name"><span class="owner">0PeterAdel/</span>free-device-to-mcp</span>
   <p>Connect ChatGPT to your own computer with a self-hosted MCP bridge: terminal commands, project files, screenshots, workspaces and local approvals. No extra model API key.</p>
   <span class="meta"><span>⭐ 3</span><span>Python</span></span>
+</a><a class="card" href="/s/Yusuf-Yonturk--skytux.html">
+  <span class="name"><span class="owner">Yusuf-Yonturk/</span>skytux</span>
+  <p>Open-source Skydive alternative for Linux: an MCP server that lets Claude Code see and control the windows you allow on KDE Plasma 6 and GNOME Wayland.</p>
+  <span class="meta"><span>⭐ 6</span><span>Python</span></span>
 </a><a class="card" href="/s/ostapondo--Plonk.html">
   <span class="name"><span class="owner">ostapondo/</span>Plonk</span>
   <p>A macOS window manager with snap zones you draw yourself and workspaces that reopen your apps on the right monitor — plus on-device OCR, keep-awake, screenshot annotation, pointer tools, a shortcut gu</p>
@@ -124,10 +128,6 @@ padding:9px 18px;font-size:14px;cursor:pointer}
   <span class="name"><span class="owner">faisalkhanzemi/</span>insta-edits-for-claude</span>
   <p>Instagram Edits for Mac + Claude Code: plugin and MCP server that gives Claude the full 274-tool editor. Let Claude edit your Reels: beat cuts, captions, transitions, export.</p>
   <span class="meta"><span>⭐ 14</span><span>Python</span></span>
-</a><a class="card" href="/s/vivian-labs--1point3acres-toolkit.html">
-  <span class="name"><span class="owner">vivian-labs/</span>1point3acres-toolkit</span>
-  <p>一亩三分地自动签到 + 每日答题：在你自己电脑的 Chrome 里、用你自己的登录完成，不经过第三方；也是给 Claude Code / Codex 用的 MCP 服务。1point3acres daily check-in &amp; quiz automation, local-only, plus an MCP server for AI assistants.</p>
-  <span class="meta"><span>⭐ 11</span><span>Python</span></span>
 </a>
 
 

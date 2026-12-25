@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>realMatthewhsu/folkbench-mcp — MCP Server | MCP Radar</title>
+<meta name="description" content="Folkbench MCP 服务器（MCP Server）｜在 Claude Code、Codex、Cursor 和 VS Code 中查 AI API 中转站推荐与测评。GPT、Claude、Gemini 中转站哪个好？用中转测评工具按模型查中转站排名、可用率、首字延迟和降智检测记录。想找便宜中转 — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/realMatthewhsu--folkbench-mcp.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="realMatthewhsu/folkbench-mcp — MCP Server | MCP Radar">
+<meta property="og:description" content="Folkbench MCP 服务器（MCP Server）｜在 Claude Code、Codex、Cursor 和 VS Code 中查 AI API 中转站推荐与测评。GPT、Claude、Gemini 中转站哪个好？用中转测评工具按模型查中转站排名、可用率、首字延迟和降智检测记录。想找便宜中转 — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "realMatthewhsu/folkbench-mcp", "description": "Folkbench MCP 服务器（MCP Server）｜在 Claude Code、Codex、Cursor 和 VS Code 中查 AI API 中转站推荐与测评。GPT、Claude、Gemini 中转站哪个好？用中转测评工具按模型查中转站排名、可用率、首字延迟和降智检测记录。想找便宜中转站？按 Token 用量做中转站价格对比，查看 API 价格和预估费用。支持中转站比价、稳定性排行榜", "codeRepository": "https://github.com/realMatthewhsu/folkbench-mcp", "programmingLanguage": "TypeScript", "url": "https://mcp.liqiwa.com/s/realMatthewhsu--folkbench-mcp.html", "dateCreated": "2026-12-22"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">realMatthewhsu/</span>folkbench-mcp</h1>
+<p class="sub">Folkbench MCP 服务器（MCP Server）｜在 Claude Code、Codex、Cursor 和 VS Code 中查 AI API 中转站推荐与测评。GPT、Claude、Gemini 中转站哪个好？用中转测评工具按模型查中转站排名、可用率、首字延迟和降智检测记录。想找便宜中转站？按 Token 用量做中转站价格对比，查看 API 价格和预估费用。支持中转站比价、稳定性排行榜</p>
+<div class="chips">
+  <div class="chip">⭐ <b>90</b> stars</div>
+  <div class="chip">⑂ <b>15</b> forks</div>
+  <a class="chip" href="/lang/typescript.html"><span class="lang-dot" style="--lang:#3178c6"></span><b>TypeScript</b></a>
+  <div class="chip">momentum <b>▲ 480.0</b></div>
+  <div class="chip">created <b>2026-12-22</b></div>
+  <div class="chip">on radar since <b>2026-12-25</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/agent-skills.html">agent-skills</a><a class="topic" href="/topic/ai-api.html">ai-api</a><span class="topic">api-pricing</span><span class="topic">api-relay</span><a class="topic" href="/topic/claude-api.html">claude-api</a><a class="topic" href="/topic/claude-code.html">claude-code</a><a class="topic" href="/topic/codex.html">codex</a><a class="topic" href="/topic/cursor.html">cursor</a><a class="topic" href="/topic/gemini.html">gemini</a><span class="topic">leaderboard</span><span class="topic">llm-api</span><span class="topic">llm-pricing</span><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/mcp-tools.html">mcp-tools</a><a class="topic" href="/topic/model-context-protocol.html">model-context-protocol</a><a class="topic" href="/topic/openai-api.html">openai-api</a><a class="topic" href="/topic/price-comparison.html">price-comparison</a><a class="topic" href="/topic/vscode.html">vscode</a><span class="topic">zhongzhuan</span></div>
+<a class="btn" href="https://github.com/realMatthewhsu/folkbench-mcp" rel="noopener">View on GitHub ↗</a><a class="btn ghost" href="https://folkbench.com" rel="noopener nofollow">Homepage ↗</a>
+<h2>About folkbench-mcp</h2><p class="sub">赞助站点 · 架构与原理 · 实战效果 · 60 秒接入 · 8 个工具 · Agent Skills · 选型指南</p><p class="sub">简体中文 · English · 繁體中文 · Español · Deutsch · Português · Français · Русский · 日本語 · 한국어 · Bahasa Indonesia · Tiếng Việt</p><p class="sub">Folkbench MCP 是一个轻量、零依赖的本地 Model Context Protocol (MCP) 服务器（内置 8 个只读工具），配套 3 个开箱即用的 Agent Skills，把 Claude Code、Codex、Cursor、VS Code 直接接到 Folkbench 每日实测数据上——在对话里问一句，Agent 就能自己查榜、对比 2–5 家中转站、按真实 token 用量算总账、查防降智直连探针，并附上可溯源的快照版本和来源链接。</p><p class="sub">以下赞助站点支持了 Folkbench 的日常实测与运维。介绍与优惠由各站提供、具体活动以对方官网为准，部分链接含返佣；赞助展示与实测榜单及 MCP 返回数据完全独立。</p><p class="sub">Modelflare 由美国注册公司 Havenbyte LLC 运营，单平台覆盖 80+ 模型，包含 GPT、Claude、Gemini、Grok 及图片、视频生成模型，支持全球商业伙伴与企业合作。 缓存命中率保障：部分 OpenAI 价格优先、稳定及高级分组分别承诺 65%、75%、85% 的每日缓存命中率。符合条件的请求若未达标，平台会按差额自动补偿，结算后可在用量面板查看明细。 特惠分组：单笔充值 US$20 解锁 0.015 倍费率 GPT 特惠分组，单笔充值 US$50 解锁 0.1 倍费率 Claude 特惠分组。通过专属链接注册另赠 US$0.25 体验额度。</p><p class="sub">智流 FluxLane面向开发者与团队的 AI API 网关，支持 GPT、Claude、Gemini、DeepSeek 与 GLM，提供策略路由、多线路容灾及模型能力检测报告，支持企业与高校签合同、对公转账及开票。部分线路低至 0.1 倍，新用户可领 US$2 体验额度。</p><p class="sub">CheapAI 主打低价与低门槛上手的大模型 API 中转，¥20 即可起充，支持多种常见支付方式，适合高频 Coding、跑批量脚本及预算敏感的开发者。 动态倍率机制：根据实时号池水位自动调价，GPT 最低倍率可下探至 0.06x，在压低调用成本的同时尽量兼顾可用率。</p><p class="sub">大模型的训练知识停留在过去，但第三方 AI API 中转站的真实状态每天都在变：同一个 Claude、GPT 或 Gemini 模型，换一家站或换一个计费分组，首字延迟、长任务稳定性和实际花费都可能差出一大截。单靠模型自己，面对「今天哪家稳、跑 100 次要花多少钱、这条线有没有被降智」只能靠猜。</p><p class="sub">Folkbench MCP 补齐的正是这块实时数据缺口：它把 Folkbench 每日实测的可用率、稳定性、延迟、分组报价、直连探针和研究报告，封装成 8 个结构化只读工具，让你的编程助手直接按需调用。</p><p class="sub">- 零第三方依赖：纯 Node.js（22.18+ / 24 LTS）直跑 src/server.ts，不用 npm install、不用构建。 - 严格只读：只查询 Folkbench 已发布的公开数据，不代发模型推理请求、不改线路配置、不触发新检测。 - 密钥隔离：接入仅需一把 Folkbench MCP 密钥；你自己的模型商 API Key 留在本地客户端，永远不会经过本服务。</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/realMatthewhsu--folkbench-mcp.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/osaxyz--sepiace.html">
+  <span class="name"><span class="owner">osaxyz/</span>sepiace</span>
+  <p>Long-term memory for coding agents. The sepiace plugin for Claude Code and Codex.</p>
+  <span class="meta"><span>⭐ 3</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/alperensarikavak--slimcp.html">
+  <span class="name"><span class="owner">alperensarikavak/</span>slimcp</span>
+  <p>Cut MCP tool token usage by 90%+. Audit how much context your MCP servers eat and slim it down with a smart proxy — Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Codex.</p>
+  <span class="meta"><span>⭐ 3</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/DevCrabs-Inc--yandex-metrika-mcp.html">
+  <span class="name"><span class="owner">DevCrabs-Inc/</span>yandex-metrika-mcp</span>
+  <p>Read-only MCP server for Yandex Metrika (Яндекс Метрика): verifiable reports, period comparisons, time series and exports for Claude, Cursor, VS Code and Codex.</p>
+  <span class="meta"><span>⭐ 130</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/DarkWorldCoder--arguseye.html">
+  <span class="name"><span class="owner">DarkWorldCoder/</span>arguseye</span>
+  <p>Preview React, browser-renderable Next.js and Vue components from source. UI edit evidence for coding agents and VS Code, without starting the app.</p>
+  <span class="meta"><span>⭐ 7</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/noteflowai--dsh-skills-anywhere.html">
+  <span class="name"><span class="owner">noteflowai/</span>dsh-skills-anywhere</span>
+  <p>Reuse Agent Skills across DeepSeek Harness and MCP. Check local SKILL.md files in the browser or CI, with parser diagnostics, file hashes and clear exit codes. Try the Hugging Face playground.</p>
+  <span class="meta"><span>⭐ 6</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/liyupi--memecub.html">
+  <span class="name"><span class="owner">liyupi/</span>memecub</span>
+  <p>Meme search &amp; auto meme placement for AI agents. Remote MCP server, Agent Skill, CLI and REST API that let Claude Code, Cursor and Codex find reaction memes, GIFs and Chinese 表情包 by feeling and insert</p>
+  <span class="meta"><span>⭐ 6</span><span>TypeScript</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>
