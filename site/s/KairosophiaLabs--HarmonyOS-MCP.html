@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KairosophiaLabs/HarmonyOS-MCP — MCP Server | MCP Radar</title>
+<meta name="description" content="Local MCP server that lets an AI assistant build, operate and test HarmonyOS NEXT apps on Windows — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/KairosophiaLabs--HarmonyOS-MCP.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="KairosophiaLabs/HarmonyOS-MCP — MCP Server | MCP Radar">
+<meta property="og:description" content="Local MCP server that lets an AI assistant build, operate and test HarmonyOS NEXT apps on Windows — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "KairosophiaLabs/HarmonyOS-MCP", "description": "Local MCP server that lets an AI assistant build, operate and test HarmonyOS NEXT apps on Windows", "codeRepository": "https://github.com/KairosophiaLabs/HarmonyOS-MCP", "programmingLanguage": "C++", "url": "https://mcp.liqiwa.com/s/KairosophiaLabs--HarmonyOS-MCP.html", "dateCreated": "2026-12-25"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">KairosophiaLabs/</span>HarmonyOS-MCP</h1>
+<p class="sub">Local MCP server that lets an AI assistant build, operate and test HarmonyOS NEXT apps on Windows</p>
+<div class="chips">
+  <div class="chip">⭐ <b>3</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/cpp.html"><span class="lang-dot" style="--lang:#f34b7d"></span><b>C++</b></a>
+  <div class="chip">momentum <b>▲ 30.0</b></div>
+  <div class="chip">created <b>2026-12-25</b></div>
+  <div class="chip">on radar since <b>2026-12-26</b></div>
+  
+</div>
+<div class="topics"><span class="topic">arkts</span><a class="topic" href="/topic/cpp.html">cpp</a><span class="topic">harmonyos</span><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/windows.html">windows</a></div>
+<a class="btn" href="https://github.com/KairosophiaLabs/HarmonyOS-MCP" rel="noopener">View on GitHub ↗</a>
+<h2>About HarmonyOS-MCP</h2><p class="sub">Watch the 35-second 4K video · Demo guide and capture details</p><p class="sub">Follow eight MCP tools as they find the Kairos window, click the Stats tab, switch to a 14-day chart, drag the window and replay the recorded frames. The chart beside the drag shows the coordinates returned by windowtrace.</p><p class="sub">A local MCP server that lets an AI assistant develop and test HarmonyOS NEXT apps on Windows: create and build projects, run emulators, install and operate apps, read logs, run tests, search the official documents and check translations.</p><p class="sub">It is one native program without further dependencies. It speaks the Model Context Protocol over stdin and stdout and uses the tools of an installed DevEco Studio.</p><p class="sub">- Windows 10 or 11, 64 bit - DevEco Studio with its HarmonyOS SDK (tested with 26.0.1) - For emulators: a downloaded system image, accepted emulator license and the Windows virtualization features. envdoctor tells what is missing.</p><p class="sub">Phones, tablets and computers (2in1) are supported. So far the server was tested on the computer emulator with HarmonyOS 7.0; phones and real devices were not tested yet.</p><p class="sub">1. Download the package from the Releases page and unpack it, for example to D:\Tools\harmonyos-mcp. 2. Copy Examples\Configuration\harmonyos-mcp.json next to the program and enter your directories; see Configuration. 3. Register the server in your AI client; see Connect your AI client. 4. Ask the assistant to run envdoctor. It tells what is still missing.</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/KairosophiaLabs--HarmonyOS-MCP.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/chanke17--KuroCat.html">
+  <span class="name"><span class="owner">chanke17/</span>KuroCat</span>
+  <p>KuroCat — Free open-source native desktop cat pet &amp; OBS overlay (Bongo Cat alternative, Swift/C++, 802 KB)｜开源免费原生桌面萌猫（全平台 macOS·Win·Linux·UOS / 2.5D转头捕猎 / 数位板 / OBS透明绿幕 / 在线皮肤工坊 / 零按键上传）</p>
+  <span class="meta"><span>⭐ 837</span><span>C++</span></span>
+</a><a class="card" href="/s/LingCore--WinShun.html">
+  <span class="name"><span class="owner">LingCore/</span>WinShun</span>
+  <p>Win顺：免费开源的 Windows 快速搜索启动器。双击 Ctrl，拼音秒搜文件、全文搜索 Word/Excel/PDF、剪贴板历史（代替 Win+V）、对话框搜索、任务栏搜索、插件、AI 助手 MCP。Free Windows search launcher: pinyin file search, full-text search, clipboard history, MCP server</p>
+  <span class="meta"><span>⭐ 305</span><span>C++</span></span>
+</a><a class="card" href="/s/andyforfun168--KuroCatWork.html">
+  <span class="name"><span class="owner">andyforfun168/</span>KuroCatWork</span>
+  <p>🐱 Native macOS / Windows / Linux desktop cat for Codex &amp; Claude: live usage, task bubbles, typing sounds and playful work-mode interactions. 基于 KuroCat 的跨平台 AI 工作桌宠。</p>
+  <span class="meta"><span>⭐ 5</span><span>C++</span></span>
+</a><a class="card" href="/s/A-new--aidbg.html">
+  <span class="name"><span class="owner">A-new/</span>aidbg</span>
+  <p>AI-first Windows x86/x64 命令行调试器 | JSONL output, MCP server, anti-anti-debug (ScyllaHide-style), snapshot rollback, IAT rebuild, PDB types</p>
+  <span class="meta"><span>⭐ 49</span><span>C++</span></span>
+</a><a class="card" href="/s/CorruptedAng3l--llm-game-automation-mcp.html">
+  <span class="name"><span class="owner">CorruptedAng3l/</span>llm-game-automation-mcp</span>
+  <p>MCP server + library that lets LLM agents play Windows games in the background: per-process injected input and frame capture, no window focus needed. Offline/single-player games only.</p>
+  <span class="meta"><span>⭐ 16</span><span>C++</span></span>
+</a><a class="card" href="/s/Sunrisepeak--mcpp-language-server.html">
+  <span class="name"><span class="owner">Sunrisepeak/</span>mcpp-language-server</span>
+  <p>mcppls — a C++20/23 modules language server: one set of module semantics on GCC, Clang, MSVC and MinGW, for editors (VS Code, Zed, CLion, Neovim), AI Agents (MCP) and CI</p>
+  <span class="meta"><span>⭐ 14</span><span>C++</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

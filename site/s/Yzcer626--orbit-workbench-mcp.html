@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yzcer626/orbit-workbench-mcp — MCP Server | MCP Radar</title>
+<meta name="description" content="Let Gemini Web and MCP-enabled web AI directly edit your local code. Local-first MCP server with diff approval, checkpoints, commands, and browser QA. — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/Yzcer626--orbit-workbench-mcp.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="Yzcer626/orbit-workbench-mcp — MCP Server | MCP Radar">
+<meta property="og:description" content="Let Gemini Web and MCP-enabled web AI directly edit your local code. Local-first MCP server with diff approval, checkpoints, commands, and browser QA. — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Yzcer626/orbit-workbench-mcp", "description": "Let Gemini Web and MCP-enabled web AI directly edit your local code. Local-first MCP server with diff approval, checkpoints, commands, and browser QA.", "codeRepository": "https://github.com/Yzcer626/orbit-workbench-mcp", "programmingLanguage": "JavaScript", "url": "https://mcp.liqiwa.com/s/Yzcer626--orbit-workbench-mcp.html", "dateCreated": "2026-12-22"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">Yzcer626/</span>orbit-workbench-mcp</h1>
+<p class="sub">Let Gemini Web and MCP-enabled web AI directly edit your local code. Local-first MCP server with diff approval, checkpoints, commands, and browser QA.</p>
+<div class="chips">
+  <div class="chip">⭐ <b>4</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/javascript.html"><span class="lang-dot" style="--lang:#f1e05a"></span><b>JavaScript</b></a>
+  <div class="chip">momentum <b>▲ 13.3</b></div>
+  <div class="chip">created <b>2026-12-22</b></div>
+  <div class="chip">on radar since <b>2026-12-26</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/ai-coding.html">ai-coding</a><a class="topic" href="/topic/ai-tools.html">ai-tools</a><a class="topic" href="/topic/code-review.html">code-review</a><a class="topic" href="/topic/developer-tools.html">developer-tools</a><a class="topic" href="/topic/gemini.html">gemini</a><a class="topic" href="/topic/javascript.html">javascript</a><a class="topic" href="/topic/local-first.html">local-first</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/model-context-protocol.html">model-context-protocol</a><a class="topic" href="/topic/nodejs.html">nodejs</a><a class="topic" href="/topic/playwright.html">playwright</a></div>
+<a class="btn" href="https://github.com/Yzcer626/orbit-workbench-mcp" rel="noopener">View on GitHub ↗</a>
+<h2>About orbit-workbench-mcp</h2><p class="sub">让 Gemini 等支持 MCP 的网页 AI 直接修改本机代码，并由你在本地审查每一处变更。</p><p class="sub">Orbit Workbench MCP 是运行在本机的 Model Context Protocol (MCP) 服务器与 AI 编程工作台，让 Gemini 网页版等支持 MCP 的网页 AI 直接读写并修改你的本机代码仓库。无需反复复制粘贴，网页 AI 即可读取项目、提议多文件 Diff 修改、运行终端与 Git 命令，并通过 Playwright 检查本地页面；默认由你在本机控制台逐项审批，随时拒绝请求或从检查点一键恢复文件。</p><p class="sub">前置要求：Node.js 22.18+（含 npm）。克隆仓库（或下载并解压项目），在仓库根目录运行启动命令，或在 Windows 上直接双击对应脚本：</p><p class="sub">- 系统浏览器 · 打开网页控制台和 Gemini。 Orbit-Browser.cmd 或 npm run browser - Antigravity（Windows） · 在 App 内打开 Orbit 插件 和 Gemini。 Orbit-Antigravity.cmd 或 npm run antigravity</p><p class="sub">默认尝试开启公网 MCP。 Orbit 通过 Tailscale Funnel 转发需身份验证的 MCP 服务，已有自备代理或仅本机配置优先。Windows 首次使用时按提示确认安装、登录和 Funnel 授权。绝不要公开控制台、分享私密链接或终端截图。</p><p class="sub">只在本机使用？ 首次启动前，运行 npm run setup，选择项目，在 HTTPS 源处输入 -，输入 YES 保存。之后启动同一项目。网络配置</p><p class="sub">- 先试用：首次不指定项目，会打开独立的计数器演示副本。查看本机控制台不需要登录。切换语言：设置 → 显示 → 语言。 - 打开自己的项目：把可信文件夹拖到任一脚本上，或在命令末尾加 -- &quot;D:\Projects\my-app&quot;。Orbit 在项目外保存配置，不会自动安装目标项目的依赖或运行它的脚本。 - 下次直接打开：在「设置 → 一键启动与重连」点「设为默认项目」。两个入口共用默认项目、权限和重连设置，不必先停服务。 - 停止工作台：保留首次启动的终端。在「设置 → 工作台维护」点「停止工作台」或在原终端按 Ctrl+C，会结束服务、运行中的任务和 Orbit 启动的转发。只关网页不会停止服务，停止服务也不等于撤销授权。</p><p class="sub">打开 Gemini 网页不等于授权。首次配对需要可访问的公网 HTTPS 地址，以及支持添加自定义应用的 Gemini 账号。</p><p class="sub">1. 在「概览 → 连接客户端」确认「公网转发已开启」（自备代理请核对域名）。复制完整的 HTTPS MCP 地址，不要复制浏览器地址栏里的控制台链接。 2. 在「接入方式」开启 OAuth 登录授权（默认关闭）。在 Gemini 网页版依次点击 更多 → 自定义 → 关联应用 → +自定义，粘贴 MCP 地址并选择动态客户端注册（DCR）。 3. 只处理自己刚发起的连接。核对域名和 Google 回调地址，在控制台生成一次性配对码，5 分钟内输入 Orbit 授权页。不要发到聊天窗口或交给他人。 4. 让 Gemini 调用 projectinfo 核对项目，再调用 listfiles，在「变更与审批」核对目录请求。配对后可关闭 OAuth 登录授权，不影响已有授权的调用和刷新。</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/Yzcer626--orbit-workbench-mcp.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/zackruce--fxckmcp.html">
+  <span class="name"><span class="owner">zackruce/</span>fxckmcp</span>
+  <p>Rust-accelerated, zero-npm-dependency local PC MCP server for Claude Web, ChatGPT, Gemini Web &amp; local AI clients — 36 tools, native images/PDF/DOCX/XLSX, interactive REPL, dark-mode dashboard &amp; 24x7 h</p>
+  <span class="meta"><span>⭐ 72</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/anshupriyan--cli-bridge.html">
+  <span class="name"><span class="owner">anshupriyan/</span>cli-bridge</span>
+  <p>MCP server for Claude Desktop and other Model Context Protocol clients — sandboxed filesystem access (read/write/edit/search) plus Dev Mode-gated shell command execution, scoped to a single workspace </p>
+  <span class="meta"><span>⭐ 12</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/digital-lake-ai--lognexus.html">
+  <span class="name"><span class="owner">digital-lake-ai/</span>lognexus</span>
+  <p>Universal Git-powered persistent memory, context rules &amp; native MCP server for AI coding agents. Prevents context amnesia with stateful workflows, Git Notes, and cross-model review gates across Claude</p>
+  <span class="meta"><span>⭐ 4</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/Jedi-ming--vibegit.html">
+  <span class="name"><span class="owner">Jedi-ming/</span>vibegit</span>
+  <p>Self-hosted Git hosting for AI/Vibe coding: session replay, dirty-worktree checkpoints, safe rewind, Git Notes provenance, multi-agent worktrees &amp; 16-tool MCP. Zero runtime npm dependencies.</p>
+  <span class="meta"><span>⭐ 4</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/farshadmomo--lan-direct.html">
+  <span class="name"><span class="owner">farshadmomo/</span>lan-direct</span>
+  <p>Skill + browser MCP for Claude Code and Codex: your app and browser reach domestic services over the real ISP while the agent stays on the VPN. Per-socket binding, per-host routing, no admin, nothing </p>
+  <span class="meta"><span>⭐ 3</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/INK-Q--agy-fast.html">
+  <span class="name"><span class="owner">INK-Q/</span>agy-fast</span>
+  <p>Non-invasive MCP accelerator plugin for Google Antigravity (CLI/Desktop/IDE): cuts LLM turns (-34%), token quota (-31%), and upload traffic (-40%) without affecting native UI or diffs.</p>
+  <span class="meta"><span>⭐ 1411</span><span>TypeScript</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

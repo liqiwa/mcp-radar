@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>shencanming/MacCommander — MCP Server | MCP Radar</title>
+<meta name="description" content="把 Gemini、ChatGPT、Claude 等网页/对话端 AI 变成像 Codex 一样的 Mac 本地全能 Agent —— 突破单文件夹限制，一行命令零确认窗接管整台 Mac（支持本地 + 自建远程 MCP） — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/shencanming--MacCommander.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="shencanming/MacCommander — MCP Server | MCP Radar">
+<meta property="og:description" content="把 Gemini、ChatGPT、Claude 等网页/对话端 AI 变成像 Codex 一样的 Mac 本地全能 Agent —— 突破单文件夹限制，一行命令零确认窗接管整台 Mac（支持本地 + 自建远程 MCP） — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "shencanming/MacCommander", "description": "把 Gemini、ChatGPT、Claude 等网页/对话端 AI 变成像 Codex 一样的 Mac 本地全能 Agent —— 突破单文件夹限制，一行命令零确认窗接管整台 Mac（支持本地 + 自建远程 MCP）", "codeRepository": "https://github.com/shencanming/MacCommander", "programmingLanguage": "JavaScript", "url": "https://mcp.liqiwa.com/s/shencanming--MacCommander.html", "dateCreated": "2026-12-25"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">shencanming/</span>MacCommander</h1>
+<p class="sub">把 Gemini、ChatGPT、Claude 等网页/对话端 AI 变成像 Codex 一样的 Mac 本地全能 Agent —— 突破单文件夹限制，一行命令零确认窗接管整台 Mac（支持本地 + 自建远程 MCP）</p>
+<div class="chips">
+  <div class="chip">⭐ <b>3</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/javascript.html"><span class="lang-dot" style="--lang:#f1e05a"></span><b>JavaScript</b></a>
+  <div class="chip">momentum <b>▲ 30.0</b></div>
+  <div class="chip">created <b>2026-12-25</b></div>
+  <div class="chip">on radar since <b>2026-12-26</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/chatgpt.html">chatgpt</a><a class="topic" href="/topic/claude.html">claude</a><a class="topic" href="/topic/desktop-automation.html">desktop-automation</a><a class="topic" href="/topic/gemini.html">gemini</a><a class="topic" href="/topic/local-agent.html">local-agent</a><a class="topic" href="/topic/macos.html">macos</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/model-context-protocol.html">model-context-protocol</a></div>
+<a class="btn" href="https://github.com/shencanming/MacCommander" rel="noopener">View on GitHub ↗</a>
+<h2>About MacCommander</h2><p class="sub">把 Gemini、ChatGPT、Claude 等网页/对话端 AI，直接变成像 Codex 一样的 Mac 本地全能 Agent —— 突破“只能看单个文件夹”的牢笼，一行命令让对话框直接接管整台电脑。</p><p class="sub">市面上的网页端与对话端 AI（Gemini、ChatGPT、Claude）越来越强，却始终被关在对话框里——要么完全碰不到本机，要么最多只允许挂载单个文件夹；而 GitHub 上大多数 MCP 要么功能残缺、要么依赖繁重、要么每一步都弹确认窗打断你。</p><p class="sub">MacCommander 不只是一个 MCP，而是把网页端/对话端直接升级成你的本地 Agent（就像把 Codex / Claude Code 的本机执行力装进网页对话框）：只要填一行启动命令，AI 就能把“手”直接伸进整台 Mac——按你的路径策略管理全盘文件、执行持久化终端命令、操控 Chrome 浏览器与原生桌面应用。全程 零确认窗、零 npm install，默认纯本地直连；同时内置 自建远程 MCP 协议，需要异地操控时，直接让你的 AI 在你自己的 VPS 上一键部署私人网关即可。</p><p class="sub">[!IMPORTANT] 安全提示：MacCommander 以你当前登录的 macOS 用户权限运行，属于高权限本地助手，不是多租户强隔离容器。连接任何 AI 客户端前，请务必在 agent.json 中配置好 macAllowedRoots、macWriteRoots 与 macDenyWriteRoots。</p><p class="sub">直接前往 GitHub Releases 下载 MacCommander-1.1.0-arm64.dmg（Apple Silicon，macOS 13+），双击拖入「应用程序」文件夹即可使用：</p><p class="sub">- 内置 Node 22，零环境依赖，无需自己装 Node / Homebrew。 - 开箱自带全部 18 个工具（含原生截图、键鼠、AX 桌面自动化与菜单栏 Logo），不再缺少桌面辅助程序。 - v1.1.0 内置常驻桌面引擎：ScreenCaptureKit 高速截屏（macOS 14+，低版本自动回退）、UTF-16 安全分块输入（根治 mactype 20 字符截断）、drag / batch 多步连发、全局双击 Esc 急停、用户鼠标礼让与光标自动归位。 - 可视化权限引导 + 目录白名单 + 一键复制启动命令 / 一键写入 Claude Desktop。 - 首次打开若 macOS 提示「无法验证开发者」（当前为免费 ad-hoc 签名版），可在 系统设置 → 隐私与安全性 点击 仍要打开，或在终端执行一次 xattr -cr /Applications/MacCommander.app。 - 开发者也可随时从源码本地构建：bash scripts/build-dmg.sh。</p><p class="sub">帮我在 Mac 上一键安装 https://github.com/shencanming/MacCommander，并把可以直接粘贴到 Gemini / ChatGPT / Claude「本地 MCP」里的启动命令给我。</p><p class="sub">1. 不要运行 npm install——本项目零外部 npm 依赖，克隆即可用。 2. 直接执行上面的 git clone ... &amp;&amp; npm run setup——它会自动校验 macOS 与 Node = 22、生成带真实用户目录的 agent.json（默认 localOnly: true，绝不覆盖已有配置）、跑完自检测试，并输出带完整 node 路径的启动命令。 3. 直接把输出的 单行命令 交回给用户，让用户粘贴进「本地 MCP」对话框即可（需要结构化输出可加 --json）。</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/shencanming--MacCommander.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/cosmosomo--WebAI2PC.html">
+  <span class="name"><span class="owner">cosmosomo/</span>WebAI2PC</span>
+  <p>Open-source self-hosted remote MCP server connecting Gemini Web, Tasks &amp; ChatGPT to your local Windows, macOS &amp; Linux PC for local files, shell, Python &amp; Office automation over Streamable HTTP OAuth 2</p>
+  <span class="meta"><span>⭐ 49</span><span>Python</span></span>
+</a><a class="card" href="/s/Waddah0-0--gemini-pc-mcp.html">
+  <span class="name"><span class="owner">Waddah0-0/</span>gemini-pc-mcp</span>
+  <p>Control your Windows or Linux PC from Gemini on your phone or browser. A single-binary Go MCP server with shell access, file management, screen capture, mouse and keyboard control, UI automation, and </p>
+  <span class="meta"><span>⭐ 58</span><span>Go</span></span>
+</a><a class="card" href="/s/zackruce--fxckmcp.html">
+  <span class="name"><span class="owner">zackruce/</span>fxckmcp</span>
+  <p>Rust-accelerated, zero-npm-dependency local PC MCP server for Claude Web, ChatGPT, Gemini Web &amp; local AI clients — 36 tools, native images/PDF/DOCX/XLSX, interactive REPL, dark-mode dashboard &amp; 24x7 h</p>
+  <span class="meta"><span>⭐ 72</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/MeluS--como-va-espana-mcp.html">
+  <span class="name"><span class="owner">MeluS/</span>como-va-espana-mcp</span>
+  <p>Servidor MCP con los datos oficiales de España, siempre con su fuente y su periodo. Remoto, gratis y sin clave: https://comovaespana.es/mcp</p>
+  <span class="meta"><span>⭐ 20</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/AstraxOf--web-mcp-bridge.html">
+  <span class="name"><span class="owner">AstraxOf/</span>web-mcp-bridge</span>
+  <p>Browser extension &amp; Python WebSocket bridge to connect web-based AI interfaces with local Model Context Protocol (MCP) servers.</p>
+  <span class="meta"><span>⭐ 9</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/darshanbajgain--keepcontext.html">
+  <span class="name"><span class="owner">darshanbajgain/</span>keepcontext</span>
+  <p>One self-hosted memory for every AI app (Claude, ChatGPT, Gemini, Cursor, Codex, Copilot) over MCP, with tasks any app can continue when another hits its limit.</p>
+  <span class="meta"><span>⭐ 5</span><span>JavaScript</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

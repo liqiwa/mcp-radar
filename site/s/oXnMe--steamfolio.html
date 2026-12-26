@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>oXnMe/steamfolio — MCP Server | MCP Radar</title>
+<meta name="description" content="Native GPU-accelerated Rust desktop app (GPUI) &amp; MCP Server for organizing Steam game libraries — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/oXnMe--steamfolio.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="oXnMe/steamfolio — MCP Server | MCP Radar">
+<meta property="og:description" content="Native GPU-accelerated Rust desktop app (GPUI) &amp; MCP Server for organizing Steam game libraries — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "oXnMe/steamfolio", "description": "Native GPU-accelerated Rust desktop app (GPUI) & MCP Server for organizing Steam game libraries", "codeRepository": "https://github.com/oXnMe/steamfolio", "programmingLanguage": "Rust", "url": "https://mcp.liqiwa.com/s/oXnMe--steamfolio.html", "dateCreated": "2026-12-23"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">oXnMe/</span>steamfolio</h1>
+<p class="sub">Native GPU-accelerated Rust desktop app (GPUI) &amp; MCP Server for organizing Steam game libraries</p>
+<div class="chips">
+  <div class="chip">⭐ <b>8</b> stars</div>
+  <div class="chip">⑂ <b>1</b> forks</div>
+  <a class="chip" href="/lang/rust.html"><span class="lang-dot" style="--lang:#dea584"></span><b>Rust</b></a>
+  <div class="chip">momentum <b>▲ 28.7</b></div>
+  <div class="chip">created <b>2026-12-23</b></div>
+  <div class="chip">on radar since <b>2026-12-26</b></div>
+  
+</div>
+
+<a class="btn" href="https://github.com/oXnMe/steamfolio" rel="noopener">View on GitHub ↗</a>
+<h2>About steamfolio</h2><p class="sub">面向大库的 Steam 游戏库多维自动分类桌面应用与 MCP Server 使用 Rust 与 GPUI 构建，支持 macOS (Apple Silicon) 与 Windows (x64)</p><p class="sub">- 多来源读取完整游戏库与增量追踪：融合本地 Steam 文件（appinfo.vdf 与 v42 分片缓存、packageinfo.vdf、localconfig.vdf、libraryfolders.vdf、appmanifest.acf、cloud-storage-namespace-1.json、shortcuts.vdf）以及 Steam Web API 与公开社区列表，完整识别已安装、已隐藏、已下架、家庭共享与非 Steam 项目；每次重新扫描自动对比上次快照标记「本次新增」游戏，支持自动检测与手动浏览选择 Steam 目录。 - 多维度自动分类、可解释与分类体检：按游玩状态、题材、联机模式、特性、好评率、系列 IP 与年份等维度自动整理游戏库；点击任意游戏可在右侧抽屉查看每条分类的判定依据，并支持单条排除、自定义置顶、分类合并与规则微调；内置「分类体检」量化检查同维度 Jaccard 重叠度、碎片分类与臃肿项，支持高重叠分类一键合并与碎片一键定位。 - 外部元数据补全与多语言素材：默认集成免密钥的 Wikidata、PCGamingWiki 以及 SteamCMD PICS 归档兜底（补全已下架/缺标签游戏）与动态 populartags 标签映射，亦可选配置 IGDB；界面支持简体中文、繁體中文与 English，游戏封面（smallcapsule）与详情横幅（headerimage）跟随所选语言优先加载并自动回退，支持按需清理缓存重新拉取。 - 与 Steam 客户端一致的侧边栏排序：内置 5 套命名排序风格（智能分层、纯净 Emoji、序号严格分组、自动分类沉底、简洁括号），支持调整维度顺序、跳过未启用维度连续编号与组内进度编号，排序规则参考 Keylol 实测研究，应用内预览顺序与 Steam 侧边栏保持一致。 - 分类方案分享、安全写回与备份管理：支持自选保存目录导出精简 JSON / Markdown 分类方案并导入他人分享的文件（按自有 AppID 比对归类，未匹配自动归入待分类）；仅托管带有 scate- 前缀的自动分类，默认 100% 保护原有手动收藏夹与原生动态收藏夹（filterSpec）；零子进程实时监测 Steam 运行状态与活跃会话，写入前提供 Dry-Run Diff 预览、写前结构校验、自动备份与原子写入，支持回滚与删除历史备份，并通过单实例锁避免多开并发写入。 - 内置 10 工具 MCP Server 与应用内自动更新：支持 Stdio 与 Streamable HTTP 双模式并在应用打开时自动实时同步界面，提供 10 个工具供兼容 MCP 的 Agent 查询游戏库（含 newlyadded 筛选）、执行分类质量体检、整理待分类或碎片系列、调整规则并通过 planhash 防漂移安全写回 Steam；应用启动后台自动检查更新（GitHub 免限流直连 → gh-proxy.com → fastly.jsdelivr.net），支持一键下载并原地替换重启。</p><p class="sub">前往最新的 GitHub Release（或查看全部 Releases）下载对应平台的安装包：</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/oXnMe--steamfolio.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/wrong-nebula--sculta.html">
+  <span class="name"><span class="owner">wrong-nebula/</span>sculta</span>
+  <p>A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server</p>
+  <span class="meta"><span>⭐ 13470</span><span>Rust</span></span>
+</a><a class="card" href="/s/wrong-nebula--forma.html">
+  <span class="name"><span class="owner">wrong-nebula/</span>forma</span>
+  <p>A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server</p>
+  <span class="meta"><span>⭐ 12042</span><span>Rust</span></span>
+</a><a class="card" href="/s/erkamyaman--rust-anything.html">
+  <span class="name"><span class="owner">erkamyaman/</span>rust-anything</span>
+  <p>Rewrite your whole app in Rust, one piece at a time, checked against the original&#x27;s recorded behavior at every step. CLIs, HTTP servers and libraries in TypeScript, Python, C, Go, Ruby and Java.</p>
+  <span class="meta"><span>⭐ 7634</span><span>Rust</span></span>
+</a><a class="card" href="/s/EL4CTEO--fast-anything.html">
+  <span class="name"><span class="owner">EL4CTEO/</span>fast-anything</span>
+  <p>Don&#x27;t rewrite it in Rust. Rewrite the 5% that&#x27;s slow: profile Python, Node or Ruby apps, port the hot functions with your coding agent, prove they behave the same.</p>
+  <span class="meta"><span>⭐ 4358</span><span>Rust</span></span>
+</a><a class="card" href="/s/QwinkleTee--fastsh.html">
+  <span class="name"><span class="owner">QwinkleTee/</span>fastsh</span>
+  <p>Fast native Windows 10/11 command runner, smart web distiller, and MCP server in a standalone Rust .exe</p>
+  <span class="meta"><span>⭐ 2033</span><span>Rust</span></span>
+</a><a class="card" href="/s/sol1560--Captae.html">
+  <span class="name"><span class="owner">sol1560/</span>Captae</span>
+  <p>Local media downloader and library for macOS, Windows and Linux, with a browser extension and an MCP server for AI assistants</p>
+  <span class="meta"><span>⭐ 1652</span><span>Rust</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>
