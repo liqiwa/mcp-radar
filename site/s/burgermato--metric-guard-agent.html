@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>burgermato/metric-guard-agent — MCP Server | MCP Radar</title>
+<meta name="description" content="Deterministic statistical guardrails (2σ + Robust MAD, LMDI-I, SQL Period Audit), Agent Skill, MCP Server &amp; 33-case Eval for metric anomaly analysis. — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/burgermato--metric-guard-agent.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="burgermato/metric-guard-agent — MCP Server | MCP Radar">
+<meta property="og:description" content="Deterministic statistical guardrails (2σ + Robust MAD, LMDI-I, SQL Period Audit), Agent Skill, MCP Server &amp; 33-case Eval for metric anomaly analysis. — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "burgermato/metric-guard-agent", "description": "Deterministic statistical guardrails (2σ + Robust MAD, LMDI-I, SQL Period Audit), Agent Skill, MCP Server & 33-case Eval for metric anomaly analysis.", "codeRepository": "https://github.com/burgermato/metric-guard-agent", "programmingLanguage": "Python", "url": "https://mcp.liqiwa.com/s/burgermato--metric-guard-agent.html", "dateCreated": "2026-12-26"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">burgermato/</span>metric-guard-agent</h1>
+<p class="sub">Deterministic statistical guardrails (2σ + Robust MAD, LMDI-I, SQL Period Audit), Agent Skill, MCP Server &amp; 33-case Eval for metric anomaly analysis.</p>
+<div class="chips">
+  <div class="chip">⭐ <b>26</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/python.html"><span class="lang-dot" style="--lang:#3572A5"></span><b>Python</b></a>
+  <div class="chip">momentum <b>▲ 260.0</b></div>
+  <div class="chip">created <b>2026-12-26</b></div>
+  <div class="chip">on radar since <b>2026-12-27</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/agent-skills.html">agent-skills</a><a class="topic" href="/topic/anomaly-detection.html">anomaly-detection</a><a class="topic" href="/topic/data-analytics.html">data-analytics</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/python.html">python</a><a class="topic" href="/topic/statistics.html">statistics</a><a class="topic" href="/topic/streamlit.html">streamlit</a></div>
+<a class="btn" href="https://github.com/burgermato/metric-guard-agent" rel="noopener">View on GitHub ↗</a>
+<h2>About metric-guard-agent</h2><p class="sub">面向 AI Agent 与经营数据分析的统计学防误判 Skill、只读 MCP Server 与零依赖归因引擎</p><p class="sub">Agent Skill 五步标准化 SOP · 只读 MCP 工具链 · 双轨 2σ / 稳健 MAD 抗污染 · LMDI-I 三因子无残差分解 · 真期间 SQL 审计</p><p class="sub">核心特性 · 系统架构 · Agent Skill 与 MCP 接入 · 快速开始 · 基准评测 · Roadmap</p><p class="sub">- 标准化 Agent Skill（skill/SKILL.md）：内置「口径确认 → 只读审计 → 双轨基线检测 → 无残差归因与人货场拆解 → 人工复核闭环」五步 SOP，约束 AI Agent 全程调用确定性工具完成取数与计算，输出带证据 SHA-256 摘要的可追溯报告。 - 零依赖只读 MCP Server：基于 Python 标准库实现 JSON-RPC 2.0 over stdio，暴露 6 个只读分析工具与 Skill 文档资源；数据库强制 PRAGMA queryonly = ON 与参数化查询，支持直接挂载到 Claude Desktop、Cursor、Antigravity 等 Agent 客户端。 - 双轨同星期异动检测：以目标日前 8 周同星期为基线，严格截断 d 查看 metric-guard analyze --date 2026-06-20 --metric gmv 实测输出示例</p><p class="sub">如需在浏览器中交互查看控制图、LMDI-I 瀑布图或调试 MCP JSON-RPC 报文，可按需安装可选前端依赖并启动：</p><p class="sub">内置 11 类 33 项确定性统计学边界测试用例，横向对比 Global Z-Score、Rolling 7-Day (Zero-Fill) 与 MetricGuard（逐题结果见 eval/evalreport.md，执行 python eval/runeval.py 即可复现）：</p><p class="sub">评测维度（每类 3 题） Global Z-Score Rolling 7-Day (Zero-Fill) MetricGuard --- :---: :---: :---: 1. 周期性误报防线 (Weekday Seasonality) 0 / 3 0 / 3 3 / 3 2. 缺数/未到齐陷阱 (Missing Data Trap) 0 / 3 0 / 3 3 / 3 3. 真实异动检出 (True Anomaly Detection) 2 / 3 2 / 3 3 / 3 4. 样本不足拒答 (Insufficient History) 1 / 3 1 / 3 3 / 3 5. 防未来穿越与自污染 (No Leakage) 0 / 3 3 / 3 3 / 3 6. 非加总指标防误算 (Non-Additive Guard) 0 / 3 0 / 3 3 / 3 7. 零方差/零均值边界保护 (Zero Boundary) 0 / 3 0 / 3 3 / 3 8. 维度对账与未知项保护 (Reconciliation Guard) 0 / 3 0 / 3 3 / 3 9. 历史基线污染与掩蔽防线 (Robust MAD Guard) 0 / 3 0 / 3 3 / 3 10. LMDI 三因子无残差分解 (LMDI-I Exactness) 1 / 3 1 / 3 3 / 3 11. 非加总真期间核算与偏差审计 (Period Exactness) 0 / 3 0 / 3 3 / 3 总计（33 题） 4 / 33 (12.1%) 7 / 33 (21.2%) 33 / 33 (100.0%)</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/burgermato--metric-guard-agent.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/Alpha-Park--genpark-spreadsheet-data-sanitization-normalizer-skill.html">
+  <span class="name"><span class="owner">Alpha-Park/</span>genpark-spreadsheet-data-sanitization-normalizer-skill</span>
+  <p>Tabular spreadsheet data sanitization normalizer (Livedocs / Julius)</p>
+  <span class="meta"><span>⭐ 8</span><span>Python</span></span>
+</a><a class="card" href="/s/alphaparkinc--genpark-statistical-anomaly-zscore-detector-skill.html">
+  <span class="name"><span class="owner">alphaparkinc/</span>genpark-statistical-anomaly-zscore-detector-skill</span>
+  <p>Multi-dimensional anomaly and IQR outlier detector (Hex / Julius AI)</p>
+  <span class="meta"><span>⭐ 8</span><span>Python</span></span>
+</a><a class="card" href="/s/Alpha-Park--genpark-multi-table-schema-foreign-key-inferrer-skill.html">
+  <span class="name"><span class="owner">Alpha-Park/</span>genpark-multi-table-schema-foreign-key-inferrer-skill</span>
+  <p>Relational database foreign key &amp; ERD path inferrer (Dataherald)</p>
+  <span class="meta"><span>⭐ 8</span><span>Python</span></span>
+</a><a class="card" href="/s/alphaparkinc--genpark-executive-bi-metric-narrative-synthesizer-skill.html">
+  <span class="name"><span class="owner">alphaparkinc/</span>genpark-executive-bi-metric-narrative-synthesizer-skill</span>
+  <p>Executive BI KPI metric narrative brief synthesizer (Tableau Pulse)</p>
+  <span class="meta"><span>⭐ 8</span><span>Python</span></span>
+</a><a class="card" href="/s/alphaparkinc--genpark-spreadsheet-data-sanitization-normalizer-skill.html">
+  <span class="name"><span class="owner">alphaparkinc/</span>genpark-spreadsheet-data-sanitization-normalizer-skill</span>
+  <p>Tabular spreadsheet data sanitization normalizer (Livedocs / Julius)</p>
+  <span class="meta"><span>⭐ 8</span><span>Python</span></span>
+</a><a class="card" href="/s/Alpha-Park--genpark-statistical-anomaly-zscore-detector-skill.html">
+  <span class="name"><span class="owner">Alpha-Park/</span>genpark-statistical-anomaly-zscore-detector-skill</span>
+  <p>Multi-dimensional anomaly and IQR outlier detector (Hex / Julius AI)</p>
+  <span class="meta"><span>⭐ 8</span><span>Python</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

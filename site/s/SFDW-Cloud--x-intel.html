@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SFDW-Cloud/x-intel — MCP Server | MCP Radar</title>
+<meta name="description" content="无界面静默后台（Headless）X.com AI 情报搜索、蓝V流速增长台与六维反茧房破圈雷达 MCP 总控引擎：内置纯 Python 0.07ms 签名、免登录搜人/搜列表、每小时曝光流速与🎯抢前排雷达、蓝V 5M增长驾驶舱及 SQLite FTS5 知识库，一键接入 17 款 AI 客户端调用 — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/SFDW-Cloud--x-intel.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="SFDW-Cloud/x-intel — MCP Server | MCP Radar">
+<meta property="og:description" content="无界面静默后台（Headless）X.com AI 情报搜索、蓝V流速增长台与六维反茧房破圈雷达 MCP 总控引擎：内置纯 Python 0.07ms 签名、免登录搜人/搜列表、每小时曝光流速与🎯抢前排雷达、蓝V 5M增长驾驶舱及 SQLite FTS5 知识库，一键接入 17 款 AI 客户端调用 — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "SFDW-Cloud/x-intel", "description": "无界面静默后台（Headless）X.com AI 情报搜索、蓝V流速增长台与六维反茧房破圈雷达 MCP 总控引擎：内置纯 Python 0.07ms 签名、免登录搜人/搜列表、每小时曝光流速与🎯抢前排雷达、蓝V 5M增长驾驶舱及 SQLite FTS5 知识库，一键接入 17 款 AI 客户端调用 34 个 MCP 工具。", "codeRepository": "https://github.com/SFDW-Cloud/x-intel", "programmingLanguage": "Python", "url": "https://mcp.liqiwa.com/s/SFDW-Cloud--x-intel.html", "dateCreated": "2026-12-24"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">SFDW-Cloud/</span>x-intel</h1>
+<p class="sub">无界面静默后台（Headless）X.com AI 情报搜索、蓝V流速增长台与六维反茧房破圈雷达 MCP 总控引擎：内置纯 Python 0.07ms 签名、免登录搜人/搜列表、每小时曝光流速与🎯抢前排雷达、蓝V 5M增长驾驶舱及 SQLite FTS5 知识库，一键接入 17 款 AI 客户端调用 34 个 MCP 工具。</p>
+<div class="chips">
+  <div class="chip">⭐ <b>4</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/python.html"><span class="lang-dot" style="--lang:#3572A5"></span><b>Python</b></a>
+  <div class="chip">momentum <b>▲ 20.0</b></div>
+  <div class="chip">created <b>2026-12-24</b></div>
+  <div class="chip">on radar since <b>2026-12-27</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/ai-agent.html">ai-agent</a><a class="topic" href="/topic/antigravity.html">antigravity</a><a class="topic" href="/topic/claude-code.html">claude-code</a><a class="topic" href="/topic/cursor.html">cursor</a><a class="topic" href="/topic/graphql.html">graphql</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/twitter.html">twitter</a><span class="topic">x</span></div>
+<a class="btn" href="https://github.com/SFDW-Cloud/x-intel" rel="noopener">View on GitHub ↗</a>
+<h2>About x-intel</h2><p class="sub">X-Intel 是专为 AI Agent 与开发者 打造的无界面静默后台（Headless）X.com (Twitter) 信息搜索、情报采集与本地 SQLite FTS5 知识库总控引擎。</p><p class="sub">传统 X 数据获取往往面临官方 API 昂贵、浏览器爬虫弹窗占资源且易触发前端水合阻塞、第三方公共接口频繁 500/503 限流以及静态关注名单导致严重信息茧房等痛点。X-Intel (v1.4.0) 内置了基于 X 2026 Web 原生纯 HTTP GraphQL 协议 的自包含极速引擎（xgraphql + 纯 Python 0.07ms 免浏览器离线 txid 签名 + Guest-First 自动省流网关）、每小时/每分钟曝光流速与蓝 V 增长驾驶舱（含 🎯 抢前排神评雷达 &amp; 双向互动看板）、六维反信息茧房全网破圈雷达 与 6 大可插拔数据源智能路由，在不弹窗、不抢占桌面焦点、免配置 API Key 即可开箱运行的前提下，通过标准 Model Context Protocol (MCP · 双通道 Stdio + Streamable HTTP)、纯 JSON CLI 与 REST OpenAPI，将全部 34 个模块化情报与增长工具 与 4 个结构化状态资源 完整开放给本机及云端所有主流 AI 客户端。</p><p class="sub">- 作者 X (Twitter)：@zhanx888 - 作者 Telegram：@zhanx888 - Telegram 频道：点击订阅频道（https://t.me/+qy1p4ZKVVv5kMTI1） - Telegram 交流群：点击加入交流群（https://t.me/+lHmFwetfHvkzMDE1）</p><p class="sub">- 纯 HTTP 原生 GraphQL 免 Key 开箱即用（自带 429 秒换 guesttoken 无限续航 + 免登录 TickerPostsQuery 搜人/搜列表）：内置仅 ~320KB 的自包含 862 个 GraphQL 操作字典（完整开放全部 603 个只读 Query）；当免登录连续高频请求触发单 guesttoken 的 429 限流时，底层零等待自动申请新 guesttoken 原地满血续航。无需 API Key、无需账号 Cookie、无需启动浏览器渲染页面，克隆仓库即可秒级查询单帖详情、双通道万字 X Article 长文、完整对话线程与精选高赞评论、博主完整画像、免登录原生分页搜博主（People）与搜公开行业列表（Lists）、纯数字 userid 批量反查、大 V 真实付费订阅真粉数透视、账号建号首推考古、千条精选高光深翻、全球实时热榜及公开社群演示视频流。 - 原生每小时曝光流速、🎯 抢前排神评雷达与蓝 V 5M 增长驾驶舱：所有工具返回的每条推文均自动附带 velocity 指标（每小时曝光 viewsperhour、每分钟曝光 viewsperminute、🌱萌芽~🌋喷发 五档热度徽标、基于 SQLite 历史快照的二阶瞬时加速度 📈加速起飞 及相对作者日常发酵中位曝光的爆发倍数）；内置 xreplyradar 主动扫描刚发出的高流速低评论热帖抢占前排，内置 xgrowthcockpit 一键输出 500K/5M 曝光达标进度预测、0-100 粉丝质量指数名片与 回我 X · 我回 Y 双向互动看板。 - 纯 Python 0.07ms 离线 txid 签名 + Guest-First 省流网关 + 多号池 365 天滚动保活：完整还原 X 2026 x-client-transaction-id 纯 Python 算法（无需启动 Node 或无头浏览器，与官方 JS 逐字节 SHA-256 对拍一致）；开启 Guest-First 自动省流路由（19 个公开读操作自动优先走免登录通道</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/SFDW-Cloud--x-intel.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/SFDW-Cloud--muse-cockpit.html">
+  <span class="name"><span class="owner">SFDW-Cloud/</span>muse-cockpit</span>
+  <p>官方 Muse Windows 桌面端（Muse.Root）多账号沙箱隔离与 AI MCP 批量总控台：内置完整运行库与多协议代理核心（免配环境开箱即用），支持后台协议直登、单窗口独立出口 IP 防泄漏、1:1 无边框原生内嵌群控、本地文件/文件夹直传、电脑操控权限管控，自动识别本机 17 款 AI 工具一键接入 39 个结构化 MCP 工具。</p>
+  <span class="meta"><span>⭐ 6</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/zhiyuanvision-lang--ClaimDiff.html">
+  <span class="name"><span class="owner">zhiyuanvision-lang/</span>ClaimDiff</span>
+  <p>Git diff &amp; AI code review built for coding agents: group massive multi-file git diffs by feature, catch unimplemented claims and silent edits 100% locally, then commit, revert, or send feedback one fe</p>
+  <span class="meta"><span>⭐ 5</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/zj895168-SHEEP--geminidock-win.html">
+  <span class="name"><span class="owner">zj895168-SHEEP/</span>geminidock-win</span>
+  <p>🚀 Windows版 GeminiDock | 把 Gemini Pro/Ultra (Neon/Deep Think) 网页版变成零依赖纯后台 MCP 子代理！不抢鼠标、不要隧道、不碰Cookie解密，支持多轮追问+网页生图高清原图导出，直连 Antigravity / Claude Code / Cursor / Codex，白嫖双倍额度 (2× Quota)</p>
+  <span class="meta"><span>⭐ 4</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/xiaoguo123456--qc-meteo.html">
+  <span class="name"><span class="owner">xiaoguo123456/</span>qc-meteo</span>
+  <p>免费中国城市天气(3577城)、全国中央气象台实时预警、ECMWF/GFS/GRAPES数值预报与ERA5历史API · 零依赖CLI(qc-meteo) / AI Skill / Remote MCP Server</p>
+  <span class="meta"><span>⭐ 183</span><span>Python</span></span>
+</a><a class="card" href="/s/Ssbullock--kicad-pilot.html">
+  <span class="name"><span class="owner">Ssbullock/</span>kicad-pilot</span>
+  <p>99-tool KiCad 9/10 MCP engineering harness + native docked AI Chat plugin for PCB &amp; Schematic editors — Plan Mode floorplanning, Rust A* &amp; diff-pair routing, datasheet-first MCU pin swapping, and Curs</p>
+  <span class="meta"><span>⭐ 69</span><span>Python</span></span>
+</a><a class="card" href="/s/tokensafe-dev--tokensafe.html">
+  <span class="name"><span class="owner">tokensafe-dev/</span>tokensafe</span>
+  <p>Reduce your AI bills by up to 99%. Your agents read only needed code, keep prompt caches intact across turns, and keep secrets out of git.</p>
+  <span class="meta"><span>⭐ 41</span><span>Python</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

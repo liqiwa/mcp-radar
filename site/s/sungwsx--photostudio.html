@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>sungwsx/photostudio — MCP Server | MCP Radar</title>
+<meta name="description" content="PhotoStudio — local-first, Chinese-first Photoshop-style image editor with a 55-tool MCP server, built-in AI assistant, auto-update, 25-filter gallery — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/sungwsx--photostudio.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="sungwsx/photostudio — MCP Server | MCP Radar">
+<meta property="og:description" content="PhotoStudio — local-first, Chinese-first Photoshop-style image editor with a 55-tool MCP server, built-in AI assistant, auto-update, 25-filter gallery — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "sungwsx/photostudio", "description": "PhotoStudio — local-first, Chinese-first Photoshop-style image editor with a 55-tool MCP server, built-in AI assistant, auto-update, 25-filter gallery, AI best-photo picker, local OCR, PSD import/expo", "codeRepository": "https://github.com/sungwsx/photostudio", "programmingLanguage": "JavaScript", "url": "https://mcp.liqiwa.com/s/sungwsx--photostudio.html", "dateCreated": "2026-12-23"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">sungwsx/</span>photostudio</h1>
+<p class="sub">PhotoStudio — local-first, Chinese-first Photoshop-style image editor with a 55-tool MCP server, built-in AI assistant, auto-update, 25-filter gallery, AI best-photo picker, local OCR, PSD import/expo</p>
+<div class="chips">
+  <div class="chip">⭐ <b>4</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/javascript.html"><span class="lang-dot" style="--lang:#f1e05a"></span><b>JavaScript</b></a>
+  <div class="chip">momentum <b>▲ 13.3</b></div>
+  <div class="chip">created <b>2026-12-23</b></div>
+  <div class="chip">on radar since <b>2026-12-27</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/ai-agent.html">ai-agent</a><span class="topic">batch-processing</span><span class="topic">doubao</span><a class="topic" href="/topic/electron.html">electron</a><a class="topic" href="/topic/image-editor.html">image-editor</a><a class="topic" href="/topic/local-first.html">local-first</a><a class="topic" href="/topic/macos.html">macos</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/ocr.html">ocr</a><span class="topic">photoshop-alternative</span><a class="topic" href="/topic/psd.html">psd</a><a class="topic" href="/topic/windows.html">windows</a></div>
+<a class="btn" href="https://github.com/sungwsx/photostudio" rel="noopener">View on GitHub ↗</a><a class="btn ghost" href="https://github.com/sungwsx/photostudio/releases/latest" rel="noopener nofollow">Homepage ↗</a>
+<h2>About photostudio</h2><p class="sub">PhotoStudio 是一个用 Electron + 原生 HTML / CSS / JavaScript 写的 Photoshop 风格图像编辑器：有真实的图层、选区、画笔、文字、形状、调整和历史记录；同时把同一套画布能力暴露成 55 个 MCP 工具，让豆包、Claude Desktop、Cursor、Codex 等 Agent 在对话里直接打开、编辑、验证、导出本地图片。</p><p class="sub">不是 Photoshop 的替代品，也不是图像生成器——它是一个本地优先、可被 Agent 操作的图像工作台。 中文主用户界面；本仓库同时提供 English README 和完整中文使用手册。</p><p class="sub">- 真的能编辑，不是只回一张图。 图层、选区、画笔 / 橡皮 / 油漆桶、文字、矩形 / 椭圆、6 种调整、40 步历史、PNG / JPG 导出、.pstudio 项目格式。 - Agent 原生。 --mcp 启动 stdio MCP server，55 个 photo 工具；另有 --mcp-http 本机 loopback Streamable HTTP。工具调用真实改动画布；隐藏窗口、无内嵌模型、无网络。 - 可验证的编辑。 文档状态给出每层 bbox 与完整文字样式；photosnapshot → 修改 → photoinspect / photoassert / photodiff，断言失败可自动回滚。不是「改完说好了」，是「验过才算好」。 - 本地智能。 离线 OCR（chisim + eng）识别 / 原位改字 / 隐私打码；本地主体选择、移除 / 替换背景；PSD 导入导出。全部在本机完成。 - 非破坏编辑。 调整图层、图层蒙版、图层组；改完随时隐藏、调不透明度或再编辑。 - AI 选最佳照片。 一次选 2–30 张同场景照片，本机逐张分析清晰度 / 曝光 / 构图 / 色彩 / 噪点 / 对比度并给出中文理由与连拍去重；可点「AI 精排」让本机 Magpie 视觉模型复评（离线自动降级为本地评分）；一键保留最佳、打开为文档或另存副本。 - 25 款离线滤镜。 滤镜 → 滤镜库…：缩略图实时预览、强度滑杆、应用到当前 / 所有图层，或存成非破坏滤镜调整图层；photolistfilters / photoapplyfilter。 - 自动更新。 打包版启动约 8 秒后静默检查 GitHub Releases（sungwsx/photostudio）；发现可安装新版本后通过系统代理在后台自动下载，SHA256SUMS.txt 校验通过才弹窗询问是否重启安装。也可「帮助 → 检查更新…」手动检查；macOS 退出后替换 .app 并重启、Windows 退出后解压替换并重启；支持「跳过此版本」。 - 配方与批处理。 6 个场景模板 + .psrecipe 配方 + --batch CLI：AI 写一次配方，100 张图批量出。 - 中文用户 / 豆包友好。 全中文界面与文档，App 内「接入 MCP」向导覆盖豆包 / Claude Desktop / Cursor / Codex / HTTP；也带豆包分步接入指南。 - 内置 AI 助手。 OpenAI Agents SDK harness + 本机 Magpie 网关；流式、工具调用、破坏性操作审批、整轮撤销、上下文压缩。 - 两种界面风格。 顶栏可随时切换「极简 / 全功能」：极简模式只保留画布和 AI 自然语言对话，适合不想学 Photoshop 操作的人；全功能模式保留完整工具栏、菜单和面板。 - 内置摄影教程。 9 节原创中文教程，覆盖曝光、对焦、构图、光线、色彩、人像、风光、后期与导出；支持标题与正文全文搜索，在 App 内直接阅读，不跳转，参考 Adobe、Nikon、Canon、Camb</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/sungwsx--photostudio.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/klarluft--gitwarren-app.html">
+  <span class="name"><span class="owner">klarluft/</span>gitwarren-app</span>
+  <p>A cross-platform desktop app for doing local code reviews of your own git repositories. Single user, single machine, no server, no account.</p>
+  <span class="meta"><span>⭐ 11</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/Lay-quq--WeCue-WeChat-AI-Auto-Reply.html">
+  <span class="name"><span class="owner">Lay-quq/</span>WeCue-WeChat-AI-Auto-Reply</span>
+  <p>WeCue — 微信 AI 自动回复软件（macOS Apple Silicon &amp; Windows）。别人发微信消息时 AI 自动帮你回复，告别繁琐手动回复；支持配置专属知识库按资料精准作答、本人风格与数字分身、联系人记忆、群聊智能@、定时回执与 MCP 协议，数据全程本地加密。WeChat AI Auto-Reply.</p>
+  <span class="meta"><span>⭐ 7</span><span></span></span>
+</a><a class="card" href="/s/xy200303--termpilot.html">
+  <span class="name"><span class="owner">xy200303/</span>termpilot</span>
+  <p>跨平台 SSH 终端。用户在本机登录后，Agent 通过 MCP 继续操作同一条会话。你的终端，助手可以接着用。</p>
+  <span class="meta"><span>⭐ 3</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/mcptoai--MCPtoAI.html">
+  <span class="name"><span class="owner">mcptoai/</span>MCPtoAI</span>
+  <p>Connect AI models to your own computer and MCP tools — with device-side control.</p>
+  <span class="meta"><span>⭐ 3</span><span>Python</span></span>
+</a><a class="card" href="/s/vibeinging--deepseek-harness-desktop-app.html">
+  <span class="name"><span class="owner">vibeinging/</span>deepseek-harness-desktop-app</span>
+  <p>DeepSeek Harness Desktop App: a local AI desktop workspace for DSH Sessions, projects, files, web research, plugins, and Office artifacts.</p>
+  <span class="meta"><span>⭐ 487</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/vibeinging--dsh-work.html">
+  <span class="name"><span class="owner">vibeinging/</span>dsh-work</span>
+  <p>Local-first AI workbench for DSH Plugins, combining Agent sessions, project files, data analysis, web research, MCP, and Office artifacts in an Electron desktop app.</p>
+  <span class="meta"><span>⭐ 26</span><span>JavaScript</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

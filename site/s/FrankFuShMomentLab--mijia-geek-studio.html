@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FrankFuShMomentLab/mijia-geek-studio — MCP Server | MCP Radar</title>
+<meta name="description" content="米家自动化极客版 AI 编排工作台：自然语言直出原生规则、Chrome MV3 免 F5 画布同步与全屋设备台账 (MCP + Extension + Skill) — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/FrankFuShMomentLab--mijia-geek-studio.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="FrankFuShMomentLab/mijia-geek-studio — MCP Server | MCP Radar">
+<meta property="og:description" content="米家自动化极客版 AI 编排工作台：自然语言直出原生规则、Chrome MV3 免 F5 画布同步与全屋设备台账 (MCP + Extension + Skill) — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "FrankFuShMomentLab/mijia-geek-studio", "description": "米家自动化极客版 AI 编排工作台：自然语言直出原生规则、Chrome MV3 免 F5 画布同步与全屋设备台账 (MCP + Extension + Skill)", "codeRepository": "https://github.com/FrankFuShMomentLab/mijia-geek-studio", "programmingLanguage": "TypeScript", "url": "https://mcp.liqiwa.com/s/FrankFuShMomentLab--mijia-geek-studio.html", "dateCreated": "2026-12-23"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">FrankFuShMomentLab/</span>mijia-geek-studio</h1>
+<p class="sub">米家自动化极客版 AI 编排工作台：自然语言直出原生规则、Chrome MV3 免 F5 画布同步与全屋设备台账 (MCP + Extension + Skill)</p>
+<div class="chips">
+  <div class="chip">⭐ <b>3</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/typescript.html"><span class="lang-dot" style="--lang:#3178c6"></span><b>TypeScript</b></a>
+  <div class="chip">momentum <b>▲ 10.0</b></div>
+  <div class="chip">created <b>2026-12-23</b></div>
+  <div class="chip">on radar since <b>2026-12-27</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/chrome-extension.html">chrome-extension</a><a class="topic" href="/topic/home-automation.html">home-automation</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><span class="topic">mijia</span><span class="topic">miot</span><a class="topic" href="/topic/xiaomi.html">xiaomi</a></div>
+<a class="btn" href="https://github.com/FrankFuShMomentLab/mijia-geek-studio" rel="noopener">View on GitHub ↗</a>
+<h2>About mijia-geek-studio</h2><p class="sub">Node.js &amp;gt;= 20.6 &amp;nbsp;·&amp;nbsp; 局域网直连 &amp;nbsp;·&amp;nbsp; Chrome MV3 扩展 &amp;nbsp;·&amp;nbsp; MD ↔ HTML 总账 &amp;nbsp;·&amp;nbsp; MITNC-1.0</p><p class="sub">这个工具用来配合「小米中枢网关 · 自动化极客版」使用。它把原本需要在网页里拖卡片、连线、记设备参数的工作，变成一段先确认再执行的对话，并顺手维护一份能用浏览器直接查看的家庭自动化总账。</p><p class="sub">主要能力 实际体验 :--- :--- 局域网直连中枢网关 通过本地 ECJPAKE 协议连上家里的小米中枢网关，配置和设备清单都保存在自己的电脑上 Chrome 扩展自动切画布 写完规则后，已打开的极客版网页会自动切到对应规则画布，不用手动按 F5，也不会因此掉登录态 先确认、再写入、可回退 改动前会先核对真实设备参数并列出方案；新建规则默认停用，每次写入前留一份备份快照，改错可以回滚 Markdown 与网页总账同步 每次检查总账 data/00自动化总账.md，会自动导出一个离线 HTML 页面，方便按房间查看、搜索和核对待确认项</p><p class="sub">整个使用过程分为 4 步，不需要记设备 ID，也不用自己在极客版网页里反复拖卡片：</p><p class="sub">FIG. 01 — 部署连网关、描述需求并确认方案、生成草稿并切出画布、启用后补齐 App 设置并记录总账。</p><p class="sub">使用场景 手机米家 App 网页版极客版 配合本工具 :--- :--- :--- :--- 做一条多灯联动 在多个页面间逐盏选灯、调亮度和色温 手动拖出几十张卡片并连线 说清楚需求，确认方案后自动生成规则图 改完担心误触发 规则多了以后很难看全条件和动作 动错一根线需要自己排查，没有自动备份 默认先存成停用草稿，写入前自动备份，可回滚 切换查看刚建的规则 — 外部改完通常需要刷新页面并重输 6 位登录码 装好 Chrome 扩展后，画布直接切过去，不掉登录 过一段时间回头查 分散在各个房间和场景里 看得到网关规则，看不到手机 App 里的语音口令 规则、口令和待办事项集中在一份总账和离线网页里</p><p class="sub">把语音口令绑到对应房间的中控屏上，说完以后会先触发中枢网关里的虚拟事件，再由极客版规则统一控制这个房间的灯。规则启用后，工具会列出在手机米家 App 里需要补的两步操作（建「手动控制」和绑定中控屏语音训练）。</p><p class="sub">FIG. 02 — 上行：手机米家 App 绑定虚拟事件、对应房间的中控屏唤醒；下行：执行前后的顶面射灯状态对比。</p><p class="sub">生成的规则沿用米家极客版的原生格式，建完以后依然可以在网页里手动查看或调整。下面两张都是实际运行的画布截图（已裁去浏览器标签栏，并隐去了姓名和设备编号）：</p><p class="sub">FIG. 03 — 示例 A：一条语音同时打开一个房间里的多盏灯；示例 B：同一个墙面按键通过单击、双击、长按控制窗帘的关、开、停。左侧蓝色备注卡片会写清用途和使用前提。</p><p class="sub">每次更新 data/00自动化总账.md 后运行 npm run audit:ledger，脚本会检查两张表的启停状态是否一致、有没有重复规则 ID，并重新生成一个双击就能打开的离线 HTML 页面。页面支持切换全部区域 / 分区显示、表格 / 卡片视图、/ 搜索以及一键复制 ID。</p><p class="sub">FIG. 04 — 亮白模式：按区域分组显示，App 手动控制名 和 极客版规则名 放在同一行方便核对（示例数据）。</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/FrankFuShMomentLab--mijia-geek-studio.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/hehee9--codex-io.html">
+  <span class="name"><span class="owner">hehee9/</span>codex-io</span>
+  <p>Faster alternatives to Codex’s built-in tools for Windows and Chrome. / Codex 내장 도구보다 빠르게 Windows 앱과 Chrome을 제어하는 로컬 MCP 서버입니다.</p>
+  <span class="meta"><span>⭐ 31</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/opendevicedb--opendevicedb.html">
+  <span class="name"><span class="owner">opendevicedb/</span>opendevicedb</span>
+  <p>Open directory of 21,000+ devices whose protocols or firmware are already open (OpenWrt, LineageOS, coreboot, Zigbee, Z-Wave, appliances…), so nobody — human or AI agent — redoes the work. Website, JS</p>
+  <span class="meta"><span>⭐ 30</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/214140846--browser-hands.html">
+  <span class="name"><span class="owner">214140846/</span>browser-hands</span>
+  <p>Give your AI agent hands in your own browser: Chrome extension + local MCP server. Logged-in, parallel, low CPU.</p>
+  <span class="meta"><span>⭐ 27</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/PSA-Team-source--AdLibrarySpy.html">
+  <span class="name"><span class="owner">PSA-Team-source/</span>AdLibrarySpy</span>
+  <p>A free, open-source Shopify store and Meta ads spy tool. Find winning stores, see the ads they run, track competitors. Every number measured, nothing estimated.</p>
+  <span class="meta"><span>⭐ 25</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/KevinChu1110--driftnet.html">
+  <span class="name"><span class="owner">KevinChu1110/</span>driftnet</span>
+  <p>A drift net for your feeds: catch the tools, repos and articles your chats share before they drift away. Sorted, summarised, searchable, local. Any model or none; MCP for agents.</p>
+  <span class="meta"><span>⭐ 25</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/magicboss812--wled-mcp-bridge.html">
+  <span class="name"><span class="owner">magicboss812/</span>wled-mcp-bridge</span>
+  <p>MCP server that lets AI agents control WLED lights on your network</p>
+  <span class="meta"><span>⭐ 5</span><span>TypeScript</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>
