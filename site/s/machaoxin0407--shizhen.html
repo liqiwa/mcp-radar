@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>machaoxin0407/shizhen — MCP Server | MCP Radar</title>
+<meta name="description" content="拾帧 · Windows 视频下载器，支持 YouTube、B站（哔哩哔哩 / Bilibili）、抖音（Douyin）、小红书和快手。支持 4K 高清下载、播放列表与合集批量下载、MP3 提取、字幕、B站弹幕和图集保存，也能下载磁力链接、BT 种子和 HTTP 直链。基于 Rust + Tauri — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/machaoxin0407--shizhen.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="machaoxin0407/shizhen — MCP Server | MCP Radar">
+<meta property="og:description" content="拾帧 · Windows 视频下载器，支持 YouTube、B站（哔哩哔哩 / Bilibili）、抖音（Douyin）、小红书和快手。支持 4K 高清下载、播放列表与合集批量下载、MP3 提取、字幕、B站弹幕和图集保存，也能下载磁力链接、BT 种子和 HTTP 直链。基于 Rust + Tauri — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "machaoxin0407/shizhen", "description": "拾帧 · Windows 视频下载器，支持 YouTube、B站（哔哩哔哩 / Bilibili）、抖音（Douyin）、小红书和快手。支持 4K 高清下载、播放列表与合集批量下载、MP3 提取、字幕、B站弹幕和图集保存，也能下载磁力链接、BT 种子和 HTTP 直链。基于 Rust + Tauri 2，提供 CLI 与 MCP。", "codeRepository": "https://github.com/machaoxin0407/shizhen", "programmingLanguage": "Rust", "url": "https://mcp.liqiwa.com/s/machaoxin0407--shizhen.html", "dateCreated": "2026-12-26"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">machaoxin0407/</span>shizhen</h1>
+<p class="sub">拾帧 · Windows 视频下载器，支持 YouTube、B站（哔哩哔哩 / Bilibili）、抖音（Douyin）、小红书和快手。支持 4K 高清下载、播放列表与合集批量下载、MP3 提取、字幕、B站弹幕和图集保存，也能下载磁力链接、BT 种子和 HTTP 直链。基于 Rust + Tauri 2，提供 CLI 与 MCP。</p>
+<div class="chips">
+  <div class="chip">⭐ <b>3</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/rust.html"><span class="lang-dot" style="--lang:#dea584"></span><b>Rust</b></a>
+  <div class="chip">momentum <b>▲ 15.0</b></div>
+  <div class="chip">created <b>2026-12-26</b></div>
+  <div class="chip">on radar since <b>2026-12-29</b></div>
+  
+</div>
+<div class="topics"><span class="topic">audio-downloader</span><a class="topic" href="/topic/bilibili.html">bilibili</a><span class="topic">bilibili-downloader</span><span class="topic">bittorrent</span><a class="topic" href="/topic/douyin.html">douyin</a><span class="topic">douyin-downloader</span><span class="topic">downloader</span><a class="topic" href="/topic/ffmpeg.html">ffmpeg</a><span class="topic">hls</span><span class="topic">kuaishou</span><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/rust.html">rust</a><a class="topic" href="/topic/tauri.html">tauri</a><a class="topic" href="/topic/video-downloader.html">video-downloader</a><a class="topic" href="/topic/windows.html">windows</a><a class="topic" href="/topic/xiaohongshu.html">xiaohongshu</a><span class="topic">xiaohongshu-downloader</span><a class="topic" href="/topic/youtube.html">youtube</a><span class="topic">youtube-downloader</span><a class="topic" href="/topic/yt-dlp.html">yt-dlp</a></div>
+<a class="btn" href="https://github.com/machaoxin0407/shizhen" rel="noopener">View on GitHub ↗</a>
+<h2>About shizhen</h2><p class="sub">拾帧 · 全能下载器 YouTube · B 站（哔哩哔哩）· 抖音 · 小红书 · 快手 粘贴链接或分享文案，下载 4K 视频、整套课程、播客和图集。也支持文件直链、磁力链接和 BT 种子。 ⬇ 下载 Windows x64 便携版 · 首次配置 · 支持平台 · 下载队列</p><p class="sub">上图选了 4K 和中英两份字幕，并把起止时间设为 00:12.5 和 00:27。这样就能单独保存这段约 14.5 秒的视频。想下载完整视频，点右侧的「重置完整」即可。</p><p class="sub">- 选编码 同样是 1080p，可以看清每个选项用的是 H.264、VP9 还是 AV1，按播放设备选择。 - 只听音频 保留原音轨，或导出为 MP3、FLAC。转成 FLAC 不会恢复有损音源已丢失的细节。 - 批量选集 整套下载，或只勾选想看的几集。加载下一页时会保留已有选择。</p><p class="sub">平台 可以下载什么 --- --- YouTube 下载单条视频，或从播放列表批量选集。可选 4K / 1080p，也可以只提取原音轨、保存字幕和封面。 B 站（Bilibili） 下载高清视频、分 P 视频和合集。支持保存字幕、封面，还能把 B 站弹幕转成 ASS 字幕，离线播放也能看弹幕。 抖音、快手 直接粘贴整段分享文案，自动识别链接，下载短视频或图集。 小红书、微博 保存视频或按张挑选图片，支持下载笔记中的实况视频和背景音乐。 微信公众号、小宇宙、喜马拉雅 保存文章配图、音视频或播客单集，方便离线阅读和收听。</p><p class="sub">更多站点可通过 yt-dlp 解析。可选画质、音轨、字幕和图文素材以源页面实际提供的内容为准，部分资源需要登录或受地区限制。</p><p class="sub">多个任务同时下载时，上方曲线显示最近 60 秒的总速度。点选一个任务，右侧的「任务检查器」就会显示它的速度、已下载大小和预计剩余时间。</p><p class="sub">- 网页视频识别 用拾帧的独立窗口打开网页并播放视频，从识别出的媒体源中选择下载。部分 HLS 链接过期后可重新识别，复用已下载的分片。 - HTTP / HTTPS 文件直链 支持多线程分块下载和断点续传，适合保存大型文件。 - 磁力链接与 BT 种子 支持 BT v1、v2 和混合种子。拖入 .torrent 文件，按文件名筛选，只下载需要的视频或字幕。</p><p class="sub">1. 在 Releases 下载 shizhen-v2.3.0-windows-x64.zip，用同页的 SHA256SUMS.txt 核对下载。Source code 是给开发者的源码包。 2. 退出旧版，把 ZIP 完整解压到一个有写入权限的新文件夹，双击「拾帧.exe」。需要 WebView2 Runtime。 3. 首次在「新建下载」点击 获取并校验，从 GitHub 和 gyan.dev 获取约 139 MiB 的媒体工具。成功后可直接使用。每个文件经过长度和 SHA-256 检查，保存在程序旁的 engine 目录。支持离线配置。 4. 按 Ctrl + V 粘贴链接，选择格式，点击「开始下载」。已有用户建议先备份本地记录。便携版免安装，记录和设置仍保存在当前 Windows 用户目录。</p><p class="sub">使用命令行时，可在解压目录打开 PowerShell，运行 .\shizhen-cli.exe setup-engines 完成首次配置，再运行 .\shizhen-cli.exe doctor --json 检查。</p><p class="sub">- v2.2.0 及以后 点击左下角版本号，选择「检查更新 → 一键升级并重启」。拾帧会核对发布签名、文件大小和 SHA-256。有任务排队、下载或处理时，先等队列空闲。下载更新和等待期间都可以取消升级。 - 原地升级 请保留文件名 拾帧.exe，把完整便携包放在可写目录。升级保留 engine、设置和下载记录，原来的快捷方式也能继续用。替换失败或新版在启动确认前退出时，</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/machaoxin0407--shizhen.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/sol1560--Captae.html">
+  <span class="name"><span class="owner">sol1560/</span>Captae</span>
+  <p>Local media downloader and library for macOS, Windows and Linux, with a browser extension and an MCP server for AI assistants</p>
+  <span class="meta"><span>⭐ 1652</span><span>Rust</span></span>
+</a><a class="card" href="/s/pddamq--ReelFlow.html">
+  <span class="name"><span class="owner">pddamq/</span>ReelFlow</span>
+  <p>Official douyin-open-cli GUI &amp; Local AI Short-Video Factory + 11 MCP Tools | 抖音官方 CLI 可视化工作台：抖音/小红书/B站/快手/TikTok/视频号多平台发布、官方提逐字稿、AI 爆款拆解、直播 9:16 高光切片与 Claude/Cursor MCP</p>
+  <span class="meta"><span>⭐ 128</span><span>Python</span></span>
+</a><a class="card" href="/s/aasejacobsen56168--fastdown.html">
+  <span class="name"><span class="owner">aasejacobsen56168/</span>fastdown</span>
+  <p>Fastdown — 公开短视频分享链接 → 无水印直链。CLI / MCP / REST API 用法与示例代码：TikTok、抖音、小红书、YouTube Shorts、Instagram Reels 无水印解析，Agent-first video downloader for Codex / Claude Code / Cursor.</p>
+  <span class="meta"><span>⭐ 52</span><span></span></span>
+</a><a class="card" href="/s/HMAKT99--Agasthy.html">
+  <span class="name"><span class="owner">HMAKT99/</span>Agasthy</span>
+  <p>One intelligence layer for your dev machine: every repo, runtime, package and AI tool in a live knowledge graph. Track coding agents (Claude Code, Codex, Cursor), token spend, MCP servers and processe</p>
+  <span class="meta"><span>⭐ 9</span><span>Rust</span></span>
+</a><a class="card" href="/s/DamienDrash--sayglyph.html">
+  <span class="name"><span class="owner">DamienDrash/</span>sayglyph</span>
+  <p>Free, local dictation for macOS, Windows and Linux: hold a key, speak, release – clean text in any app. Whisper and a local LLM on your device. No cloud, no account, no telemetry.</p>
+  <span class="meta"><span>⭐ 6</span><span>Rust</span></span>
+</a><a class="card" href="/s/uttam-gelot--nodh.html">
+  <span class="name"><span class="owner">uttam-gelot/</span>nodh</span>
+  <p>Know what&#x27;s backed up, and where. Free, open-source backup for Mac, Windows and Linux. Copies folders to your drives as plain files, checks every copy, and finds files with the drive unplugged.</p>
+  <span class="meta"><span>⭐ 5</span><span>Rust</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>
