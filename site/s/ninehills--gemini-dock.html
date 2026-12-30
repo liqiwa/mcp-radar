@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ninehills/gemini-dock — MCP Server | MCP Radar</title>
+<meta name="description" content="Minimal macOS Gemini.app background CLI, MCP server, and Swarm DAG/Worktree orchestrator — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/ninehills--gemini-dock.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="ninehills/gemini-dock — MCP Server | MCP Radar">
+<meta property="og:description" content="Minimal macOS Gemini.app background CLI, MCP server, and Swarm DAG/Worktree orchestrator — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "ninehills/gemini-dock", "description": "Minimal macOS Gemini.app background CLI, MCP server, and Swarm DAG/Worktree orchestrator", "codeRepository": "https://github.com/ninehills/gemini-dock", "programmingLanguage": "Go", "url": "https://mcp.liqiwa.com/s/ninehills--gemini-dock.html", "dateCreated": "2026-12-28"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">ninehills/</span>gemini-dock</h1>
+<p class="sub">Minimal macOS Gemini.app background CLI, MCP server, and Swarm DAG/Worktree orchestrator</p>
+<div class="chips">
+  <div class="chip">⭐ <b>9</b> stars</div>
+  <div class="chip">⑂ <b>1</b> forks</div>
+  <a class="chip" href="/lang/go.html"><span class="lang-dot" style="--lang:#00ADD8"></span><b>Go</b></a>
+  <div class="chip">momentum <b>▲ 47.0</b></div>
+  <div class="chip">created <b>2026-12-28</b></div>
+  <div class="chip">on radar since <b>2026-12-30</b></div>
+  
+</div>
+
+<a class="btn" href="https://github.com/ninehills/gemini-dock" rel="noopener">View on GitHub ↗</a>
+<h2>About gemini-dock</h2><p class="sub">通过 CLI、MCP 或 Swarm 在后台调度 macOS 原生 Gemini.app 的任务模式。Go 调度器通过 Swift 辅助程序调用 macOS 辅助功能接口，使用本地文件传递任务和结果。</p><p class="sub">适用于 Apple Silicon 和 macOS 15 及以上版本。请先安装并登录 /Applications/Gemini.app，确认可以使用任务模式。发布包包含预编译的 CLI 和辅助程序，无需安装 Go 或 Xcode。</p><p class="sub">[!IMPORTANT] 首次建池前，请在 Gemini.app → 设置 → 任务 →「关联的文件夹」中添加工作目录或可信的父目录。 例如，添加 ~/src 后，~/src/tmp 下的项目就能匹配该父目录。派发时若 Gemini 再次请求子目录访问权限，gemini-dock 会核对当前托管会话、任务提示和目录名，匹配后自动点击「允许」。</p><p class="sub">matchtype 为 exact 表示已关联当前目录，parent 表示已关联上级目录。退出码 13 表示没有匹配项，请检查当前 Gemini 账号的「关联的文件夹」。</p><p class="sub">如果侧边栏的「全部」会话分组已收起，建池和查询会话时会在后台展开该分组。槽位全部占用时，dispatch 返回 no idle slot available for mount root，请等槽位空闲后再提交。遇到 MAYBESENT 时，先检查原任务的状态和结果文件，避免重复派发。</p><p class="sub">下列命令中的 CONVID 取自 convs 输出的 convid，JOBID 取自 dispatch 输出的 id。</p><p class="sub">按 Swarm 规范 编写 .gemini-dock/swarm.json，将 swarm run 返回的运行标识赋给 RUNID。</p><p class="sub">- 核心调度 MCP（9 工具：dispatch、followup、status、cancel、convs、newconv、swarmrun、swarmstatus、swarmmerge）：</p><p class="sub">- 本地执行 shell-mcp（5 工具：hostexec、readfiles、editfile、rgsearch、listdir，受 Guardian 策略与 0600 审计日志管控）：</p><p class="sub">通用 Skill 位于仓库 skills/gemini-dock/ 目录，兼容 Claude Code、Codex、Antigravity、Cursor、OpenCode 等宿主，按个人管理工具手动软链或复制即可。</p><p class="sub">需要 Go 1.24 及以上版本和 Xcode Command Line Tools。</p><p class="sub">make release VERSION=v0.1.1 在 dist/ 中生成单文件安装脚本、压缩包和 SHA256SUMS。make test-release 会先打包，再执行安装测试。完整流程见 端到端测试清单。</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/ninehills--gemini-dock.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/web-casa--divemakeup.html">
+  <span class="name"><span class="owner">web-casa/</span>divemakeup</span>
+  <p>Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows &amp; Linux — real-time voice, click-through screen annotation, read-only by default, BYOK (Qwen, Gemini Live, OpenAI, Ollama) &amp; </p>
+  <span class="meta"><span>⭐ 1364</span><span>Go</span></span>
+</a><a class="card" href="/s/okf-memory--okf-agent-memory.html">
+  <span class="name"><span class="owner">okf-memory/</span>okf-agent-memory</span>
+  <p>Git-native persistent memory for AI coding agents. Implements Google OKF v0.2 with sub-300µs in-memory BM25 search, embedded MCP server, and progressive disclosure. Slashes token bloat by 80% with zer</p>
+  <span class="meta"><span>⭐ 553</span><span>Go</span></span>
+</a><a class="card" href="/s/wisemeadowlarkspike--Gemini-Config-Checker-.html">
+  <span class="name"><span class="owner">wisemeadowlarkspike/</span>Gemini-Config-Checker-</span>
+  <p>Chain region scanner: find proxy configs that get you into Google AI Studio and Gemini (signed-in browser check, anti-DPI, Windows/macOS/Linux/Android) </p>
+  <span class="meta"><span>⭐ 472</span><span>Go</span></span>
+</a><a class="card" href="/s/VisionWormStudio--Gemini-Config-Checker-.html">
+  <span class="name"><span class="owner">VisionWormStudio/</span>Gemini-Config-Checker-</span>
+  <p>Chain region scanner: find proxy configs that get you into Google AI Studio and Gemini (signed-in browser check, anti-DPI, Windows/macOS/Linux/Android) </p>
+  <span class="meta"><span>⭐ 472</span><span>Go</span></span>
+</a><a class="card" href="/s/WestLocksmithSpout--Gemini-Config-Checker-.html">
+  <span class="name"><span class="owner">WestLocksmithSpout/</span>Gemini-Config-Checker-</span>
+  <p>Chain region scanner: find proxy configs that get you into Google AI Studio and Gemini (signed-in browser check, anti-DPI, Windows/macOS/Linux/Android) </p>
+  <span class="meta"><span>⭐ 472</span><span>Go</span></span>
+</a><a class="card" href="/s/Violetnyudress--Gemini-Config-Checker-.html">
+  <span class="name"><span class="owner">Violetnyudress/</span>Gemini-Config-Checker-</span>
+  <p>Chain region scanner: find proxy configs that get you into Google AI Studio and Gemini (signed-in browser check, anti-DPI, Windows/macOS/Linux/Android) </p>
+  <span class="meta"><span>⭐ 472</span><span>Go</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

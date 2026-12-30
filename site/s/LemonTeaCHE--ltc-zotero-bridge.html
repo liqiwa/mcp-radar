@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LemonTeaCHE/ltc-zotero-bridge — MCP Server | MCP Radar</title>
+<meta name="description" content="Zotero Bridge: headless Zotero 7+ live context/navigation plugin, universal MCP server, relay, and skills — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/LemonTeaCHE--ltc-zotero-bridge.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="LemonTeaCHE/ltc-zotero-bridge — MCP Server | MCP Radar">
+<meta property="og:description" content="Zotero Bridge: headless Zotero 7+ live context/navigation plugin, universal MCP server, relay, and skills — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "LemonTeaCHE/ltc-zotero-bridge", "description": "Zotero Bridge: headless Zotero 7+ live context/navigation plugin, universal MCP server, relay, and skills", "codeRepository": "https://github.com/LemonTeaCHE/ltc-zotero-bridge", "programmingLanguage": "JavaScript", "url": "https://mcp.liqiwa.com/s/LemonTeaCHE--ltc-zotero-bridge.html", "dateCreated": "2026-12-29"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">LemonTeaCHE/</span>ltc-zotero-bridge</h1>
+<p class="sub">Zotero Bridge: headless Zotero 7+ live context/navigation plugin, universal MCP server, relay, and skills</p>
+<div class="chips">
+  <div class="chip">⭐ <b>5</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/javascript.html"><span class="lang-dot" style="--lang:#f1e05a"></span><b>JavaScript</b></a>
+  <div class="chip">momentum <b>▲ 50.0</b></div>
+  <div class="chip">created <b>2026-12-29</b></div>
+  <div class="chip">on radar since <b>2026-12-30</b></div>
+  
+</div>
+
+<a class="btn" href="https://github.com/LemonTeaCHE/ltc-zotero-bridge" rel="noopener">View on GitHub ↗</a>
+<h2>About ltc-zotero-bridge</h2><p class="sub">无 UI 的 Zotero 7+ 桥接插件（Zotero Bridge）与 4 工具通用 MCP Server（zotero-bridge-mcp），让任意支持 MCP 的 Agent 自动感知你当前正在看的文献、页码与划词（支持多设备自动跟随最近活跃端），并支持原文高亮跳转与插图笔记。文献检索、全文阅读与批注管理配合 zotero-cli 使用。</p><p class="sub">方案类型 代表项目 特点 局限 ------------ 外部库级 MCP zotero-mcp、ZotSeek 等 通过本地数据库 / API 提供完整的文献检索与读写工具 无法感知 Zotero 当前打开的 PDF、页码与未批注划词；挂几十个工具较占上下文 Zotero 侧边栏插件 Zotero Agent、Zotero GPT、PapersGPT 等 直接在 Zotero 侧边栏内对话，原生感知当前阅读页 绑定 Zotero 窄侧边栏界面，难以与外部 ADE（如 Codex、Claude Code、Cursor、Orca、T3 Code）或本地写作/代码工作区联动 插件内嵌全套 MCP cookjohn/zotero-mcp 等 在插件内部暴露整套库读写 MCP 主要面向单机本机场景，缺少跨设备推送与多端活跃仲裁 本项目（ltc-zotero-bridge） Zotero Bridge + zotero-bridge-mcp + zotero-cli 无 UI 插件 + 4 工具轻量 MCP 专注实时焦点、划词与原文高亮跳转，检索与批注配合 zotero-cli；支持远程 ADE + 本地 Zotero 跨设备阅读并自动跟随活跃端 不内置聊天界面，需配合支持 MCP 与 Shell 的外部 Agent 使用</p><p class="sub">- Zotero 7+：在「设置 → 高级」勾选「允许此计算机上的其他应用程序与 Zotero 通信」。 - Python 3.11+ 与 uv。 - zotero-cli（来自 zotero-mcp-server）：</p><p class="sub">本项目只依赖其中的 zotero-cli，其附带的外部 MCP 服务（zotero-mcp serve）无需启用、可彻底关闭；Agent 只需挂载本仓库自带的 zotero-bridge-mcp。</p><p class="sub">若需本地写入（批注/笔记/标签），首次执行一次 zotero-mcp authorize-local（一次性授权命令，不启动 MCP 服务）。</p><p class="sub">在 Zotero 中打开「工具 → 插件 → 齿轮 → 从文件安装附加组件」，选择 dist/zotero-bridge.xpi。 终端执行 curl http://127.0.0.1:23119/zotero-bridge/health（Windows PowerShell 可用 Invoke-RestMethod http://127.0.0.1:23119/zotero-bridge/health），返回包含 ok: true 即生效（Zotero 11 本地服务器默认拦截浏览器直访）。</p><p class="sub">将下面配置加入客户端的 mcpServers（把 command 换成仓库实际路径；本机使用保持 ZOTEROBRIDGEBIND: &quot;off&quot;，不监听额外端口）：</p><p class="sub">- Windows：D:\path\to\ltc-zotero-bridge\mcp-server\.venv\Scripts\zotero-bridge-mcp.exe - macOS：/path/to/ltc-zotero-bridge/mcp-server/.venv/bin/zotero-bridge-mcp</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/LemonTeaCHE--ltc-zotero-bridge.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/cinderline--northcinder.html">
+  <span class="name"><span class="owner">cinderline/</span>northcinder</span>
+  <p>Open-source MCP server for comparing products and asking the buyer before purchase.</p>
+  <span class="meta"><span>⭐ 1205</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/marclou--mailcheap.html">
+  <span class="name"><span class="owner">marclou/</span>mailcheap</span>
+  <p>Newsletters where you pay for the emails you send, not for dormant subscribers, at a fraction of the price of beehiiv and the like. Open source: self-host it, or use mailcheap.ai.</p>
+  <span class="meta"><span>⭐ 1078</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/mocasus--unprompted.html">
+  <span class="name"><span class="owner">mocasus/</span>unprompted</span>
+  <p>Art-directed web design engine &amp; anti-slop filter for AI coding agents: 6 WCAG archetypes, Tailwind v4 &amp; shadcn exporters, 25-rule CLI gate + auto-fixer, and 5-tool MCP server.</p>
+  <span class="meta"><span>⭐ 664</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/sv-number--mcp-server.html">
+  <span class="name"><span class="owner">sv-number/</span>mcp-server</span>
+  <p>MCP server for AI agents that need a phone number: order a private number in 200+ countries, read the SMS verification code, hand it back. The widest country coverage in the category, and you can chec</p>
+  <span class="meta"><span>⭐ 598</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/vibeinging--deepseek-harness-desktop-app.html">
+  <span class="name"><span class="owner">vibeinging/</span>deepseek-harness-desktop-app</span>
+  <p>DeepSeek Harness Desktop App: a local AI desktop workspace for DSH Sessions, projects, files, web research, plugins, and Office artifacts.</p>
+  <span class="meta"><span>⭐ 487</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/ZSeven-W--craft-flow.html">
+  <span class="name"><span class="owner">ZSeven-W/</span>craft-flow</span>
+  <p>AI-native creative studio for Google Antigravity. Use your Google Flow credits to generate images and videos without an API key or Chrome extension. Edit layers, SVG text and timelines locally. Lyria </p>
+  <span class="meta"><span>⭐ 417</span><span>JavaScript</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

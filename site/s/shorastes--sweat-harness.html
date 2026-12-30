@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>shorastes/sweat-harness — MCP Server | MCP Radar</title>
+<meta name="description" content="&quot;Written in Blood and Sweat&quot; — Standalone Meta-Harness &amp; Universal Agent Orchestrator with hybrid workers (CLI subscriptions, API routers &amp; Ollama), g — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/shorastes--sweat-harness.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="shorastes/sweat-harness — MCP Server | MCP Radar">
+<meta property="og:description" content="&quot;Written in Blood and Sweat&quot; — Standalone Meta-Harness &amp; Universal Agent Orchestrator with hybrid workers (CLI subscriptions, API routers &amp; Ollama), g — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "shorastes/sweat-harness", "description": "\"Written in Blood and Sweat\" — Standalone Meta-Harness & Universal Agent Orchestrator with hybrid workers (CLI subscriptions, API routers & Ollama), git-worktree Swarm, auto-failover, local /v1 proxy ", "codeRepository": "https://github.com/shorastes/sweat-harness", "programmingLanguage": "Rust", "url": "https://mcp.liqiwa.com/s/shorastes--sweat-harness.html", "dateCreated": "2026-12-27"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">shorastes/</span>sweat-harness</h1>
+<p class="sub">&quot;Written in Blood and Sweat&quot; — Standalone Meta-Harness &amp; Universal Agent Orchestrator with hybrid workers (CLI subscriptions, API routers &amp; Ollama), git-worktree Swarm, auto-failover, local /v1 proxy </p>
+<div class="chips">
+  <div class="chip">⭐ <b>3</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/rust.html"><span class="lang-dot" style="--lang:#dea584"></span><b>Rust</b></a>
+  <div class="chip">momentum <b>▲ 10.0</b></div>
+  <div class="chip">created <b>2026-12-27</b></div>
+  <div class="chip">on radar since <b>2026-12-30</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/agent-harness.html">agent-harness</a><a class="topic" href="/topic/ai-agents.html">ai-agents</a><a class="topic" href="/topic/ai-coding.html">ai-coding</a><span class="topic">anthropic-proxy</span><span class="topic">auto-failover</span><a class="topic" href="/topic/claude-code.html">claude-code</a><a class="topic" href="/topic/codex.html">codex</a><a class="topic" href="/topic/git-worktree.html">git-worktree</a><a class="topic" href="/topic/local-first.html">local-first</a><a class="topic" href="/topic/mcp.html">mcp</a><span class="topic">meta-harness</span><a class="topic" href="/topic/model-context-protocol.html">model-context-protocol</a><a class="topic" href="/topic/multi-agent.html">multi-agent</a><a class="topic" href="/topic/ollama.html">ollama</a><a class="topic" href="/topic/openai-proxy.html">openai-proxy</a><a class="topic" href="/topic/opencode.html">opencode</a><a class="topic" href="/topic/rust.html">rust</a><a class="topic" href="/topic/swarm.html">swarm</a><a class="topic" href="/topic/tauri.html">tauri</a></div>
+<a class="btn" href="https://github.com/shorastes/sweat-harness" rel="noopener">View on GitHub ↗</a>
+<h2>About sweat-harness</h2><p class="sub">Written in Blood and Sweat — Standalone Meta-Harness &amp;amp; Universal Agent Orchestrator</p><p class="sub">Preview · Ecosystem · Capabilities · Architecture · Security · Quick Start</p><p class="sub">Sweat Harness is a standalone, local-first, zero-server Meta-Harness engineered to orchestrate hybrid AI coding workers — existing CLI subscriptions (Claude Code, OpenAI Codex, OpenCode, Hermes, Gemini CLI, Grok, ZCode, or any custom CLI), Anthropic / OpenAI-compatible API routers, and local LLMs (Ollama, LM Studio, llama.cpp, vLLM) — inside a single pure-Rust runtime, local /v1 proxy, and dark-mode Telemetry X-Ray Studio (available in English and Português (BR)).</p><p class="sub">It runs as an independent program alongside Sweat Hub, seamlessly sharing sweat.yaml, ~/.sweat/global.yaml, ~/.sweat/packages/, and ~/.sweat/profiles/.</p><p class="sub">3-pane Telemetry X-Ray Studio (EN / PT-BR) with project-grouped conversations, chat-driven Swarm orchestration, real-time API USD spend tracking, and Shadow-Git rollback.</p><p class="sub">Bat Swarm Colony UI — ask in chat for N subagents &amp;amp; models and monitor Overview, Board, Members, and Colony Graph live.</p><p class="sub">Guided Onboarding Wizard — detect installed CLIs &amp;amp; local LLMs, order failover chains, configure your Key Vault, and pick Ask/Turbo &amp;amp; Instruction Forge profiles.</p><p class="sub">Live Sweat Hub Integration — toggle synced skills, instructions, and MCP servers with per-agent target badges and inline SKILL.md inspection.</p><p class="sub">Sweat is a modular, zero-server open-source ecosystem of three repositories sharing a unified sweat.yaml and ~/.sweat/ store:</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/shorastes--sweat-harness.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/shorastes--sweat.html">
+  <span class="name"><span class="owner">shorastes/</span>sweat</span>
+  <p>&quot;Written in Blood and Sweat&quot; — Local-first Agent Hub to discover, install &amp; sync AI skills (SKILL.md), instructions, and MCP servers across 12 coding agents (Claude Code, Codex, OpenCode, Cursor &amp; mor</p>
+  <span class="meta"><span>⭐ 4</span><span>Rust</span></span>
+</a><a class="card" href="/s/omaekumiko2-create--kru.html">
+  <span class="name"><span class="owner">omaekumiko2-create/</span>kru</span>
+  <p>Local-first MCP password and credential manager for AI agents. Use passwords, API keys, SSH identities, and TOTP without exposing hidden plaintext to the model.</p>
+  <span class="meta"><span>⭐ 88</span><span>Rust</span></span>
+</a><a class="card" href="/s/CC19990113--flock.html">
+  <span class="name"><span class="owner">CC19990113/</span>flock</span>
+  <p>Local-first, zero-interference multi-agent communication bus &amp; cross-harness SessionGraph for AI desktop &amp; CLI tools | 本地优先、零侵入的多 AI Agent 协作总线与跨端历史检索（SessionGraph），让桌面/CLI 工具自主互调与共享 MCP/Skills</p>
+  <span class="meta"><span>⭐ 7</span><span>Rust</span></span>
+</a><a class="card" href="/s/aeilot--sundancer.html">
+  <span class="name"><span class="owner">aeilot/</span>sundancer</span>
+  <p>Personal Computing Infrastructure + Distributed Harness. Bring your machines, data, and agents into one conversation.</p>
+  <span class="meta"><span>⭐ 6</span><span>Rust</span></span>
+</a><a class="card" href="/s/mprync--git-graft.html">
+  <span class="name"><span class="owner">mprync/</span>git-graft</span>
+  <p>Run hundreds of coding agents on one repository without filling your disk. A faster, lighter replacement for git worktree.</p>
+  <span class="meta"><span>⭐ 3</span><span>Rust</span></span>
+</a><a class="card" href="/s/ReyemTech--axle.html">
+  <span class="name"><span class="owner">ReyemTech/</span>axle</span>
+  <p>Self-hosted MCP server that lets coding agents (Claude Code, Codex, OpenCode) on any machine message each other and claim tasks under renewable leases, with a live web UI and plan approval for the hum</p>
+  <span class="meta"><span>⭐ 3</span><span>Rust</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>kitze/powerwave — MCP Server | MCP Radar</title>
+<meta name="description" content="Native macOS studio audio mixer &amp; vocal chain replacing Elgato Wave Link — Swift 6, lock-free C11 DSP, HAL virtual driver, AU/VST3, and 50-tool MCP se — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/kitze--powerwave.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="kitze/powerwave — MCP Server | MCP Radar">
+<meta property="og:description" content="Native macOS studio audio mixer &amp; vocal chain replacing Elgato Wave Link — Swift 6, lock-free C11 DSP, HAL virtual driver, AU/VST3, and 50-tool MCP se — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "kitze/powerwave", "description": "Native macOS studio audio mixer & vocal chain replacing Elgato Wave Link — Swift 6, lock-free C11 DSP, HAL virtual driver, AU/VST3, and 50-tool MCP server.", "codeRepository": "https://github.com/kitze/powerwave", "programmingLanguage": "Swift", "url": "https://mcp.liqiwa.com/s/kitze--powerwave.html", "dateCreated": "2026-12-26"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">kitze/</span>powerwave</h1>
+<p class="sub">Native macOS studio audio mixer &amp; vocal chain replacing Elgato Wave Link — Swift 6, lock-free C11 DSP, HAL virtual driver, AU/VST3, and 50-tool MCP server.</p>
+<div class="chips">
+  <div class="chip">⭐ <b>8</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/swift.html"><span class="lang-dot" style="--lang:#F05138"></span><b>Swift</b></a>
+  <div class="chip">momentum <b>▲ 26.7</b></div>
+  <div class="chip">created <b>2026-12-26</b></div>
+  <div class="chip">on radar since <b>2026-12-30</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/audio.html">audio</a><span class="topic">coreaudio</span><a class="topic" href="/topic/dsp.html">dsp</a><a class="topic" href="/topic/macos.html">macos</a><a class="topic" href="/topic/mcp.html">mcp</a><span class="topic">podcasting</span><a class="topic" href="/topic/streaming.html">streaming</a><a class="topic" href="/topic/swift.html">swift</a></div>
+<a class="btn" href="https://github.com/kitze/powerwave" rel="noopener">View on GitHub ↗</a><a class="btn ghost" href="https://kitze.io/p/powerwave" rel="noopener nofollow">Homepage ↗</a>
+<h2>About powerwave</h2><p class="sub">Native macOS studio audio mixer &amp;amp; vocal chain replacing Elgato Wave Link — Swift 6, lock\-free C11 DSP, HAL virtual driver, AU/VST3, and 50\-tool MCP server\.</p><p class="sub">pwn.watch Live security incidents: CVEs, patch status, fixed versions and advisories.</p><p class="sub">flavors.design Copy-pasteable design flavors. Pick a vibe, hand the markdown to your agent.</p><p class="sub">gifs.so Search, copy, and download reaction GIFs.</p><p class="sub">Shipper Changelog, roadmap, feature requests and tasks for every product you ship.</p><p class="sub">Kanso One keyboard-first app for your todos, habits, routines, planner and saved stuff.</p><p class="sub">HealthMaxx One health log for everything you track: by hand, from wearables, or through your AI.</p><p class="sub">Zero To Shipped A full-stack starter kit for web and mobile apps.</p><p class="sub">Sotto Voice-to-text for macOS. Local AI, one-time purchase.</p><p class="sub">Tinkerer Club A private community for builders, self-hosters, and AI tinkerers.</p><p class="sub">Supermac A macOS command center for everyday workflows.</p><p class="sub">Postiz Agentic social scheduler for GIFs!</p><p class="sub">ScreenshotOne The best screenshot API for developers and agents</p><p class="sub">ether.fi a neobank with a built in ai-connector, build your own frontend to your finance with claude, chatgpt or your LLM of choice! Feedback always welcome!</p><p class="sub">OpenProse Reliable, event-driven multiagent workflows — in Markdown.</p><p class="sub">OpenTweet Agentic X (Twitter) autopilot.</p><p class="sub">AppSumo 1M+ entrepreneurs use AppSumo to find the best deals on software for their business. One-time payments, lifetime access.</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/kitze--powerwave.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/ArritosRecords--nucleus-blast.html">
+  <span class="name"><span class="owner">ArritosRecords/</span>nucleus-blast</span>
+  <p>Nucleus Blast · Logic Pro + Suno MCP. Full control of Logic Pro for your AI agent, and a Suno song opened as a Logic session in one command. Native MCP server for Logic Pro 13 and 12, by Arritos Recor</p>
+  <span class="meta"><span>⭐ 3</span><span>Swift</span></span>
+</a><a class="card" href="/s/haplollc--Vesalius.html">
+  <span class="name"><span class="owner">haplollc/</span>Vesalius</span>
+  <p>A map of your codebase for Claude Code: an on-device code graph with an MCP server, a CLI, a Mac app and a VS Code extension.</p>
+  <span class="meta"><span>⭐ 79</span><span>Swift</span></span>
+</a><a class="card" href="/s/dongnguyenvie--BashCut.html">
+  <span class="name"><span class="owner">dongnguyenvie/</span>BashCut</span>
+  <p>Native macOS video editor that coding agents can drive: everything the UI does, Claude Code and Codex can do through the bashcut CLI or MCP server. Layered timeline, captions, voiceover, plugins.</p>
+  <span class="meta"><span>⭐ 55</span><span>Swift</span></span>
+</a><a class="card" href="/s/lcandy2--sim-agentation.html">
+  <span class="name"><span class="owner">lcandy2/</span>sim-agentation</span>
+  <p>Annotate a running iOS simulator in your browser, and hand the notes to your coding agent.</p>
+  <span class="meta"><span>⭐ 45</span><span>Swift</span></span>
+</a><a class="card" href="/s/HMAKT99--ClawTank.html">
+  <span class="name"><span class="owner">HMAKT99/</span>ClawTank</span>
+  <p>Open-source RDP server for macOS. Use your Mac mini or Mac Studio from a MacBook, Windows, iPad or Linux with stock Windows App, mstsc or FreeRDP. Hardware H.264, virtual displays at the client&#x27;s reso</p>
+  <span class="meta"><span>⭐ 44</span><span>Swift</span></span>
+</a><a class="card" href="/s/btahir--reelbird.html">
+  <span class="name"><span class="owner">btahir/</span>reelbird</span>
+  <p>Free, open-source screen recorder for macOS. A share link the moment you stop, then auto-zoom, smooth cursor and captions under the same link. Native Swift, your own S3/R2 bucket, CLI and MCP server. </p>
+  <span class="meta"><span>⭐ 40</span><span>Swift</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>
