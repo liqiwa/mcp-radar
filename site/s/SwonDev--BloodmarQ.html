@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SwonDev/BloodmarQ — MCP Server | MCP Radar</title>
+<meta name="description" content="Save links and find them by what you remember. Native bookmark manager for Mac with its own browser, offline copies of every page and an AI assistant  — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/SwonDev--BloodmarQ.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="SwonDev/BloodmarQ — MCP Server | MCP Radar">
+<meta property="og:description" content="Save links and find them by what you remember. Native bookmark manager for Mac with its own browser, offline copies of every page and an AI assistant  — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "SwonDev/BloodmarQ", "description": "Save links and find them by what you remember. Native bookmark manager for Mac with its own browser, offline copies of every page and an AI assistant that runs on your machine. Free and open source.", "codeRepository": "https://github.com/SwonDev/BloodmarQ", "programmingLanguage": "Python", "url": "https://mcp.liqiwa.com/s/SwonDev--BloodmarQ.html", "dateCreated": "2026-12-28"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">SwonDev/</span>BloodmarQ</h1>
+<p class="sub">Save links and find them by what you remember. Native bookmark manager for Mac with its own browser, offline copies of every page and an AI assistant that runs on your machine. Free and open source.</p>
+<div class="chips">
+  <div class="chip">⭐ <b>7</b> stars</div>
+  <div class="chip">⑂ <b>1</b> forks</div>
+  <a class="chip" href="/lang/python.html"><span class="lang-dot" style="--lang:#3572A5"></span><b>Python</b></a>
+  <div class="chip">momentum <b>▲ 37.0</b></div>
+  <div class="chip">created <b>2026-12-28</b></div>
+  <div class="chip">on radar since <b>2026-12-31</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/ai-assistant.html">ai-assistant</a><a class="topic" href="/topic/apple-silicon.html">apple-silicon</a><a class="topic" href="/topic/blood.html">blood</a><a class="topic" href="/topic/blood-lang.html">blood-lang</a><span class="topic">bookmark-manager</span><a class="topic" href="/topic/bookmarks.html">bookmarks</a><a class="topic" href="/topic/local-ai.html">local-ai</a><a class="topic" href="/topic/local-first.html">local-first</a><a class="topic" href="/topic/macos.html">macos</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/model-context-protocol.html">model-context-protocol</a><a class="topic" href="/topic/native-app.html">native-app</a><a class="topic" href="/topic/offline-first.html">offline-first</a><a class="topic" href="/topic/open-source.html">open-source</a><a class="topic" href="/topic/personal-knowledge-management.html">personal-knowledge-management</a><a class="topic" href="/topic/privacy.html">privacy</a><span class="topic">raindrop-alternative</span><span class="topic">read-it-later</span><a class="topic" href="/topic/semantic-search.html">semantic-search</a><span class="topic">web-archiving</span></div>
+<a class="btn" href="https://github.com/SwonDev/BloodmarQ" rel="noopener">View on GitHub ↗</a><a class="btn ghost" href="https://swondev.github.io/BloodmarQ/" rel="noopener nofollow">Homepage ↗</a>
+<h2>About BloodmarQ</h2><p class="sub">Gratis y de código abierto · Apple silicon · macOS 15 o posteriorEspañol · English · 中文</p><p class="sub">Ajustes del Sistema › Privacidad y seguridad › Abrir igualmente. Solo la primera vez, porque Apple aún no la ha notarizado.</p><p class="sub">Al abrirla eliges con qué modelo empezar, con un toque: el recomendado para tu Mac o uno de 3,4 GB, que está listo antes y gasta menos, pero falla más. Con el primero, el pequeño se descarga también y te contesta mientras llega el otro. Si parte de él ya está en tu Mac, aunque la haya traído LM Studio u Ollama, solo baja lo que falta. Y si ya tienes Splash en marcha con Qwen4, usa ese.</p><p class="sub">Memoria de tu Mac Con chip M3 y macOS 26.4, o posteriores Con otro chip u otro macOS --------- 8 GB 3,4 GB 3,4 GB 16 GB 3,4 GB, o 6,5 GB con M5 o posterior 3,4 GB, o 6,5 GB si es Pro, Max o M5 24 GB 30 GB 27 GB 32 GB 45 GB 30 GB 36 GB o más 45 GB 45 GB</p><p class="sub">Los grandes dejan siempre 25 GB libres en el disco: si no caben, se ofrece uno más pequeño.</p><p class="sub">La tabla es el modelo recomendado. En todos los Mac se descarga además uno de 0,3 GB para buscar. En uno de 16 GB con M3 o posterior también puedes elegir el de 27 GB, pero necesita unos 10 GB de memoria libres: con otros programas abiertos puede no arrancar.</p><p class="sub">Lo hemos medido en un M5 Max y un M5 Pro con macOS 27. La app, sin el modelo, la hemos probado además en macOS 15 y 26 con 8 GB, en máquinas virtuales. Para los demás chips y memorias la elección es un cálculo: si en tu Mac va lento o no arranca, elige otro modelo en Ajustes y cuéntanoslo.</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/SwonDev--BloodmarQ.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/binders-io--app.html">
+  <span class="name"><span class="owner">binders-io/</span>app</span>
+  <p>Binders for macOS: local-first dictation, meeting notes and memory, with an MCP server for your AI tools. Private by design, free, open source.</p>
+  <span class="meta"><span>⭐ 12</span><span>Swift</span></span>
+</a><a class="card" href="/s/Synapsr--sondine.html">
+  <span class="name"><span class="owner">Synapsr/</span>sondine</span>
+  <p>Open-source, local-first auditory memory &amp; bot-free meeting transcription for macOS. Speaker diarization, voice recognition &amp; local MCP server for Claude. Free AGPL-3.0 alternative to Granola.</p>
+  <span class="meta"><span>⭐ 3</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/G-man3207--Hemoglobin.html">
+  <span class="name"><span class="owner">G-man3207/</span>Hemoglobin</span>
+  <p>A web browser built from scratch in Blood, native to both humans and AI agents. No Chromium, WebKit or Gecko. Linux first.</p>
+  <span class="meta"><span>⭐ 166</span><span>Python</span></span>
+</a><a class="card" href="/s/MuhittinYilmazer--akana.html">
+  <span class="name"><span class="owner">MuhittinYilmazer/</span>akana</span>
+  <p>Self-hosted, local-first AI assistant server: swappable LLM providers, review-gated memory, an encrypted vault, and wake-word voice. No accounts, no telemetry.</p>
+  <span class="meta"><span>⭐ 3</span><span>Python</span></span>
+</a><a class="card" href="/s/mcptoai--MCPtoAI.html">
+  <span class="name"><span class="owner">mcptoai/</span>MCPtoAI</span>
+  <p>Connect AI models to your own computer and MCP tools — with device-side control.</p>
+  <span class="meta"><span>⭐ 3</span><span>Python</span></span>
+</a><a class="card" href="/s/ishtiaq-ahmed-dev--ishti-ai.html">
+  <span class="name"><span class="owner">ishtiaq-ahmed-dev/</span>ishti-ai</span>
+  <p>Private, local-first personal AI assistant for Windows: voice, memory, 120+ skills, MCP tools, WhatsApp, Telegram, Discord</p>
+  <span class="meta"><span>⭐ 3</span><span>Python</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

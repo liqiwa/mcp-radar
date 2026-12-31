@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhanesh-code/vx — MCP Server | MCP Radar</title>
+<meta name="description" content="Fast, read-only local code search CLI &amp; single-tool MCP server for AI coding agents. Token-budgeted, zero telemetry, Windows / Linux / macOS. — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/Dhanesh-code--vx.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="Dhanesh-code/vx — MCP Server | MCP Radar">
+<meta property="og:description" content="Fast, read-only local code search CLI &amp; single-tool MCP server for AI coding agents. Token-budgeted, zero telemetry, Windows / Linux / macOS. — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Dhanesh-code/vx", "description": "Fast, read-only local code search CLI & single-tool MCP server for AI coding agents. Token-budgeted, zero telemetry, Windows / Linux / macOS.", "codeRepository": "https://github.com/Dhanesh-code/vx", "programmingLanguage": "PowerShell", "url": "https://mcp.liqiwa.com/s/Dhanesh-code--vx.html", "dateCreated": "2026-12-26"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">Dhanesh-code/</span>vx</h1>
+<p class="sub">Fast, read-only local code search CLI &amp; single-tool MCP server for AI coding agents. Token-budgeted, zero telemetry, Windows / Linux / macOS.</p>
+<div class="chips">
+  <div class="chip">⭐ <b>3</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/powershell.html"><span class="lang-dot" style="--lang:#8b949e"></span><b>PowerShell</b></a>
+  <div class="chip">momentum <b>▲ 7.5</b></div>
+  <div class="chip">created <b>2026-12-26</b></div>
+  <div class="chip">on radar since <b>2026-12-31</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/ai-agents.html">ai-agents</a><a class="topic" href="/topic/claude-code.html">claude-code</a><a class="topic" href="/topic/cli.html">cli</a><a class="topic" href="/topic/cline.html">cline</a><a class="topic" href="/topic/code-intelligence.html">code-intelligence</a><a class="topic" href="/topic/code-search.html">code-search</a><a class="topic" href="/topic/codex.html">codex</a><a class="topic" href="/topic/coding-agents.html">coding-agents</a><a class="topic" href="/topic/context-engineering.html">context-engineering</a><a class="topic" href="/topic/cross-platform.html">cross-platform</a><a class="topic" href="/topic/cursor.html">cursor</a><a class="topic" href="/topic/developer-tools.html">developer-tools</a><a class="topic" href="/topic/file-search.html">file-search</a><a class="topic" href="/topic/grep.html">grep</a><a class="topic" href="/topic/local-first.html">local-first</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/model-context-protocol.html">model-context-protocol</a><a class="topic" href="/topic/opencode.html">opencode</a><a class="topic" href="/topic/windsurf.html">windsurf</a></div>
+<a class="btn" href="https://github.com/Dhanesh-code/vx" rel="noopener">View on GitHub ↗</a><a class="btn ghost" href="https://mcpservers.org/servers/dhanesh-code/vx" rel="noopener nofollow">Homepage ↗</a>
+<h2>About vx</h2><p class="sub">&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;</p><p class="sub">Coding agents rarely struggle to find text — they waste turns and context windows running raw rg, find, and cat loops over the same repository just to locate one function, check its callers, and read a noisy test log.</p><p class="sub">vx replaces that loop with one read-only local MCP tool (and fast CLI) built around a persistent per-repo index and explicit token budgets:</p><p class="sub">Without vx (raw shell / rg / cat) With vx :--- :--- :--- Explore a bug or feature 5–8 tool calls (find, rg, full cat) 1 call: vx investigate returns ranked hits, callers &amp; auto-expanded top blocks Read one function Whole file dumped into context vx slice file::symbol pulls only the enclosing block (91–94% fewer tokens) Noisy build / test log 35,990 tokens of passing tests vx trim cuts a 5k-line log to 92 tokens keeping 3/3 errors Repeat lookups Re-walks disk every turn (380–940 ms) Warm MCP stdio: 0.16–0.59 ms · =seen stubs skip unchanged re-reads Tool surface 20–30 overlapping MCP tools 1 tool (vx) — less model confusion, fewer wasted tokens Safety Unrestricted shell / file reads Read-only, offline, zero telemetry, .env/.ssh/ hard-blocked (exit 77)</p><p class="sub">Copy and paste into Claude Code, Cursor, Codex, Antigravity, Windsurf, Cline, or OpenCode:</p><p class="sub">Keep Agents Using vx (CLAUDE.md / .cursor/rules/vx.mdc / AGENTS.md)</p><p class="sub">Even after MCP is registered, agents sometimes fall back to built-in grep/rg/cat out of habit. Drop this snippet into ~/.claude/CLAUDE.md (or ./CLAUDE.md), .cursor/rules/vx.mdc, or AGENTS.md:</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/Dhanesh-code--vx.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/Graphicle-AI--graphicle.html">
+  <span class="name"><span class="owner">Graphicle-AI/</span>graphicle</span>
+  <p>Code graph and memory for your coding agents, in one Rust program. For Claude Code, Codex, Cursor and any MCP client.</p>
+  <span class="meta"><span>⭐ 325</span><span>Rust</span></span>
+</a><a class="card" href="/s/Novaya-AI--novgraph.html">
+  <span class="name"><span class="owner">Novaya-AI/</span>novgraph</span>
+  <p>Open-source client for Novgraph, Novaya&#x27;s proprietary hosted code knowledge graph. Gives coding agents recorded intent, related-code context, ranked change impact and architecture context over MCP or </p>
+  <span class="meta"><span>⭐ 6</span><span>Python</span></span>
+</a><a class="card" href="/s/cocoindex-io--cocomem.html">
+  <span class="name"><span class="owner">cocoindex-io/</span>cocomem</span>
+  <p>Log is the memory. Give your agent the tool to search memory, cheap, fast and reliable</p>
+  <span class="meta"><span>⭐ 20</span><span>Python</span></span>
+</a><a class="card" href="/s/mcpgrader--mcpgrader.html">
+  <span class="name"><span class="owner">mcpgrader/</span>mcpgrader</span>
+  <p>Report cards for MCP servers and CLIs. One offline binary that grades MCP servers A–F on spec, tool quality, security and token cost, and command-line tools (experimental) on help and error convention</p>
+  <span class="meta"><span>⭐ 5</span><span>Rust</span></span>
+</a><a class="card" href="/s/jarvis-intelligence--jarvis-index.html">
+  <span class="name"><span class="owner">jarvis-intelligence/</span>jarvis-index</span>
+  <p>Public distribution surface for jarvis — local-first code intelligence MCP server (SCIP navigation + Zoekt search). Installer, Claude Code / Codex / Cursor plugins, and prebuilt binaries.</p>
+  <span class="meta"><span>⭐ 4</span><span>HTML</span></span>
+</a><a class="card" href="/s/make0-official--brain-oss.html">
+  <span class="name"><span class="owner">make0-official/</span>brain-oss</span>
+  <p>AI memory for Claude Code, Cursor, Codex, Windsurf, and every MCP agent: one shared, versioned memory in a local MCP server. Offline, no API key.</p>
+  <span class="meta"><span>⭐ 4</span><span>TypeScript</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

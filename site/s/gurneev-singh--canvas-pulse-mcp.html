@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>gurneev-singh/canvas-pulse-mcp — MCP Server | MCP Radar</title>
+<meta name="description" content="Zero-config MCP server for AI agents to debug live web apps, HTML5 Canvas &amp; WebGL games (screenshots, 1% low FPS, jank spikes, error diffs, pruned DOM — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/gurneev-singh--canvas-pulse-mcp.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="gurneev-singh/canvas-pulse-mcp — MCP Server | MCP Radar">
+<meta property="og:description" content="Zero-config MCP server for AI agents to debug live web apps, HTML5 Canvas &amp; WebGL games (screenshots, 1% low FPS, jank spikes, error diffs, pruned DOM — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "gurneev-singh/canvas-pulse-mcp", "description": "Zero-config MCP server for AI agents to debug live web apps, HTML5 Canvas & WebGL games (screenshots, 1% low FPS, jank spikes, error diffs, pruned DOM).", "codeRepository": "https://github.com/gurneev-singh/canvas-pulse-mcp", "programmingLanguage": "TypeScript", "url": "https://mcp.liqiwa.com/s/gurneev-singh--canvas-pulse-mcp.html", "dateCreated": "2026-12-29"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">gurneev-singh/</span>canvas-pulse-mcp</h1>
+<p class="sub">Zero-config MCP server for AI agents to debug live web apps, HTML5 Canvas &amp; WebGL games (screenshots, 1% low FPS, jank spikes, error diffs, pruned DOM).</p>
+<div class="chips">
+  <div class="chip">⭐ <b>4</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/typescript.html"><span class="lang-dot" style="--lang:#3178c6"></span><b>TypeScript</b></a>
+  <div class="chip">momentum <b>▲ 40.0</b></div>
+  <div class="chip">created <b>2026-12-29</b></div>
+  <div class="chip">on radar since <b>2026-12-31</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/canvas.html">canvas</a><a class="topic" href="/topic/claude-code.html">claude-code</a><a class="topic" href="/topic/codex.html">codex</a><span class="topic">fps</span><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/model-context-protocol.html">model-context-protocol</a><a class="topic" href="/topic/playwright.html">playwright</a><span class="topic">profiler</span><a class="topic" href="/topic/typescript.html">typescript</a><span class="topic">web-performance</span><a class="topic" href="/topic/webgl.html">webgl</a></div>
+<a class="btn" href="https://github.com/gurneev-singh/canvas-pulse-mcp" rel="noopener">View on GitHub ↗</a><a class="btn ghost" href="https://www.npmjs.com/package/canvas-pulse-mcp" rel="noopener nofollow">Homepage ↗</a>
+<h2>About canvas-pulse-mcp</h2><p class="sub">/ / / \ / / / / / / \ / / / / / // / / / / / / \ / // // / / / / / / // ( ) / / // / ( ) / \/\,// ///\,// // \,///\/</p><p class="sub">Zero-Config MCP Server for Live Web Apps, HTML5 Canvas, and WebGL Game Debugging</p><p class="sub">One-Line Install • Live Demo • How It Works • 4 MCP Tools • Demo Prompts</p><p class="sub">AI coding agents write frontend, Canvas, and WebGL code blind—they can&#x27;t tell when a CSS change overflows a 1280x720 laptop viewport, when a button click throws an uncaught exception, or when a render loop drops to 20 FPS on 1% lows.</p><p class="sub">Instead of exposing 30 noisy micro-tools that eat up your context window, canvas-pulse-mcp packs everything into 4 high-signal tools over stdio using Playwright + your local Chrome/Chromium.</p><p class="sub">Alternative: Codex TOML config (~/.codex/config.toml)</p><p class="sub">Claude Desktop / Cursor / VS Code / MCP Clients Add to your MCP config JSON (claudedesktopconfig.json, .cursor/mcp.json, etc.):</p><p class="sub">- Zero-config launch: Prefers locally installed Chrome (channel: &#x27;chrome&#x27;) and falls back to Playwright Chromium automatically. - Payload-safe screenshots: Captures crisp viewport PNGs and auto-switches to compressed JPEG on heavy WebGL/textured pages so responses never hit MCP size limits. - Token-efficient: domsnapshot strips , , and invisible nodes into a tiny bounding-box + overflow tree; interactandcapture diffs only newly triggered errors. - Clean shutdown: Handles SIGINT, SIGTERM, and stdin close so no zombie Chrome processes remain.</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/gurneev-singh--canvas-pulse-mcp.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/gAI-ventures--pilotfish-ai.html">
+  <span class="name"><span class="owner">gAI-ventures/</span>pilotfish-ai</span>
+  <p>Open-source (MIT) browser MCP: a real Chrome on your own computer for any MCP agent. Free, no account, no API key.</p>
+  <span class="meta"><span>⭐ 6</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/kemal-arslan--sidedoor.html">
+  <span class="name"><span class="owner">kemal-arslan/</span>sidedoor</span>
+  <p>Give your AI agent a side door into any web app you use: browse the app, Sidedoor records its API and serves it as an MCP server for Claude, Codex and Cursor.</p>
+  <span class="meta"><span>⭐ 3</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/0xsline--OpenChatCut.html">
+  <span class="name"><span class="owner">0xsline/</span>OpenChatCut</span>
+  <p>Local-first conversational AI video editor with a professional multi-track timeline, Agent Skills, MCP integration, and Remotion-powered rendering.</p>
+  <span class="meta"><span>⭐ 130</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/DevCrabs-Inc--yandex-metrika-mcp.html">
+  <span class="name"><span class="owner">DevCrabs-Inc/</span>yandex-metrika-mcp</span>
+  <p>Read-only MCP server for Yandex Metrika (Яндекс Метрика): verifiable reports, period comparisons, time series and exports for Claude, Cursor, VS Code and Codex.</p>
+  <span class="meta"><span>⭐ 130</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/Umair--stalemap.html">
+  <span class="name"><span class="owner">Umair/</span>stalemap</span>
+  <p>Tell your coding agent which dependencies changed after its training cutoff. Diffs types and changelogs, writes a short block into AGENTS.md / CLAUDE.md.</p>
+  <span class="meta"><span>⭐ 103</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/hidsp--dot-agents-mcp.html">
+  <span class="name"><span class="owner">hidsp/</span>dot-agents-mcp</span>
+  <p>MCP server built on the dot-agents CLI and TypeScript SDK to audit, preview, and safely sync AI coding agent configuration.</p>
+  <span class="meta"><span>⭐ 33</span><span>TypeScript</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

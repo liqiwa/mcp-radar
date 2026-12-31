@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dela-Agent-Project/SJTU-MCP — MCP Server | MCP Radar</title>
+<meta name="description" content="上海交通大学校园服务 CLI 与 MCP，支持课表、Canvas、选课社区、水源社区和交大邮箱（非官方） — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/Dela-Agent-Project--SJTU-MCP.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="Dela-Agent-Project/SJTU-MCP — MCP Server | MCP Radar">
+<meta property="og:description" content="上海交通大学校园服务 CLI 与 MCP，支持课表、Canvas、选课社区、水源社区和交大邮箱（非官方） — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Dela-Agent-Project/SJTU-MCP", "description": "上海交通大学校园服务 CLI 与 MCP，支持课表、Canvas、选课社区、水源社区和交大邮箱（非官方）", "codeRepository": "https://github.com/Dela-Agent-Project/SJTU-MCP", "programmingLanguage": "TypeScript", "url": "https://mcp.liqiwa.com/s/Dela-Agent-Project--SJTU-MCP.html", "dateCreated": "2026-12-31"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">Dela-Agent-Project/</span>SJTU-MCP</h1>
+<p class="sub">上海交通大学校园服务 CLI 与 MCP，支持课表、Canvas、选课社区、水源社区和交大邮箱（非官方）</p>
+<div class="chips">
+  <div class="chip">⭐ <b>3</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/typescript.html"><span class="lang-dot" style="--lang:#3178c6"></span><b>TypeScript</b></a>
+  <div class="chip">momentum <b>▲ 30.0</b></div>
+  <div class="chip">created <b>2026-12-31</b></div>
+  <div class="chip">on radar since <b>2026-12-31</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/canvas.html">canvas</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/mcp-tools.html">mcp-tools</a><span class="topic">shuiyuan</span><span class="topic">sjtu</span><span class="topic">sjtu-courses</span></div>
+<a class="btn" href="https://github.com/Dela-Agent-Project/SJTU-MCP" rel="noopener">View on GitHub ↗</a><a class="btn ghost" href="sjtumcp.changyo.me" rel="noopener nofollow">Homepage ↗</a>
+<h2>About SJTU-MCP</h2><p class="sub">SJTU-MCP 提供 31 个 MCP 工具。在「校园服务」中展开任一服务，即可查看对应的工具和说明。</p><p class="sub">服务 能力概览 登录方式 --- --- --- 教学信息服务网 查询课表、考试、成绩、GPA、排名、修业进度和课程信息，下载培养方案 在独立窗口登录 jAccount Canvas 查询课程、作业与提交状态、课程公告、课件链接 Canvas 个人访问令牌（仅限本人本机使用） 选课社区 搜索课程与教师、查看评分分布和同学点评 选课社区个人 API Key 水源社区 查看分类、最新主题、关键词搜索与分页读帖 Discourse 只读授权（需先取得社区书面许可） 交大邮箱 列出文件夹、搜索邮件、纯文本读正文、下载指定附件 交大邮箱地址与密码（TLS 只读 IMAP） 校园网址目录 本地搜索 11 个常用交大站点入口 无需登录</p><p class="sub">1. 从官网或 GitHub Releases 下载程序。Windows 直接打开 .exe，macOS 和 Linux 在解压目录运行 ./sjtu-mcp。 2. 在「校园服务」中展开需要的服务，按提示登录。 3. 在「接入 Agent」中勾选客户端，点击「写入配置」，重启客户端。WorkBuddy 还需要在 MCP 设置中手动启用 sjtu。</p><p class="sub">首次启动会自动安装到 ~/.sjtu-mcp/bin/，并将该目录加入用户 PATH。重开终端后，可在任意目录运行 sjtu-mcp --version 验证安装。 关闭桌面窗口后，命令行和 Agent 仍可使用。</p><p class="sub">已安装 Node.js 的用户也可以用下面的命令。npm 包内含五个平台的 Go 程序，首次下载较大。只需要本机版本时，可直接从官网下载。</p><p class="sub">支持 Codex、Claude Code、MiniMax Code、Dela、DeepSeek Harness、ZCode、WorkBuddy、Qoder（含 Qoder CN）、OpenCode、Gemini CLI、Cursor 和 GitHub Copilot CLI。</p><p class="sub">「写入配置」默认使用本机安装路径，保留已有的同名配置。手动接入其他客户端时，运行 sjtu-mcp config 获取 JSON 配置。</p><p class="sub">每个服务都支持 --help 查看完整子命令和参数，例如 sjtu-mcp mail --help。查询命令统一支持 --json 输出结构化结果；非教务网服务在脚本场景下可通过 login --stdin 从标准输入读入凭据。</p><p class="sub">- 登录凭据使用各服务独立的系统钥匙串密钥加密，保存在 ~/.sjtu-mcp/credentials/。客户端配置和工具返回值均不含密码、Cookie 或访问令牌。 - 实时查询。SJTU-MCP 不缓存课表、成绩或邮件正文。downloadplan 和 downloadsjtumailattachment 将培养方案原件或邮件附件保存到 ~/.sjtu-mcp/downloads/，单文件上限 50 MiB，不覆盖同名文件。 - 只接入可信客户端，因为 Agent 能用当前账号查询成绩、排名、邮件正文等个人数据，并可能将结果发送给模型服务商。 - 站点合规说明：Canvas 个人访问令牌仅限本人本机使用；使用非官方客户端接入水源社区前，请先阅读水源社区协议并取得书面许可。</p><p class="sub">项目使用纯 Go 与 MyGO 构建，默认无需 CGO、无需 Node.js，也无需安装前端构建链。</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/Dela-Agent-Project--SJTU-MCP.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/realMatthewhsu--folkbench-mcp.html">
+  <span class="name"><span class="owner">realMatthewhsu/</span>folkbench-mcp</span>
+  <p>Folkbench MCP 服务器（MCP Server）｜在 Claude Code、Codex、Cursor 和 VS Code 中查 AI API 中转站推荐与测评。GPT、Claude、Gemini 中转站哪个好？用中转测评工具按模型查中转站排名、可用率、首字延迟和降智检测记录。想找便宜中转站？按 Token 用量做中转站价格对比，查看 API 价格和预估费用。支持中转站比价、稳定性排行榜</p>
+  <span class="meta"><span>⭐ 541</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/leostera--mcpfs.html">
+  <span class="name"><span class="owner">leostera/</span>mcpfs</span>
+  <p>MCP Filesystem Tools &amp; Server, self-hostable on Cloudflare Artifacts</p>
+  <span class="meta"><span>⭐ 40</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/sujay2306--mcp-orbit.html">
+  <span class="name"><span class="owner">sujay2306/</span>mcp-orbit</span>
+  <p>MCP gateway that puts all your MCP servers behind one endpoint and 3 tools, so they don&#x27;t fill your context window. Self-hosted, for Claude Code, Cursor, VS Code &amp; Claude Desktop. OAuth, groups, expir</p>
+  <span class="meta"><span>⭐ 15</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/axium-lab--mcp-mock.html">
+  <span class="name"><span class="owner">axium-lab/</span>mcp-mock</span>
+  <p>Self-hosted mock MCP server — test your MCP clients and agents with deterministic tools, resources and prompts, without connecting to real services. By Axium Lab.</p>
+  <span class="meta"><span>⭐ 14</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/lanlan0811--tianshu-mcp.html">
+  <span class="name"><span class="owner">lanlan0811/</span>tianshu-mcp</span>
+  <p>天枢 × AI-Agent 编排 MCP server：把 其他AI-Agent 当作执行工人，自动完成「开发 → 验收 → 失败返修 → 再验收」闭环。</p>
+  <span class="meta"><span>⭐ 8</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/JohnnyTheTank--datawrapper-mcp-v2.html">
+  <span class="name"><span class="owner">JohnnyTheTank/</span>datawrapper-mcp-v2</span>
+  <p>Hosted MCP server for Datawrapper: create, style and publish charts, maps and tables from Claude, ChatGPT, Cursor or VS Code. All 25 chart types, skills, interactive chart viewer, OAuth.</p>
+  <span class="meta"><span>⭐ 8</span><span>TypeScript</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

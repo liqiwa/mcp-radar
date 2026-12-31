@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hanlele888/kvstudio-mcp — MCP Server | MCP Radar</title>
+<meta name="description" content="Local MCP Server for KEYENCE KV STUDIO (KV-X Series) — AI-Native PLC Programming Automation（基恩士 KV STUDIO 本地 AI 编程 MCP 工具） — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/hanlele888--kvstudio-mcp.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="hanlele888/kvstudio-mcp — MCP Server | MCP Radar">
+<meta property="og:description" content="Local MCP Server for KEYENCE KV STUDIO (KV-X Series) — AI-Native PLC Programming Automation（基恩士 KV STUDIO 本地 AI 编程 MCP 工具） — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "hanlele888/kvstudio-mcp", "description": "Local MCP Server for KEYENCE KV STUDIO (KV-X Series) — AI-Native PLC Programming Automation（基恩士 KV STUDIO 本地 AI 编程 MCP 工具）", "codeRepository": "https://github.com/hanlele888/kvstudio-mcp", "programmingLanguage": "C#", "url": "https://mcp.liqiwa.com/s/hanlele888--kvstudio-mcp.html", "dateCreated": "2026-12-25"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">hanlele888/</span>kvstudio-mcp</h1>
+<p class="sub">Local MCP Server for KEYENCE KV STUDIO (KV-X Series) — AI-Native PLC Programming Automation（基恩士 KV STUDIO 本地 AI 编程 MCP 工具）</p>
+<div class="chips">
+  <div class="chip">⭐ <b>3</b> stars</div>
+  <div class="chip">⑂ <b>1</b> forks</div>
+  <a class="chip" href="/lang/csharp.html"><span class="lang-dot" style="--lang:#178600"></span><b>C#</b></a>
+  <div class="chip">momentum <b>▲ 7.0</b></div>
+  <div class="chip">created <b>2026-12-25</b></div>
+  <div class="chip">on radar since <b>2026-12-31</b></div>
+  
+</div>
+
+<a class="btn" href="https://github.com/hanlele888/kvstudio-mcp" rel="noopener">View on GitHub ↗</a>
+<h2>About kvstudio-mcp</h2><p class="sub">Local MCP Server for KEYENCE KV STUDIO (KV-X Series) — AI-Native PLC Programming Automation 基恩士 KV STUDIO（KV-X 系列）本地 MCP Server —— 面向非标自动化与电气工程师的 AI 闭环 PLC 编程工具</p><p class="sub">Zero proprietary .kpr binary patching · Official IEC 61131-10 XML + XSD validation · Full compile-error feedback loop · Native Union / Variable Group / Module Order / EtherCAT / Axis Rename automation.</p><p class="sub">kvstudio-mcp 是一个基于 Model Context Protocol (MCP) 的 Windows 本地服务（纯 C / .NET 10，零第三方 NuGet 依赖），让 Claude / Gemini / Antigravity / Cursor 等 AI 助手能够直接操作 KEYENCE KV STUDIO（Ver.12G / Ver.13G，KV-X 系列），形成「生成 ST / FB / 结构体 → XSD 预检 → 官方 XML 导入 → 自动编译（Ctrl+F9）→ 抓取结构化报错行号 → AI 自动修错直至 0 Error」的完整编程闭环：</p><p class="sub">- 绝不篡改私有二进制工程文件：全部程序与类型严格通过 KV STUDIO 官方 文件 → 导入 → IEC 61131-10 XML 导入 通道写入，导入前自动使用官方 IEC6113110Ed10.xsd 预校验，并内置 KV-X 专属 EN(0) / ENO(1) 槽位自动对齐。 - 攻克 IEC XML 的天然盲区：针对 IEC 61131-10 XML 不支持 联合体（UNION）、自定义全局变量分组、模块执行顺序、EtherCAT XML 导入导出、运动轴批量重命名 及 安全删除冗余对象 等痛点，全部提供了经过 Ver.12G / Ver.13G 实机验证的零像素 UIA/Win32 自动化工具。 - 支持现场修改反向同步：内置 kvsexportmnemonic，自动触发 助记符列表 → 保存 导出 UTF-16LE .mnm 文件，方便与本地 Git .st 主本做 Diff 合并，不丢现场调试改动。 - 与开源兄弟项目联动：可与威纶通触摸屏 MCP 工具 weintek-mcp 配合，实现「KV-X PLC 编程 → 导出符号表 → 威纶通 HMI 批量出图与报警导入」全栈 AI 自动化。</p><p class="sub">如果你使用 Antigravity / Cursor / Claude Code / Windsurf / Cline / Codex 等支持本地终端与 MCP 的 AI 客户端，直接复制下面这段话发给你的 AI，它会自动下载/编译、写入 MCP 配置并学习全部 KV-X 规范：</p><p class="sub">- KEYENCE KV STUDIO Ver.12G / Ver.13G（KV-X 系列，如 KV-X530 / KV-X550 / KV-X310 等） - 已同时适配 Ver.12G（独立变量浮窗、默认组 (Default)）与 Ver.13G（内嵌停靠式变量编辑页、默认组 (Default) 用户全局、冷编译延时等待）。 - 推荐使用中文版界面（部分 Win32 弹窗与菜单文本按简体中文 KV STUDIO 实机校准）。</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/hanlele888--kvstudio-mcp.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/bimproxy--bimproxy-mcp.html">
+  <span class="name"><span class="owner">bimproxy/</span>bimproxy-mcp</span>
+  <p>Open source Revit MCP server: connect Claude and other AI assistants to Autodesk Revit to read, model and document your BIM model. Anonymization on by default. Free (Apache-2.0).</p>
+  <span class="meta"><span>⭐ 97</span><span>C#</span></span>
+</a><a class="card" href="/s/jkdodin2003--inovance-autoshop-mcp.html">
+  <span class="name"><span class="owner">jkdodin2003/</span>inovance-autoshop-mcp</span>
+  <p>Zero-GUI Headless MCP Server, CLI, and Agent Skill for Inovance AutoShop PLCs (H5U / Easy500 / Easy300 / H3U / H2U / H1U / ITU7000) &amp; HMI Tag Export (Strict BYOI)</p>
+  <span class="meta"><span>⭐ 49</span><span>C#</span></span>
+</a><a class="card" href="/s/EpicMorg--Hammer-MCP.html">
+  <span class="name"><span class="owner">EpicMorg/</span>Hammer-MCP</span>
+  <p>MCP server that lets AI agents see and edit maps in Valve Hammer Editor: Source 1 Hammer, Hammer++, Strata, Source 2 (read) - beta</p>
+  <span class="meta"><span>⭐ 40</span><span>C#</span></span>
+</a><a class="card" href="/s/djgene01--ChipTuneStudio.html">
+  <span class="name"><span class="owner">djgene01/</span>ChipTuneStudio</span>
+  <p>Compose retro game music for 14 emulated sound chips (NES, Game Boy, C64, Genesis, SNES, OPL3...) plus a polyphonic synth - with a built-in MCP server so Claude can compose, mix and export.</p>
+  <span class="meta"><span>⭐ 34</span><span>C#</span></span>
+</a><a class="card" href="/s/knx-ai--knx-ets-mcp.html">
+  <span class="name"><span class="owner">knx-ai/</span>knx-ets-mcp</span>
+  <p>MCP Server for KNX ETS 5/6 via ETS Addin</p>
+  <span class="meta"><span>⭐ 25</span><span>C#</span></span>
+</a><a class="card" href="/s/carlosmachel--examen.html">
+  <span class="name"><span class="owner">carlosmachel/</span>examen</span>
+  <p>Examen: a deterministic shell for AI coding agents in .NET. A state machine, approval checkpoints, and real build and test gates, so the agent only ships what passes.</p>
+  <span class="meta"><span>⭐ 18</span><span>C#</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

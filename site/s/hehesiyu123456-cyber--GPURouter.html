@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hehesiyu123456-cyber/GPURouter — MCP Server | MCP Radar</title>
+<meta name="description" content="NVIDIA GPU parallel heuristic PCB autorouter with native EasyEDA Pro extension, Bus Parallel Ironing, ExactDRC 0/0/0 verification, and standalone MITN — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/hehesiyu123456-cyber--GPURouter.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="hehesiyu123456-cyber/GPURouter — MCP Server | MCP Radar">
+<meta property="og:description" content="NVIDIA GPU parallel heuristic PCB autorouter with native EasyEDA Pro extension, Bus Parallel Ironing, ExactDRC 0/0/0 verification, and standalone MITN — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "hehesiyu123456-cyber/GPURouter", "description": "NVIDIA GPU parallel heuristic PCB autorouter with native EasyEDA Pro extension, Bus Parallel Ironing, ExactDRC 0/0/0 verification, and standalone MITNC-1.0 MCP server.", "codeRepository": "https://github.com/hehesiyu123456-cyber/GPURouter", "programmingLanguage": "Python", "url": "https://mcp.liqiwa.com/s/hehesiyu123456-cyber--GPURouter.html", "dateCreated": "2026-12-25"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">hehesiyu123456-cyber/</span>GPURouter</h1>
+<p class="sub">NVIDIA GPU parallel heuristic PCB autorouter with native EasyEDA Pro extension, Bus Parallel Ironing, ExactDRC 0/0/0 verification, and standalone MITNC-1.0 MCP server.</p>
+<div class="chips">
+  <div class="chip">⭐ <b>3</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/python.html"><span class="lang-dot" style="--lang:#3572A5"></span><b>Python</b></a>
+  <div class="chip">momentum <b>▲ 5.0</b></div>
+  <div class="chip">created <b>2026-12-25</b></div>
+  <div class="chip">on radar since <b>2026-12-31</b></div>
+  
+</div>
+<div class="topics"><span class="topic">autorouting</span><span class="topic">easyeda-extension</span><span class="topic">easyeda-pro</span><a class="topic" href="/topic/mcp-server.html">mcp-server</a><span class="topic">mitnc</span><span class="topic">nvidia-cuda</span><span class="topic">pcb-autorouter</span><a class="topic" href="/topic/pcb-design.html">pcb-design</a></div>
+<a class="btn" href="https://github.com/hehesiyu123456-cyber/GPURouter" rel="noopener">View on GitHub ↗</a>
+<h2>About GPURouter</h2><p class="sub">不是替代你的黑盒，是你的 NVIDIA GPU + Rust 高速布线助手 原生联动嘉立创 EDA 专业版 · 纯本地离线零上传 · 32 层 Rust ExactDRC 10×–31× 加速 · 开源免费零付费墙</p><p class="sub">纯本地离线运行 · 零板卡数据上传 · 零付费墙 · 无 CPU 回退。 许可协议：MITNC-1.0 (MIT + NO CLAUDE License) —— 禁止一切 Claude / Anthropic 客户端、模型与代理接入。</p><p class="sub">- 纯本地离线 · 隐私安全（零上传）：全部布线计算与 ExactDRC 终审均在本机完成，不联网、不上传任何原理图或 PCB，商业项目核心设计绝不出门。 - NVIDIA GPU + Rust 双擎加速（CUDA 12 + Rust 32L）：CuPy / CUDA RawKernel 并行波前与 PathFinder 协商迭代，叠加封装 32 层 Rust ExactDRC（gpurouterdrcrs.dll）与 Rust PathFinder（gpurouterpfrs.dll），实测 10×–31× DRC 加速，整板提速显著。 - 接近手工布走线（默认开启）：出厂默认启用「像人布 · 总线平行熨烫」，自动拉直平行总线、削减碎折角与冗余线段，45/90° 走线更工整易读。 - 差分对等长布线（高速耦合）：内置差分对识别与耦合优先策略，辅助高速信号控制间距与长度偏斜，减少后续人工返工。 - 自适应线宽分级（IPC-2152）：按 1oz/2oz 铜厚与 ΔT 10°C/20°C 温升模型自动生成载流线宽建议，电源主干更粗、信号通道更合理。 - 快速迭代 · 开源零付费墙（不耗 Token）：MITNC-1.0 开源免费，无层数/焊盘付费墙锁死，本地无限次试错重布不消耗一分钱 API Token。</p><p class="sub">- 嘉立创原生画布点击定位：快探报告与未连挂账列表支持点击直跳嘉立创 EDA Pro 画布高亮定位，堵在哪颗芯片之间一眼看到。 - 一键导出 DRC 自检交付报告：自动汇总 ExactDRC（Clearance / Dangling / SES Warnings）与脱敏运行诊断，方便评审归档与 Issue 反馈。 - 内置独立 MCP Server：支持标准 stdio / loopback HTTP JSON-RPC 2.0 一键接入非 Claude 合规工具（Codex CLI, Cursor, Antigravity, Trae, Windsurf, WorkBuddy, Cherry Studio, OpenCode）。</p><p class="sub">- 32 层 Rust ExactDRC 正式合入（10×–31× 加速）：覆盖 10L/16L/32L 多层板几何判定；15 组高密合成回归 FN=0 / FP=0 / geoFN=0 / geoFP=0，1× 名义规则 3/3 逐行零误差匹配。 - V24-BUG-01 零回退彻底修复：v24drcbridge 在构建 IR 前过滤连续零长退化线段（消除 GRERRGEOMDEGENERATESEG 2004），M1 实时 Shadow 18/18 零回退（11.201×，3472.62 → 310.02 ms），M3 实时 56/56 零回退，输出 SES 与基线逐字节一致。 - 显存上限滑块 1–124 GB（默认 6 GB）：桌面侧边栏支持自由调整 CuPy 显存池上限（vramlimitmingb=1、vramlimitmaxgb=124、vramlimitdefaultgb=6），兼顾 8 GB 显卡桌面余量与工作站大显卡吞吐。 - 正式版（GA）交付：移除 -beta 标识，内置最新 gpurouter-default-engine（37 个编译 .</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/hehesiyu123456-cyber--GPURouter.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/claynicholson--copper-kicad-mcp.html">
+  <span class="name"><span class="owner">claynicholson/</span>copper-kicad-mcp</span>
+  <p>MCP server that lets any AI app design real, orderable KiCad boards: schematic, LCSC parts, PCB routing, ERC/DRC, JLCPCB fab files.</p>
+  <span class="meta"><span>⭐ 110</span><span>Python</span></span>
+</a><a class="card" href="/s/Ssbullock--kicad-pilot.html">
+  <span class="name"><span class="owner">Ssbullock/</span>kicad-pilot</span>
+  <p>99-tool KiCad 9/10 MCP engineering harness + native docked AI Chat plugin for PCB &amp; Schematic editors — Plan Mode floorplanning, Rust A* &amp; diff-pair routing, datasheet-first MCU pin swapping, and Curs</p>
+  <span class="meta"><span>⭐ 69</span><span>Python</span></span>
+</a><a class="card" href="/s/HappyZK--boomflow-cadence-mcp.html">
+  <span class="name"><span class="owner">HappyZK/</span>boomflow-cadence-mcp</span>
+  <p>Universal zero-dependency MCP Server for Cadence OrCAD Capture CIS (Tcl/DBO) &amp; Allegro PCB Editor (SKILL) — let AI agents inspect, automate, and edit live schematics &amp; PCBs.</p>
+  <span class="meta"><span>⭐ 4</span><span>Go</span></span>
+</a><a class="card" href="/s/gary23w--f-ck_data_brokers.html">
+  <span class="name"><span class="owner">gary23w/</span>f-ck_data_brokers</span>
+  <p>f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.</p>
+  <span class="meta"><span>⭐ 3510</span><span>Python</span></span>
+</a><a class="card" href="/s/zhuyansen--new-term-radar.html">
+  <span class="name"><span class="owner">zhuyansen/</span>new-term-radar</span>
+  <p>Daily radar for new AI terms: names of new models, products and repos, caught on X, Hugging Face, GitHub and sitemaps before keyword tools list them.</p>
+  <span class="meta"><span>⭐ 1089</span><span>Python</span></span>
+</a><a class="card" href="/s/LiCinCan--blender-ai-mcp-addon.html">
+  <span class="name"><span class="owner">LiCinCan/</span>blender-ai-mcp-addon</span>
+  <p>AI assistant and MCP server for Blender: visual chat, scene tools, multi-agent workflows. Works with OpenAI, ChatGPT, Claude, Gemini, Ollama, OpenCode. Blender AI addon and plugin, copilot for 3D, bpy</p>
+  <span class="meta"><span>⭐ 953</span><span>Python</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>
