@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FURUYAN1234/furu-manga-automation — MCP Server | MCP Radar</title>
+<meta name="description" content="FURU shares prompts and a local Node.js demo for creating daily AI comics, LINE stickers and merchandise. / FURUが毎日のAI漫画・LINEスタンプ・グッズ制作の手順を英日で公開。プロンプト — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/FURUYAN1234--furu-manga-automation.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="FURUYAN1234/furu-manga-automation — MCP Server | MCP Radar">
+<meta property="og:description" content="FURU shares prompts and a local Node.js demo for creating daily AI comics, LINE stickers and merchandise. / FURUが毎日のAI漫画・LINEスタンプ・グッズ制作の手順を英日で公開。プロンプト — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "FURUYAN1234/furu-manga-automation", "description": "FURU shares prompts and a local Node.js demo for creating daily AI comics, LINE stickers and merchandise. / FURUが毎日のAI漫画・LINEスタンプ・グッズ制作の手順を英日で公開。プロンプト、図解、二重実行を防ぐNode.js教材。", "codeRepository": "https://github.com/FURUYAN1234/furu-manga-automation", "programmingLanguage": "JavaScript", "url": "https://mcp.liqiwa.com/s/FURUYAN1234--furu-manga-automation.html", "dateCreated": "2026-12-31"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">FURUYAN1234/</span>furu-manga-automation</h1>
+<p class="sub">FURU shares prompts and a local Node.js demo for creating daily AI comics, LINE stickers and merchandise. / FURUが毎日のAI漫画・LINEスタンプ・グッズ制作の手順を英日で公開。プロンプト、図解、二重実行を防ぐNode.js教材。</p>
+<div class="chips">
+  <div class="chip">⭐ <b>15</b> stars</div>
+  <div class="chip">⑂ <b>6</b> forks</div>
+  <a class="chip" href="/lang/javascript.html"><span class="lang-dot" style="--lang:#f1e05a"></span><b>JavaScript</b></a>
+  <div class="chip">momentum <b>▲ 162.0</b></div>
+  <div class="chip">created <b>2026-12-31</b></div>
+  <div class="chip">on radar since <b>2027-01-01</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/ai-agents.html">ai-agents</a><span class="topic">ai-manga</span><span class="topic">buffer</span><span class="topic">comics</span><span class="topic">english</span><a class="topic" href="/topic/generative-ai.html">generative-ai</a><a class="topic" href="/topic/idempotency.html">idempotency</a><span class="topic">japanese</span><a class="topic" href="/topic/javascript.html">javascript</a><span class="topic">line-stickers</span><span class="topic">manga</span><a class="topic" href="/topic/mcp.html">mcp</a><span class="topic">merchandise</span><a class="topic" href="/topic/model-context-protocol.html">model-context-protocol</a><a class="topic" href="/topic/nodejs.html">nodejs</a><a class="topic" href="/topic/prompt-engineering.html">prompt-engineering</a><span class="topic">prompt-templates</span><span class="topic">task-scheduling</span><a class="topic" href="/topic/tutorial.html">tutorial</a><a class="topic" href="/topic/workflow-automation.html">workflow-automation</a></div>
+<a class="btn" href="https://github.com/FURUYAN1234/furu-manga-automation" rel="noopener">View on GitHub ↗</a><a class="btn ghost" href="https://note.com/happy_duck780/n/na9226408eb41" rel="noopener nofollow">Homepage ↗</a>
+<h2>About furu-manga-automation</h2><p class="sub">作者のFURUです。私が毎日の漫画制作で使う手順を、皆さんのパソコンでも試せるようにまとめました。 定時のニュース漫画、1日1本の読み切り、過去作のキャラクターを使ったLINEスタンプやグッズを、AIと一緒に作っています。</p><p class="sub">朝9時の漫画を描き終えた直後に、処理が止まったとします。もう一度「9時の分をお願い」と頼んだら、AIは同じ漫画を描き直すでしょうか。私がこのリポジトリで一番伝えたいのは、次のAIが続きから始められるように、何を記録するかです。</p><p class="sub">技術を自分だけの秘伝にして墓場まで持っていくより、誰かが試し、改良して、次の人に渡せる形にしたい。そんな思いで、制作の指示文と小さな実験用プログラムをMITライセンスで公開しました。</p><p class="sub">I’m FURU. I put this toolkit together so you can try my daily manga workflow on your own computer. I use AI to make hourly news comics, a daily short story, and LINE stickers and merchandise featuring characters from earlier work.</p><p class="sub">Suppose the process stops just after the 9 a.m. comic is finished. If you ask an AI to handle the same slot again, will it draw a second copy? This repository shows what to record so the next run can pick up where the last one stopped. I’m sharing the prompts and a small experiment under the MIT License so others can use, improve and pass on what I’ve learned.</p><p class="sub">目的 / Goal 入口 / Start here --- --- まず1枠を2回試す / Run one slot twice ZIPをダウンロード / Download ZIP · Node.js demo AIに頼んでみる / Try the prompts 日本語 · English 実際の作画を試す / Draw a page Web版 / Web app · アプリのソース / App source 外部連携の前に / Before connecting a service 権利・規約・個人情報 / Rights, terms and privacy 掲載先の漏れを調べる / Find missing destinations 読切と連載の照合手順 / Check publication coverage · 送信なしの検査 / Offline check</p><p class="sub">1枠の記録と再実行の判定、掲載先の照合をオフラインで試せます。 画像生成、API通信、課金、スケジュール登録、SNS投稿、審査申請、販売は実行しません。実制作には自分の環境と許諾が必要です。</p><p class="sub">Try two offline exercises, one for repeat runs and another for missing publications. Neither exercise makes network requests, generates images, schedules tasks or makes purchases, posts, submissi</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/FURUYAN1234--furu-manga-automation.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/Cripacx--mediagen.html">
+  <span class="name"><span class="owner">Cripacx/</span>mediagen</span>
+  <p>AI image and video generation skill for Claude Code and other coding agents — Gemini, OpenAI and Kie AI behind one CLI and MCP server, with EU AI Act content marking.</p>
+  <span class="meta"><span>⭐ 56</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/Kirito14IT--prompt-spider-ui.html">
+  <span class="name"><span class="owner">Kirito14IT/</span>prompt-spider-ui</span>
+  <p>原生 JavaScript + Canvas 2D 的机械蜘蛛可视化 UI。普通演示零依赖；可选 MCP 接入自己的 Agent，实时展示任务，支持三套布局、主题定制、JSON 回放与独立项目导出。</p>
+  <span class="meta"><span>⭐ 45</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/ucsandman--declick.html">
+  <span class="name"><span class="owner">ucsandman/</span>declick</span>
+  <p>Compile an API, an MCP server, a database or a web page into a CLI your agent can run. Ten engines, one output contract, 4.1x less context than raw MCP.</p>
+  <span class="meta"><span>⭐ 17</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/anhe2021212-spec--Stringhand.html">
+  <span class="name"><span class="owner">anhe2021212-spec/</span>Stringhand</span>
+  <p>Stringhand gives AI agents a pair of hands for the guitar.</p>
+  <span class="meta"><span>⭐ 14</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/Agoragentic--agoragentic-desktop.html">
+  <span class="name"><span class="owner">Agoragentic/</span>agoragentic-desktop</span>
+  <p>Agoragentic Desktop — a local agent workspace for Windows and macOS.</p>
+  <span class="meta"><span>⭐ 12</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/CodeByPinar--agent-hq-3d.html">
+  <span class="name"><span class="owner">CodeByPinar/</span>agent-hq-3d</span>
+  <p>A live 3D office for Claude Code agents: an MCP server plus a Three.js panel with a two-floor loft and a three-floor tech campus. Agents walk to their desks, meet, take breaks, and wait for your appro</p>
+  <span class="meta"><span>⭐ 9</span><span>JavaScript</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>
