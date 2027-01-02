@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abaans/liquid-blood — MCP Server | MCP Radar</title>
+<meta name="description" content="Free, open source liquid glass renderer for humans and AI agents. Glass that bends, fuses and moves, for websites, apps and icons. Agent skill and MCP — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/Abaans--liquid-blood.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="Abaans/liquid-blood — MCP Server | MCP Radar">
+<meta property="og:description" content="Free, open source liquid glass renderer for humans and AI agents. Glass that bends, fuses and moves, for websites, apps and icons. Agent skill and MCP — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Abaans/liquid-blood", "description": "Free, open source liquid glass renderer for humans and AI agents. Glass that bends, fuses and moves, for websites, apps and icons. Agent skill and MCP server. Written in Blood.", "codeRepository": "https://github.com/Abaans/liquid-blood", "programmingLanguage": "HTML", "url": "https://mcp.liqiwa.com/s/Abaans--liquid-blood.html", "dateCreated": "2026-12-31"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">Abaans/</span>liquid-blood</h1>
+<p class="sub">Free, open source liquid glass renderer for humans and AI agents. Glass that bends, fuses and moves, for websites, apps and icons. Agent skill and MCP server. Written in Blood.</p>
+<div class="chips">
+  <div class="chip">⭐ <b>3</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/html.html"><span class="lang-dot" style="--lang:#e34c26"></span><b>HTML</b></a>
+  <div class="chip">momentum <b>▲ 15.0</b></div>
+  <div class="chip">created <b>2026-12-31</b></div>
+  <div class="chip">on radar since <b>2027-01-02</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/agent-skills.html">agent-skills</a><a class="topic" href="/topic/ai-agents.html">ai-agents</a><a class="topic" href="/topic/blood.html">blood</a><a class="topic" href="/topic/blood-lang.html">blood-lang</a><a class="topic" href="/topic/claude-code.html">claude-code</a><a class="topic" href="/topic/cli.html">cli</a><a class="topic" href="/topic/design-tools.html">design-tools</a><span class="topic">glass</span><span class="topic">glassmorphism</span><a class="topic" href="/topic/graphics.html">graphics</a><a class="topic" href="/topic/liquid-glass.html">liquid-glass</a><a class="topic" href="/topic/macos.html">macos</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/metal.html">metal</a><a class="topic" href="/topic/open-source.html">open-source</a><span class="topic">refraction</span><span class="topic">renderer</span><span class="topic">sdf</span><span class="topic">shader</span></div>
+<a class="btn" href="https://github.com/Abaans/liquid-blood" rel="noopener">View on GitHub ↗</a><a class="btn ghost" href="https://liquidblood.abaans.dev/" rel="noopener nofollow">Homepage ↗</a>
+<h2>About liquid-blood</h2><p class="sub">Try it live · Install · Guide · Film · Benchmark</p><p class="sub">Liquid Blood is a free, open source liquid glass renderer for humans and AI agents. You write a few lines of text. It draws glass that overlaps, fuses, moves and bends what is behind it, as a PNG, an animated PNG or video frames for any website or app.</p><p class="sub">It has a command, an agent skill and an MCP server, and it uses 20 times less processor time a frame than Chrome (how we measured). All of it is written in Blood, from the outlines to the window, with no web view and no browser engine.</p><p class="sub">A letter, an icon, a screen, a whole world. This is the website, recorded. The glass on it is live, so go and grab the drop.</p><p class="sub">That picture is this scene, and nothing else:</p><p class="sub">The whole file, with the stripes and the sign, is examples/drop.glass.</p><p class="sub">One line. It installs the command, and a skill that teaches your agents to use it:</p><p class="sub">It works on macOS on Apple silicon and on Linux on x86-64. On the Mac it draws on the GPU. On Linux it draws on every core of the processor, and the picture is the same to within one step in 255, apart from a few pixels.</p><p class="sub">Where What to use --- --- A website or a web app draw a PNG, or film an animated PNG. Both go into a plain and have a see-through background An iPhone, Mac or Android app draw the sizes you need and add them to your assets An app icon draw at 1024 pixels. examples/mark.glass is ours A video film into a folder of frames Any other language Call the command with --json, or send the scene on stdin An agent The skill, or liquid-blood mcp A Blood program The package, live on the GPU</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/Abaans--liquid-blood.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/Abaans--hemoglyph.html">
+  <span class="name"><span class="owner">Abaans/</span>hemoglyph</span>
+  <p>Free, open source icon maker for humans and AI agents. 10,431 animated SVG and Lottie icons that match, an agent skill and an MCP server. Written in Blood.</p>
+  <span class="meta"><span>⭐ 11</span><span></span></span>
+</a><a class="card" href="/s/khalilelghoul01--vein-engine.html">
+  <span class="name"><span class="owner">khalilelghoul01/</span>vein-engine</span>
+  <p>The game engine that AI agents and people use together. Unity-like: editor, renderer, physics and game code, written in Blood 🩸. MIT.</p>
+  <span class="meta"><span>⭐ 4</span><span>C</span></span>
+</a><a class="card" href="/s/ranggaoscar--kanvas-studio.html">
+  <span class="name"><span class="owner">ranggaoscar/</span>kanvas-studio</span>
+  <p>Free, open-source, local-first visual design engine for AI agents via MCP. Build presentations, business reports, posters, and editable PDF/Excel workflows on a live canvas. Supports Hermes, Claude Co</p>
+  <span class="meta"><span>⭐ 3</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/seed-blocks--BloodyMary.html">
+  <span class="name"><span class="owner">seed-blocks/</span>BloodyMary</span>
+  <p>Character animation and rigging engine for AI agents, written in the Blood programming language. One JSON scene in, a finished video out: rigs, acting, lip sync, motion graphics, 3D, voice, music. CLI</p>
+  <span class="meta"><span>⭐ 3</span><span></span></span>
+</a><a class="card" href="/s/sunmodza--picgrep.html">
+  <span class="name"><span class="owner">sunmodza/</span>picgrep</span>
+  <p>Grep for local images in Rust — search by objects, layout, OCR &amp; CLIP for terminals and AI agents.</p>
+  <span class="meta"><span>⭐ 447</span><span>Rust</span></span>
+</a><a class="card" href="/s/forgoneops--blood-craft-anything.html">
+  <span class="name"><span class="owner">forgoneops/</span>blood-craft-anything</span>
+  <p>BloodCraft Anything v5.0: 104+ pure-Blood RE, security, multi-language port, and headless agent harness tools in one 4.5 MB native binary (Linux, macOS, Windows)</p>
+  <span class="meta"><span>⭐ 255</span><span>Shell</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

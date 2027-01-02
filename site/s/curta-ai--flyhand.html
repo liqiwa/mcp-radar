@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>curta-ai/flyhand — MCP Server | MCP Radar</title>
+<meta name="description" content="Eyes, hands, ears and a voice for any AI agent on Windows: Codex, Claude, Cursor, Antigravity, dsh, WorkBuddy and everything that speaks MCP. — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/curta-ai--flyhand.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="curta-ai/flyhand — MCP Server | MCP Radar">
+<meta property="og:description" content="Eyes, hands, ears and a voice for any AI agent on Windows: Codex, Claude, Cursor, Antigravity, dsh, WorkBuddy and everything that speaks MCP. — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "curta-ai/flyhand", "description": "Eyes, hands, ears and a voice for any AI agent on Windows: Codex, Claude, Cursor, Antigravity, dsh, WorkBuddy and everything that speaks MCP.", "codeRepository": "https://github.com/curta-ai/flyhand", "programmingLanguage": "TypeScript", "url": "https://mcp.liqiwa.com/s/curta-ai--flyhand.html", "dateCreated": "2027-01-01"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">curta-ai/</span>flyhand</h1>
+<p class="sub">Eyes, hands, ears and a voice for any AI agent on Windows: Codex, Claude, Cursor, Antigravity, dsh, WorkBuddy and everything that speaks MCP.</p>
+<div class="chips">
+  <div class="chip">⭐ <b>5</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/typescript.html"><span class="lang-dot" style="--lang:#3178c6"></span><b>TypeScript</b></a>
+  <div class="chip">momentum <b>▲ 50.0</b></div>
+  <div class="chip">created <b>2027-01-01</b></div>
+  <div class="chip">on radar since <b>2027-01-02</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/acp.html">acp</a><a class="topic" href="/topic/ai-agent.html">ai-agent</a><a class="topic" href="/topic/antigravity.html">antigravity</a><a class="topic" href="/topic/claude.html">claude</a><a class="topic" href="/topic/codex.html">codex</a><a class="topic" href="/topic/computer-use.html">computer-use</a><a class="topic" href="/topic/cursor.html">cursor</a><a class="topic" href="/topic/desktop-automation.html">desktop-automation</a><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><a class="topic" href="/topic/voice.html">voice</a><a class="topic" href="/topic/windows.html">windows</a></div>
+<a class="btn" href="https://github.com/curta-ai/flyhand" rel="noopener">View on GitHub ↗</a>
+<h2>About flyhand</h2><p class="sub">Codex、Claude、Cursor、Antigravity、DeepSeek Harness、WorkBuddy 这些 agent 会写代码、会查资料，可一出终端就够不着东西了：看不见你屏幕上的那道题，点不了没有接口的软件，也不能开口讲给你听。</p><p class="sub">- 看：把最前面的窗口读成文字，不用一张张传截图。公式、扫描件这些没有字的地方才截图。几分钟前看过的页面也翻得回去。 - 动手：一次说好几步，点按钮、填表、切软件，做到哪一步，屏幕上那颗琥珀色的球就飞到哪一步。 - 说话：按 Alt+Shift+空格，点「通话」，就接通你的 agent，不用先给它发消息；用它的哪个模型由你选。像打电话一样聊，随时能插话。听和说都在你自己的电脑上完成。 - 教你：不替你做，在屏幕上一处一处圈给你看，你点了才圈下一处。讲题的时候边讲边画线、画箭头、写板书。</p><p class="sub">它也尽量不让你等：话没说完，软件已经打开；你说话的时候屏幕就读好了，跟着话一起递过去；它干活时你随口加一句，手不用停。快在哪里，量出来是多少。</p><p class="sub">1. 从 Releases 下载 Flyhand-…-win.zip，解压，打开 Flyhand.exe。（Windows 10 1803 或更新，64 位） 2. 在「接到 agent」里，把你在用的那个打开。 3. 按 Alt+Shift+空格 打给它；或者重开你的 agent，在它的对话框里写：</p><p class="sub">打电话要先在「语音」里点一下「下载语音包」（约 440 MB，只下一次）。接电话的是 agent 的命令行程序，没装的话，页面上点一下「装上」就行（各家是怎么接通的）。</p><p class="sub">程序还没有代码签名，第一次打开时 Windows 可能会拦，点「更多信息」→「仍要运行」。不放心就自己从源码构建。</p><p class="sub">agent 怎么接 按快捷键打给它 试到哪一步 --- --- --- --- Antigravity 开关 能 在 Windows 上用过；命令行 1.6.7 打完过整通电话 Codex（命令行、桌面版、插件） 开关 能 命令行 0.180.0 打完过整通电话 Claude Code 开关 能 2.1.354 打完过整通电话 Claude 桌面版 开关 由 Claude Code 接 设置写入已测 DeepSeek Harness（dsh） 开关 能 0.4.0-rc.2 打完过整通电话 CodeBuddy 开关 能 命令行 2.192.0 打完过整通电话 WorkBuddy 开关，再到它的连接器里点「信任」 由 CodeBuddy 接 设置写入已测 Cursor 开关 应该能 设置写入已测，没打过 VS Code（Copilot） 开关 由 Copilot 命令行接，应该能 设置写入已测，没打过 别的支持 MCP 的 agent 「看设置」，把那一段贴给它 还不能 按 MCP 规范测过新旧两种握手</p><p class="sub">「打完过整通电话」说的是：各家真的命令行，在 Linux 上接一个假的模型，走完接通、看屏幕、动手、问「可以吗」、插话、喊停、换模型、挂断。模型是假的，所以回得快不快、答得好不好，要看你选的模型。这些电话是用飞手 1.1.0 打的；1.2.0 改了递给 agent 的内容，重打过的是 Claude Code。「设置写入已测」的意思是：按各家文档的格式写进去、拿出来都有自动测试。哪家不对，告诉我们。</p><p class="sub">工具 做什么 --- --- look 看最前面的窗口，返回文字清单；可以带截图，可以先切到某个软件，也可以翻回几分钟前看过的页面 act 一次做好几步，返回每一步的结果和现在的屏幕 talk 跟用户通话：说一句，听一句，可以被打断 do 把一整件小事交给飞手自己的小模型（要先在「模型」里加一个，可以不加）</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/curta-ai--flyhand.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/vibheksoni--chatgpt-computer-use-mcp.html">
+  <span class="name"><span class="owner">vibheksoni/</span>chatgpt-computer-use-mcp</span>
+  <p>ChatGPT&#x27;s computer use for any AI agent. A local Windows MCP server and JavaScript SDK for Claude, Cursor, Codex and VS Code. No ChatGPT app, login or API key.</p>
+  <span class="meta"><span>⭐ 4</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/ferdousmikdad--Mikuda.html">
+  <span class="name"><span class="owner">ferdousmikdad/</span>Mikuda</span>
+  <p>Free, open-source OpenAI Skydive alternative for Windows: a desktop voice assistant that clicks and types for you. Works with Claude, Codex (ChatGPT plan), Gemini or a local model. Written in Rust.</p>
+  <span class="meta"><span>⭐ 65</span><span>Rust</span></span>
+</a><a class="card" href="/s/RitvikDayal--spacelaunch.html">
+  <span class="name"><span class="owner">RitvikDayal/</span>spacelaunch</span>
+  <p>Get the most out of your computer. Open source OpenAI Skydive alternative for Windows and Mac: talk to it and it works in your apps, manages your Claude Code, Codex and OpenCode sessions, and learns y</p>
+  <span class="meta"><span>⭐ 7</span><span>Rust</span></span>
+</a><a class="card" href="/s/swift0xdev--ghosthand-computer-use.html">
+  <span class="name"><span class="owner">swift0xdev/</span>ghosthand-computer-use</span>
+  <p>The only Windows Computer-Use MCP worth running. 3ms native COM UIA, 60 FPS Arctic Frost HUD, Input Shield, WinRT OCR &amp; CDP. Built for Antigravity, OpenCode, Claude Code, ZCode &amp; Cursor.</p>
+  <span class="meta"><span>⭐ 4</span><span>Python</span></span>
+</a><a class="card" href="/s/scrutifai--scrutifai.html">
+  <span class="name"><span class="owner">scrutifai/</span>scrutifai</span>
+  <p>Give your AI a team and computers. Each agent gets its own job and its own Linux desktop, and you watch them live. For Claude Code, Codex, Gemini CLI and any MCP agent. Free on your own Windows PC.</p>
+  <span class="meta"><span>⭐ 7</span><span>TypeScript</span></span>
+</a><a class="card" href="/s/ThinkFlowLab--openSkydive.html">
+  <span class="name"><span class="owner">ThinkFlowLab/</span>openSkydive</span>
+  <p>Open-source alternative to OpenAI Skydive. Control your desktop by voice, text or MCP with any model. macOS, Windows and Linux.</p>
+  <span class="meta"><span>⭐ 188</span><span>Python</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>

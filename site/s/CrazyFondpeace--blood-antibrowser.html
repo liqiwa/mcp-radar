@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CrazyFondpeace/blood-antibrowser — MCP Server | MCP Radar</title>
+<meta name="description" content="Local multi-profile browser manager in pure Blood 0.0.25 — isolated profiles, coherent fingerprints, proxies, RFC 6238 TOTP 2FA, offline UI &amp; 23-tool  — stats, momentum and related MCP servers on MCP Radar.">
+<link rel="canonical" href="https://mcp.liqiwa.com/s/CrazyFondpeace--blood-antibrowser.html">
+<link rel="alternate" type="application/rss+xml" title="MCP Radar — new MCP servers" href="https://mcp.liqiwa.com/feed.xml">
+<meta property="og:title" content="CrazyFondpeace/blood-antibrowser — MCP Server | MCP Radar">
+<meta property="og:description" content="Local multi-profile browser manager in pure Blood 0.0.25 — isolated profiles, coherent fingerprints, proxies, RFC 6238 TOTP 2FA, offline UI &amp; 23-tool  — stats, momentum and related MCP servers on MCP Radar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcp.liqiwa.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mcp.liqiwa.com/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<style>
+:root{--bg:#0b0f14;--bg-card:#121820;--bg-card-hover:#182130;--border:#1e2936;
+--text:#dbe4ee;--text-dim:#7d8fa3;--accent:#3ddc84;--accent-dim:rgba(61,220,132,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;
+font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px;display:flex;align-items:center;gap:10px}
+header.top a{text-decoration:none;font-weight:600;font-size:18px}
+header.top .radar{color:var(--accent)}
+header.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+header.top nav a{color:var(--text-dim)}header.top nav a:hover{color:var(--text)}
+h1{font-size:26px;letter-spacing:-.5px;margin:26px 0 6px;word-break:break-all}
+h1 .owner{color:var(--text-dim);font-weight:400}
+.sub{color:var(--text-dim);font-size:15px;margin-bottom:18px}
+.sub a{color:var(--accent);text-decoration:none}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:13.5px;color:var(--text-dim)}
+.chip{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;text-decoration:none}
+.chip b{color:var(--text)}
+a.chip:hover{border-color:var(--accent)}
+.lang-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--lang,#8b949e)}
+.btn{display:inline-block;background:var(--accent);color:#08130c;font-weight:600;text-decoration:none;
+border-radius:8px;padding:10px 18px;margin:10px 12px 22px 0;font-size:14.5px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.topics{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px}
+.topic{background:rgba(125,143,163,.1);border-radius:999px;padding:2px 10px;font-size:12px;
+color:var(--text-dim);text-decoration:none}
+a.topic:hover{color:var(--accent)}
+h2{font-size:17px;margin:26px 0 12px}
+.card{display:block;text-decoration:none;background:var(--bg-card);border:1px solid var(--border);
+border-radius:12px;padding:14px 16px;margin-bottom:10px;transition:background .12s,border-color .12s}
+.card:hover{background:var(--bg-card-hover);border-color:#2b3b4f}
+.card .name{font-weight:600;font-size:15px;word-break:break-all}
+.card .name .owner{color:var(--text-dim);font-weight:400}
+.card p{color:var(--text-dim);font-size:13.5px;margin-top:4px}
+.card .meta{display:flex;gap:12px;margin-top:8px;font-size:12.5px;color:var(--text-dim)}
+.controls{margin:18px 0}
+.controls input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;
+color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.controls input:focus{border-color:var(--accent)}
+pre.snippet{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+font-size:12.5px;overflow-x:auto;color:var(--text-dim);margin:8px 0 4px;font-family:ui-monospace,Menlo,monospace}
+.copybtn{background:transparent;border:1px solid var(--border);border-radius:6px;color:var(--text-dim);
+padding:4px 12px;font-size:12px;cursor:pointer;margin-bottom:18px}
+.copybtn:hover{border-color:var(--accent);color:var(--accent)}
+.hublinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+footer{margin:48px 0 40px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:13px}
+footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+.subscribe{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+padding:20px 22px;margin-top:44px}
+.subscribe h2{margin:0 0 4px;font-size:16px}
+.subscribe p{color:var(--text-dim);font-size:13.5px;margin-bottom:12px}
+.subscribe form{display:flex;gap:8px;flex-wrap:wrap}
+.subscribe input[type=email]{flex:1;min-width:220px;background:var(--bg);border:1px solid var(--border);
+border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;outline:none}
+.subscribe input[type=email]:focus{border-color:var(--accent)}
+.subscribe button{background:var(--accent);color:#08130c;font-weight:600;border:none;border-radius:8px;
+padding:9px 18px;font-size:14px;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "CrazyFondpeace/blood-antibrowser", "description": "Local multi-profile browser manager in pure Blood 0.0.25 — isolated profiles, coherent fingerprints, proxies, RFC 6238 TOTP 2FA, offline UI & 23-tool stdio MCP (1.15 MB, 0 third-party deps).", "codeRepository": "https://github.com/CrazyFondpeace/blood-antibrowser", "programmingLanguage": "PowerShell", "url": "https://mcp.liqiwa.com/s/CrazyFondpeace--blood-antibrowser.html", "dateCreated": "2026-12-29"}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a href="/">📡 MCP <span class="radar">Radar</span></a>
+  <nav><a href="/">This week</a><a href="/all.html">All servers</a>
+  <a href="/weekly/">Archive</a>
+  <a href="/feed.xml">RSS</a>
+  <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">Data</a></nav>
+</header>
+
+<h1><span class="owner">CrazyFondpeace/</span>blood-antibrowser</h1>
+<p class="sub">Local multi-profile browser manager in pure Blood 0.0.25 — isolated profiles, coherent fingerprints, proxies, RFC 6238 TOTP 2FA, offline UI &amp; 23-tool stdio MCP (1.15 MB, 0 third-party deps).</p>
+<div class="chips">
+  <div class="chip">⭐ <b>3</b> stars</div>
+  <div class="chip">⑂ <b>0</b> forks</div>
+  <a class="chip" href="/lang/powershell.html"><span class="lang-dot" style="--lang:#8b949e"></span><b>PowerShell</b></a>
+  <div class="chip">momentum <b>▲ 10.0</b></div>
+  <div class="chip">created <b>2026-12-29</b></div>
+  <div class="chip">on radar since <b>2027-01-02</b></div>
+  
+</div>
+<div class="topics"><a class="topic" href="/topic/ai-agent.html">ai-agent</a><a class="topic" href="/topic/blood.html">blood</a><a class="topic" href="/topic/blood-lang.html">blood-lang</a><a class="topic" href="/topic/browser-automation.html">browser-automation</a><a class="topic" href="/topic/browser-profiles.html">browser-profiles</a><a class="topic" href="/topic/cdp.html">cdp</a><a class="topic" href="/topic/chrome.html">chrome</a><span class="topic">cookie-manager</span><span class="topic">fingerprint</span><a class="topic" href="/topic/mcp.html">mcp</a><a class="topic" href="/topic/mcp-server.html">mcp-server</a><span class="topic">multi-profile</span><span class="topic">proxy-manager</span><span class="topic">totp</span><a class="topic" href="/topic/zero-dependencies.html">zero-dependencies</a></div>
+<a class="btn" href="https://github.com/CrazyFondpeace/blood-antibrowser" rel="noopener">View on GitHub ↗</a>
+<h2>About blood-antibrowser</h2><p class="sub">Pure Blood 0.0.25 anti-detect browser control plane — isolated profiles, coherent fingerprints, proxies, RFC 6238 TOTP 2FA, REST API, offline web console UI, and a 23-tool stdio MCP server in a single 1.145 MB native binary.</p><p class="sub">Honest Scope vs yushui2022/Moltskin-Browser: Moltskin-Browser has two layers: (1) a patched Chromium 159 C++ binary (10 C++ patches, tens of GB to build), and (2) a local Python/FastAPI control plane (profiles, fingerprints, proxies, cookies, TOTP 2FA, REST API, UI, launcher, MCP). Blood-AntiBrowser replaces Layer 2 in pure Blood 0.0.25 with zero third-party dependencies and launches real locally installed kernels (Blood Browser, Google Chrome, Microsoft Edge). It does not compile or ship a forked Chromium C++ binary. See docs/COMPATIBILITY.md for the full Supported / Partial / Missing matrix.</p><p class="sub">Live Console UI (http://127.0.0.1:8787/ui)</p><p class="sub">Served directly from the single blood-antibrowser.exe binary — zero Node.js, zero Python, zero external CDN requests.</p><p class="sub">Metric Moltskin-Browser Control Plane Blood-AntiBrowser v0.1.0 --------- Language &amp; Runtime Python + FastAPI + Uvicorn Pure Blood 0.0.25 native binary Third-party packages Pip dependency tree 0 (std, std.json, std.crypto, std.sys) Binary size (Windows x64) Python env + patched Chromium 1.145 MB (1,200,640 bytes) Localhost Console UI Web dashboard Self-contained offline HTML/CSS/JS at /ui 2FA / TOTP Built-in TOTP helper Real RFC 6238 HMAC-SHA1 (std.crypto.hmacsha1into) Proxy parsing &amp; probing Proxy manager 4 formats, password redaction, SipHash geo-align, DNS+TCP RTT probe Agent integration MCP server (</p><p class="sub"><i>From the project README.</i></p>
+<h2>Maintaining this server?</h2>
+<p class="sub">Add the radar badge to your README — it shows your project was picked up by MCP Radar and links to this page:</p>
+<pre class="snippet">[![On MCP Radar](https://mcp.liqiwa.com/badge.svg)](https://mcp.liqiwa.com/s/CrazyFondpeace--blood-antibrowser.html)</pre>
+<button class="copybtn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent);this.textContent='Copied ✓'">Copy markdown</button>
+<h2>Related MCP servers</h2><a class="card" href="/s/ziui1008--agent-edge-bridge.html">
+  <span class="name"><span class="owner">ziui1008/</span>agent-edge-bridge</span>
+  <p>Zero-dependency local browser bridge (MCP Server + CLI + MV3 Extension) to control your real, logged-in Edge/Chrome browser.</p>
+  <span class="meta"><span>⭐ 7</span><span>JavaScript</span></span>
+</a><a class="card" href="/s/SH-DaWushi--web-api-extractor.html">
+  <span class="name"><span class="owner">SH-DaWushi/</span>web-api-extractor</span>
+  <p>Capture browser API traffic via CDP and turn any site into a ready-to-run FastMCP server, with no official API required.</p>
+  <span class="meta"><span>⭐ 4</span><span>Python</span></span>
+</a><a class="card" href="/s/lusor-ai--blood-phone.html">
+  <span class="name"><span class="owner">lusor-ai/</span>blood-phone</span>
+  <p>Pure-Blood mobile phone CLI and stdio MCP server (1.5 MB single binary, ~1 ms cold start, zero deps). For zero-Xcode iOS 27+ see lusor-ai/phone-cli.</p>
+  <span class="meta"><span>⭐ 448</span><span>Shell</span></span>
+</a><a class="card" href="/s/lusor-ai--phone-cli.html">
+  <span class="name"><span class="owner">lusor-ai/</span>phone-cli</span>
+  <p>Control real iPhones (iOS 27+, zero Xcode) and Androids from the command line or MCP.</p>
+  <span class="meta"><span>⭐ 402</span><span>Rust</span></span>
+</a><a class="card" href="/s/forgoneops--blood-craft-anything.html">
+  <span class="name"><span class="owner">forgoneops/</span>blood-craft-anything</span>
+  <p>BloodCraft Anything v5.0: 104+ pure-Blood RE, security, multi-language port, and headless agent harness tools in one 4.5 MB native binary (Linux, macOS, Windows)</p>
+  <span class="meta"><span>⭐ 255</span><span>Shell</span></span>
+</a><a class="card" href="/s/G-man3207--Hemoglobin.html">
+  <span class="name"><span class="owner">G-man3207/</span>Hemoglobin</span>
+  <p>A web browser built from scratch in Blood, native to both humans and AI agents. No Chromium, WebKit or Gecko. Linux first.</p>
+  <span class="meta"><span>⭐ 166</span><span>Python</span></span>
+</a>
+
+
+<section class="subscribe">
+  <h2>📬 Get the weekly radar in your inbox</h2>
+  <p>The top new MCP servers of the week, every Monday. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/mcp-radar"
+        method="post" target="_blank">
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer>
+  Tracked by <a href="/">MCP Radar</a> — new &amp; trending Model Context Protocol servers, updated daily
+  · <a href="/about.html">methodology</a>
+  · <a href="/about.html#contact">contact</a>
+  · <a href="/feed.xml">RSS</a>
+  · <a href="https://github.com/liqiwa/mcp-radar" rel="noopener">open-source pipeline</a>
+</footer>
+</div>
+</body>
+</html>
